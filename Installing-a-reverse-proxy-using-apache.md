@@ -18,3 +18,10 @@ If everything is marked off, then use this command to turn Apache on for runleve
   
     chkconfig --level 235 httpd on  
   
+Use this command to ensure Apache is started  
+  
+    service httpd start  
+
+  
+###Setup reverse proxy config in Apache  
+  
