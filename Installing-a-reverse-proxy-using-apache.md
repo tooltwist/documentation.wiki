@@ -28,20 +28,21 @@ Edit this file `/etc/httpd/httpd.conf` and ensure that all "forward" proxy confi
   
 Towards the end of the file, add the following lines to the `httpd.conf` file.  
   
-NameVirtualHost *
-<VirtualHost *>
-    ServerName execsee-stage.tooltwist-sites.com
+    NameVirtualHost *
+    <VirtualHost *>
+        ServerName execsee-stage.tooltwist-sites.com
 
-    ProxyRequests Off
-    <Proxy *>
-        Order deny,allow
-        Allow from all
-    </Proxy>
+        ProxyRequests Off
+        <Proxy *>
+            Order deny,allow
+            Allow from all
+        </Proxy>
 
-    ProxyPass / http://localhost:8080/
-    ProxyPassReverse / http://localhost:8080/
-    <Location />
-        Order allow,deny
-        Allow from all
-    </Location>
-</VirtualHost>
+        ProxyPass / http://localhost:8080/
+        ProxyPassReverse / http://localhost:8080/
+        <Location />
+            Order allow,deny
+            Allow from all
+        </Location>
+    </VirtualHost>  
+  
