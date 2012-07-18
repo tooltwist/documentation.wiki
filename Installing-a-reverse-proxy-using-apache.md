@@ -8,3 +8,13 @@ Use this command
     yum install httpd  
 
 to install apache  
+  
+###Ensure Apache is on the system startup  
+Check using this command to see if Apache is there on system startup  
+  
+    chkconfig --list | grep httpd  
+  
+If everything is marked off, then use this command to turn Apache on for runlevels 2, 3 and 5.  
+  
+    chkconfig --level 235 httpd on  
+  
