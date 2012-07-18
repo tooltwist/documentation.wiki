@@ -24,4 +24,24 @@ Use this command to ensure Apache is started
 
   
 ###Setup reverse proxy config in Apache  
+Edit this file `/etc/httpd/httpd.conf` and ensure that all "forward" proxy configurations are commented out. This happens to be the default if you install Apache, but it always helps to ensure.  
   
+Towards the end of the file, add the following lines to the `httpd.conf` file.  
+  
+NameVirtualHost *
+<VirtualHost *>
+    ServerName execsee-stage.tooltwist-sites.com
+
+    ProxyRequests Off
+    <Proxy *>
+        Order deny,allow
+        Allow from all
+    </Proxy>
+
+    ProxyPass / http://localhost:8080/
+    ProxyPassReverse / http://localhost:8080/
+    <Location />
+        Order allow,deny
+        Allow from all
+    </Location>
+</VirtualHost>
