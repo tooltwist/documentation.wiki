@@ -30,7 +30,7 @@ Towards the end of the file, add the following lines to the `httpd.conf` file.
   
     NameVirtualHost *
     <VirtualHost *>
-        ServerName execsee-stage.tooltwist-sites.com
+        ServerName domain.example.com
 
         ProxyRequests Off
         <Proxy *>
@@ -45,4 +45,15 @@ Towards the end of the file, add the following lines to the `httpd.conf` file.
             Allow from all
         </Location>
     </VirtualHost>  
+  
+In the above file, `domain.example.com` is the incoming domain, and  `localhost:8080` is the target where the reverse proxy should go to.  
+  
+
+###Troubleshooting reverse proxy configs  
+  
+Ensure that your Apache config is ok. Verify using  
+  
+Ensure selinux is either permissive or disabled. If not either, it should be setup to allow port access to the target port for http. Use the `sestatus` command to check selinux status.  
+  
+Always look at the Apache log files in `/var/logs/httpd'  to check.  
   
