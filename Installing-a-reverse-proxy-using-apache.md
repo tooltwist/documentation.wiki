@@ -51,9 +51,9 @@ In the above file, `domain.example.com` is the incoming domain, and  `localhost:
 
 ###Troubleshooting reverse proxy configs  
   
-Ensure that your Apache config is ok. Verify using  
+Ensure that your Apache config is ok. Verify using the command `apachectl configtest` .
   
 Ensure selinux is either permissive or disabled. If not either, it should be setup to allow port access to the target port for http. Use the `sestatus` command to check selinux status.  
   
-Always look at the Apache log files in `/var/logs/httpd'  to check.  
+Always look at the Apache log files in `/var/logs/httpd`  to check.  
   
