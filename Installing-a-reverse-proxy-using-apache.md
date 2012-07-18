@@ -4,5 +4,7 @@ Ensure that port 80 is free on the server.  If you had installed anything else b
   
 ###Install Apache  
 Use this command  
-    yum install httpd
+ 
+    yum install httpd  
+
 to install apache  
