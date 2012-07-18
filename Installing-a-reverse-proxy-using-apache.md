@@ -48,6 +48,8 @@ Towards the end of the file, add the following lines to the `httpd.conf` file.
   
 In the above file, `domain.example.com` is the incoming domain, and  `localhost:8080` is the target where the reverse proxy should go to.  
   
+Once finished, restart Apache using the `service httpd restart` command.  
+
 
 ###Troubleshooting reverse proxy configs  
   
