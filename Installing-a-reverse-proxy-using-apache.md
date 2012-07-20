@@ -1,5 +1,6 @@
 #Installing a reverse proxy using Apache  
   
+(on a Linux machine)    
 Ensure that port 80 is free on the server.  If you had installed anything else before, disable it, or ensure iptables, the Linux firewall is free for port 80 and no forwarding items are there.  
   
 ###Install Apache  
