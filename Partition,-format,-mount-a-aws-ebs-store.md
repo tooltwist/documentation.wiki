@@ -1,3 +1,6 @@
+All instructions to be done as root user.  
+  
+
 # Partition first  
 
 Assuming /dev/sdf was the device that was attached when the EC2 instances was created.  
