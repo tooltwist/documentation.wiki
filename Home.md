@@ -1,8 +1,7 @@
 # Welcome to the documentation wiki!
 
 
-
-# Server setup
+## Server setup
 
 [[Installing a reverse proxy using Apache]]
 
@@ -11,3 +10,7 @@
   
 [[Partition, Format, Mount a AWS EBS store]]  
   
+
+## Support
+[[Release Notes]]
+[[Patches]]
