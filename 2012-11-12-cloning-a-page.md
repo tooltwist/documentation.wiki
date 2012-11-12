@@ -17,7 +17,7 @@ The cloning functionality is most commonly used when creating scratch and new ve
 
 2. The "status=approved" file from the widget being cloned is copied across. This status is ignored because the new widget is a scratch version, but the copied status file brings with it the history of the original widget.
 
-3. CSS and Javascript files for pages are named <widgetName>.css and <widgetName>.js. These files are not being renamed during the clone, resulting in the page snippets disappearing. Editing them will result in default page snippets.
+3. CSS and Javascript files for pages are named _widgetName_.css and _widgetName_.js. These files are not being renamed during the clone, resulting in the page snippets disappearing. Editing them will result in default page snippets.
  
 
 
