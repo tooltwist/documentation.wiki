@@ -7,9 +7,12 @@
 
 [[Installing GIT from source]]  
   
-  
 [[Partition, Format, Mount a AWS EBS store]]  
   
+## Designer Configuration
+[[Widget used by Search Pages]]
+
+
 
 ## Support
 [[Release Notes]]    
