@@ -10,7 +10,8 @@
 [[Partition, Format, Mount a AWS EBS store]]  
   
 ## Designer Configuration
-[[Widget used by Search Pages]]
+[[Default Search Page]]  
+[[Page Data Directory]]
 
 
 
