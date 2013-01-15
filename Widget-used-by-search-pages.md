@@ -3,7 +3,7 @@ For _Search_ Navpoints, the page will be chosen according to the following rules
 1. A user specified a page widget specified on the navpoint tab.  
 
 
-2. If the project contains a widget named `<projectName.pages.search` it will be used.  
+2. If the project contains a widget named `<projectName>.pages.search` it will be used.  
 
 
 3. A config variable named `defaultSearchPage`.  
