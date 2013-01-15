@@ -11,8 +11,10 @@ For _Search_ Navpoints, the page will be chosen according to the following rules
         <webapp>
           <name>webdesign</name>
           ...
-          <defaultSearchPage>myproject.pages.generic.search</defaultSearchPage>
-          ...
+          <config>
+            <defaultSearchPage>myproject.pages.generic.search</defaultSearchPage>
+            ...
+          </config>
         </webapp>
 
 If none of these can be found, an error will be written to the log file, and it will attempt to use a widget named `pages.search`, which probably doesn't exist and will lead to a page generation error being reported.
