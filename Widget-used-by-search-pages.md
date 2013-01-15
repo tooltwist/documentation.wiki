@@ -13,5 +13,5 @@ If none of these can be found, an error will be written to the log file, and it 
 
     2013-01-16 01:23:51,739 WARN  Navpoint - Search navpoint: no page ttdemo.pages.search exists, and configuration variable defaultSearchPage is not defined.
 
-
+This error message will be displayed repeatedly, until you fix the problem.
 --
