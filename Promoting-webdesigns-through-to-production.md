@@ -57,12 +57,14 @@ Moving files through these stages is done using the menu options from the _Repos
     		<sourceBranch>master</sourceBranch>
     		<destinationBranch>staging</destinationBranch>
     		<backgroundColor>yellow</backgroundColor>
+    		<requiredRole>ttdesigner-approve</requiredRole>
     	</gitPromote>
     	<gitPromote>
     		<label>Promote from staging to Production</label>
     		<sourceBranch>staging</sourceBranch>
     		<destinationBranch>production</destinationBranch>
     		<backgroundColor>red</backgroundColor>
+    		<requiredRole>ttdesigner-approve</requiredRole>
     	</gitPromote>
     </properties>
 
@@ -70,6 +72,21 @@ The _gitPromoteDirectory_ element defines a directory that will contain a git re
 
 
 Restart the server, and the new options should be available under the _repository_ menu.
+
+
+## Roles and Permissions
+
+The _Sync with Repository..._ menu option is displayed if the user has the ability to approve widgets (role ___ttdesigner-approve___).
+
+By default all promote menu options get displayed under the _Repository_ menu in the Designer, until such time as a _requiredRole_ is defined in _properties.xml_ (see the example above).
+
+To create a custom role use the ToolTwist administration screens:
+
+1. Use _Maintain Roles_ to define a new role (e.g. ttdesigner-promote-to-production).
+
+2. Add this role to _properties.xml_.
+
+3. Use _Role to User Mapping_ to control who sees the menu option.
 
 
 ## Important Note:
