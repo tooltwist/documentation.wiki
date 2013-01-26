@@ -15,12 +15,14 @@ These occur at the time a user accesses the page.
 
 Runtime errors are indicated by a small dot  _at the bottom_ on the right side of the icon.
 
+![Popup](https://raw.github.com/tooltwist/documentation/master/images/poweredBy-runtimeDot.png)
+
 ## Viewing errors
 The "powered by" icon is designed to look normal to regular users, and the small dots that indicate errors are not normally noticed. Placing the mouse over the dots gives no indication that they do anything useful, but if you click on them a dialog pops up containing details of the exceptions.
 
 This facility can also be used in the Designer.
 
-
+![Popup](https://raw.github.com/tooltwist/documentation/master/images/poweredBy-popup.png)
 
 
 
@@ -32,5 +34,7 @@ For this reason, the "Powered By" widget does not display exception errors if th
         # Is this server used in production?
         isProduction=Y
 
-On a busy website it can be hard to track down the cause of an error using log files if messages are being written from users accessing many pages. To track down an error on a specific page, temporarily change this configuration setting and restart the server. This will allow you to access the page and see it's errors via the "powered by" icon, without the clutter of other log file messages. _Important though: Remember to change the configuration back when you finish - you don't want to do anything to assist would-be hackers._
+On a busy website it can be hard to track down the cause of an error using log files if messages are being written from users accessing many pages. To track down an error on a specific page, temporarily change this configuration setting and restart the server. This will allow you to access the page and see it's errors via the "powered by" icon, without the clutter of other log file messages. _Important though: Remember to change the configuration back when you finish - you don't want to do anything to assist would-be hackers._  
+
+
 --
