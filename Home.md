@@ -18,7 +18,7 @@
 
 
 ## Designing Pages
-[[Why it's important to use the PoweredByToolTwist widget]]  
+[[Why the "Powered By Tooltwist" widget is important]]  
 
 
 ## Support
