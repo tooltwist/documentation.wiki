@@ -36,7 +36,9 @@ For this reason, the "Powered By" widget does not display exception errors if th
         # Is this server used in production?
         isProduction=Y
 
-On a busy website it can be hard to track down the cause of an error using log files if messages are being written from users accessing many pages. To track down an error on a specific page, temporarily change this configuration setting and restart the server. This will allow you to access the page and see it's errors via the "powered by" icon, without the clutter of other log file messages. _Important though: Remember to change the configuration back when you finish - you don't want to do anything to assist would-be hackers._  
+On a busy website it can be hard to track down the cause of an error using log files if messages are being written from users accessing many pages. To track down an error on a specific page, temporarily change this configuration setting and restart the server. This will allow you to access the page and see it's errors via the "powered by" icon, without the clutter of other log file messages.
+
+_Important: Remember to change the configuration back when you finish - you don't want to do anything to assist would-be hackers._  
 
 
 --
