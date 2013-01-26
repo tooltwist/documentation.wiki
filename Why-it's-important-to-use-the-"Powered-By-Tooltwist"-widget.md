@@ -7,13 +7,15 @@ The "Powered By" icon provides a method to determine if errors occurred for a pa
 ## Generation Errors
 These are errors that occurred at the time the page was being generated. When these errors occur, they effect the page no matter how many times the page is displayed, until such time as the page is generated again without errors.
 
-Generation errors are indicated by a small dot  _towards the top_ on the right side of the icon.
+Generation errors are indicated by a small ___blue___ dot to the right of the icon.
+
+![Popup](https://raw.github.com/tooltwist/documentation/master/images/poweredBy-productionDot.png)
 
 
 ## Runtime Errors
 These occur at the time a user accesses the page.
 
-Runtime errors are indicated by a small dot  _at the bottom_ on the right side of the icon.
+Runtime errors are indicated by a small ___green___ dot to the right of the icon.
 
 ![Popup](https://raw.github.com/tooltwist/documentation/master/images/poweredBy-runtimeDot.png)
 
