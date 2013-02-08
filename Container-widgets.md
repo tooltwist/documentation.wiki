@@ -129,3 +129,5 @@ This is the reverse of the saving method.
 In the example above we allow only a single child within our container widget. If you wish to have multiple children, you first need to have multiple droppable areas displayed in the Designer. The children can then be stored using different child indexes.
 
 For a sophisticated example, look at the source code for the grid widget.
+
+--
