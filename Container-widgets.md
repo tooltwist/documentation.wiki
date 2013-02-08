@@ -18,6 +18,9 @@ This involves several parts:
 
 Here's example code from the div widget:
 
+
+    	private static final String INDEX_OF_CHILD = "child";
+    
     	@Override
     	public void renderForDesigner(WbdGenerator generator, WbdWidget instance, UimData ud, WbdRenderHelper rh) throws WbdException
     		...
