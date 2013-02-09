@@ -7,6 +7,8 @@
 
 ## Development
 [[Container widgets]]  
+[[Custom page widgets]]  
+[[Creating a new Webdesign project]]  
 
 ## Server setup
 [[Installing a reverse proxy using Apache]]  
