@@ -55,7 +55,7 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 
 1. Choose an undefined class from the _Problems_ tab, press Command-Shift-T and enter the class name. This should show which jar file in 3rdPartyJars contains the class. Take note of the jar file's name, and the version if shown.
 
-1. On the dependencies tab press _Add..._ and in the _Enter groupid, artifactid or sha1 prefix or pattern_ field enter the name of the jar file. Search through the list for the jar file name. Expand the list below the jar file, select the correct version and press OK.
+1. On the dependencies tab press _Add..._ and in the _Enter groupid, artifactid or sha1 prefix or pattern_ field enter the name of the jar file. Search through the list for the jar file name. Expand the list below the jar file, select the correct version and press OK. ***Depending upon your project, you may wish to switch to a later version of jar files, be take note of any you change, and be sure to retest you application***.
 
 1. Press Command-S to save _pom.xml_ and the project will rebuild. Just repeat these steps util all the jar files are resolved.
 
