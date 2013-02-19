@@ -57,7 +57,9 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 
 1. On the dependencies tab press _Add..._ and in the _Enter groupid, artifactid or sha1 prefix or pattern_ field enter the name of the jar file. Search through the list for the jar file name. Expand the list below the jar file, select the correct version and press OK. ***Depending upon your project, you may wish to switch to a later version of jar files, be take note of any you change, and be sure to retest you application***.
 
-1. Press Command-S to save _pom.xml_ and the project will rebuild. Just repeat these steps util all the jar files are resolved.
+1. Press Command-S to save _pom.xml_ and the project will rebuild and update the _Problems_ tab.
+
+1. Repeat these steps until all the missing classes are resolved.
 
 
 Note that the dependencies of those jar files, and other projects are all calculated and displayed in the _Dependency Hierarchy_ tab. If there are any version conflicts this tab will help.
