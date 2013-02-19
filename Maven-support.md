@@ -17,11 +17,24 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 
 3. On the command line, go to your project and move your source to the new directory.(You'll need to do this one file/directory at a time, because moving src/* will try to move the main directory into itself).
 
-    $ git mv src/ttStd  src/main  
-    $ git mv src/META-INF/ src/main  
+        $ git mv src/ttStd  src/main  
+        $ git mv src/META-INF/ src/main  
 
+1. Git should recognise the source files as renamed, rather than deleted and created. Check the git status to check.
 
-4. Back in Eclipse, right click on the project and select Properties -> Java Build Path -> Source. Click on \project name/src\> and press _Remove_. Press OK.
+        $ git status  
+        # On branch 8.1-dev  
+        # Changes to be committed:  
+        #   (use "git reset HEAD <file>..." to unstage)  
+        #  
+        #	renamed:    src/META-INF/MANIFEST.MF -> src/main/META-INF/MANIFEST.MF  
+        #	renamed:    src/ttStd/basic/PublicSecurityPluggin.java -> src/main/ttStd/basic/PublicSecurityPluggin.java  
+        #	renamed:    src/ttStd/basic/UserSecurityPluggin.java -> src/main/ttStd/basic/UserSecurityPluggin.java  
+        #	renamed:    src/ttStd/company_maint/CompanyMaintUIM.java -> src/main/ttStd/company_maint/CompanyMaintUIM.java  
+        #	renamed:    src/ttStd/contact_maintenance/ContactMaintenanceUIM.java -> src/main/ttStd/contact_maintenance/ContactMaintenanceUIM.java  
+        ...
+
+4. Back in Eclipse, right click on the project and select _Properties -> Java Build Path -> Source_. Click on \<project name/src\> and press _Remove_. Press OK when you're finished.
 
 5. Right click on the project again and select New -> Source Folder. Enter __src/test__ for the Folder Name and press Finish.
 
