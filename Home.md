@@ -1,14 +1,15 @@
 # Welcome to the documentation wiki!
 
 
-## Designing Pages
+## Designing Pages / Designer
 [[Why the "Powered By Tooltwist" widget is important]]  
 
 
-## Development
+## Development / Workbench
 [[Container widgets]]  
 [[Custom page widgets]]  
 [[Creating a new Webdesign project]]  
+[[Maven support]]  
 
 ## Server setup
 [[Installing a reverse proxy using Apache]]  
