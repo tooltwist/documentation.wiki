@@ -12,8 +12,7 @@ See http://stackoverflow.com/questions/4859825/how-to-add-maven-managed-dependen
 IMPORTANT: Make sure _all_ your changes are committed to git, or else they may be lost.
 
 ### Move the source to Maven's directory naming conventions
-1. Right click on the project and select New -> Source Folder.
-2. Enter "___src/main___" as the Folder Name, and check ___Update Exclusion Filters in other source folders to solve nesting___. Click OK.
+1. Right click on the project and select _New -> Source Folder_. Enter "___src/main___" as the Folder Name, and check ___Update Exclusion Filters in other source folders to solve nesting___. Click OK.
 
 3. On the command line, go to your project and move your source to the new directory. You'll need to do this one file/directory at a time, because moving src/* will try to move the main directory into itself.
 
