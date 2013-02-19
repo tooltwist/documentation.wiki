@@ -1,13 +1,12 @@
-
-### Installation
+## Installation
 In Eclipse, go to the _Eclipse MarketPlace_ and install the m2e-wtp feature.
 
-### One-time setup
+#### One-time setup
     mvn -Declipse.workspace=<eclipse workspace directory> eclipse:add-maven-repo
 
 See http://stackoverflow.com/questions/4859825/how-to-add-maven-managed-dependencies-library-in-build-path-eclipse
 
-## For the Project
+## Converting a Project
 
 #### Commit all changes
 IMPORTANT: Make sure _all_ your changes are committed to git, or else they may be lost.
@@ -30,6 +29,10 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 ## Convert to be a Maven project
 * Right click on project -> Configure -> Convert to Maven Project.  If the "Create new POM" dialog is displayed, enter the customer's URL (e.g. com.tooltwist) for the group ID. Version will be based upon your project (e.g. 0.0.1-SNAPSHOT).
 
-## Update the POM File
-Open ___pom.xml___, and select dependencies.
+## Updating Project Dependencies
+* In the project properties, go to _Java Build Path_ -> _Projects_. Take note of the referenced projects, and then remove any that are already available via Maven. This includes tooltwist, ttStd, ttWbd, XData, and any projects you've already converted. Press OK when you've finished.
+
+* Open ___pom.xml___, and select the dependencies tab. Add each of the project dependencies you deleted to this screen. The _Select Dependency_ dialog is easy to use if you use the auto-complete feature - press Control-Space to get a list of allowable values.
+
+
 --
