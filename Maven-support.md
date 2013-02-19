@@ -64,4 +64,41 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 
 Note that the dependencies of those jar files, and other projects are all calculated and displayed in the _Dependency Hierarchy_ tab. If there are any version conflicts this tab will help.
 
+
+## Specific Dependency problems
+
+#### log4j
+Recent versions of Log4j reference dependencies not available in Maven Central. The solution is to insert the code below into your pom.xml.
+http://unitstep.net/blog/2009/05/18/resolving-log4j-1215-dependency-problems-in-maven-using-exclusions/
+
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <version>1.2.15</version>
+      <scope>provided</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>javax.mail</groupId>
+          <artifactId>mail</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>javax.jms</groupId>
+          <artifactId>jms</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.sun.jdmk</groupId>
+          <artifactId>jmxtools</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.sun.jmx</groupId>
+          <artifactId>jmxri</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+
+#### Oracle
+Oracle's licensing prevents the jar files from being included in public repositories.
+See http://stackoverflow.com/questions/1074869/find-oracle-jdbc-driver-in-maven-repository
+
+
 --
