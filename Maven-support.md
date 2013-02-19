@@ -15,7 +15,7 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 1. Right click on the project and select New -> Source Folder.
 2. Enter "___src/main___" as the Folder Name, and check ___Update Exclusion Filters in other source folders to solve nesting___. Click OK.
 
-3. On the command line, go to your project and move your source to the new directory.(You'll need to do this one file/directory at a time, because moving src/* will try to move the main directory into itself).
+3. On the command line, go to your project and move your source to the new directory. You'll need to do this one file/directory at a time, because moving src/* will try to move the main directory into itself.
 
         $ git mv src/ttStd  src/main  
         $ git mv src/META-INF/ src/main  
@@ -34,7 +34,7 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
         #	renamed:    src/ttStd/contact_maintenance/ContactMaintenanceUIM.java -> src/main/ttStd/contact_maintenance/ContactMaintenanceUIM.java  
         ...
 
-4. Back in Eclipse, right click on the project and select _Properties -> Java Build Path -> Source_. Click on \<project name/src\> and press _Remove_. Press OK when you're finished.
+4. Back in Eclipse, right click on the project and select _Properties -> Java Build Path -> Source_. Click on _\<project name\>/src_ and press _Remove_. Press OK when you're finished.
 
 5. Right click on the project again and select New -> Source Folder. Enter __src/test__ for the Folder Name and press Finish.
 
@@ -48,6 +48,18 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 
 1. From the top menu, select _Project -> Clean..._, select your project and press OK. Your project should now build cleanly.
 
+### Use Maven dependencies for 3rd party jars
+1. Back in the project's _Properties -> Java Build Path -> Libraries_ tab, remove _3rdPartyJars_. This will probably cause errors, and show undefined classes on the Eclipse _Problems_ tab.
 
+1. Open _pom.xml_ for your project an go to the _Dependencies_ tab. For each undefined class, we'll need to add a Maven controlled jar to this list.
+
+1. Choose an undefined class from the _Problems_ tab, press Command-Shift-T and enter the class name. This should show which jar file in 3rdPartyJars contains the class. Take note of the jar file's name, and the version if shown.
+
+1. On the dependencies tab press _Add..._ and in the _Enter groupid, artifactid or sha1 prefix or pattern_ field enter the name of the jar file. Search through the list for the jar file name. Expand the list below the jar file, select the correct version and press OK.
+
+1. Press Command-S to save _pom.xml_ and the project will rebuild. Just repeat these steps util all the jar files are resolved.
+
+
+Note that the dependencies of those jar files, and other projects are all calculated and displayed in the _Dependency Hierarchy_ tab. If there are any version conflicts this tab will help.
 
 --
