@@ -27,13 +27,9 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 
 5. Right click on the project again and select New -> Source Folder. Enter __src/test__ for the Folder Name and press Finish.
 
-* 
-* Create new 
-
+## Convert to be a Maven project
 * Right click on project -> Configure -> Convert to Maven Project.  If the "Create new POM" dialog is displayed, enter the customer's URL (e.g. com.tooltwist) for the group ID. Version will be based upon your project (e.g. 0.0.1-SNAPSHOT).
 
-
-
-Create a POM file in your project
-
+## Update the POM File
+Open ___pom.xml___, and select dependencies.
 --
