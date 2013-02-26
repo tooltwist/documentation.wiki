@@ -35,12 +35,11 @@ add new a folder and enter the name as **temp/0.1**
 ![step4](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step4.png)
 
 
-5) Right click the **widgets** folder and add a new file. Enter the name of the file as **project.xml**, with the following content.  
-
-NOTE: * substitute the "trackMotion_t" to your tooltwist project name.  
-
+5) Right click the **widgets** folder and add a new file. Enter the name of the file as **project.xml**, with the following content.    
 
 ![step5](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step5.png)
+
+NOTE: * substitute the "trackMotion_t" to your tooltwist project name.
 
 
 6) Right click again the **widgets** folder and add a new file. Enter the name of the file as **properties.xml**, with the following content.  
@@ -51,7 +50,7 @@ NOTE: * If you don't have a gitPromote folder, you need to create a new one an u
 
 _/tooltwist/tooltwist_osx_8.0-beta/_ 
 
-then create a new folder and specify the name of the project. This is used for specifying the value `<gitPromoteDirectory></gitPromoteDirectory>` 
+then create a new folder and specify the name of the project. This is used for specifying the value `<gitPromoteDirectory></gitPromoteDirectory>`  
 
 
 7) Defining navpoints.   
