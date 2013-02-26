@@ -49,7 +49,7 @@ NOTE: * substitute the "trackMotion_t" to your tooltwist project name.
 
 NOTE: * If you don't have a gitPromote folder, you need to create a new one an under this directory:  
 
-/tooltwist/tooltwist_osx_8.0-beta/  
+_/tooltwist/tooltwist_osx_8.0-beta/_ 
 
 then create a new folder and specify the name of the project. This is used for specifying the value in <gitPromoteDirectory></gitPromoteDirectory>  
 
