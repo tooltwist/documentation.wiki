@@ -14,7 +14,7 @@ _Figure below used the name "trackMotion" as the project name._
 
 
 3) Under the **widgets** folder, add the following directories.  
-  NOTE: the following names are mandatory. (* as your project name)  
+  _NOTE: the following names are mandatory. (* as your project name)_  
 
 *_cutouts  
 *_images  
