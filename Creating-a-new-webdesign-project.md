@@ -35,7 +35,7 @@ add new a folder and enter the name as **temp/0.1**
 ![step4](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step4.png)
 
 
-5) Right click the **widgets** folder and add a new file. Enter the name of the file as "project.xml", with the following content.  
+5) Right click the **widgets** folder and add a new file. Enter the name of the file as **project.xml**, with the following content.  
 
 NOTE: * substitute the "trackMotion_t" to your tooltwist project name.  
 
@@ -43,7 +43,7 @@ NOTE: * substitute the "trackMotion_t" to your tooltwist project name.
 ![step5](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step5.png)
 
 
-6) Right click again the **widgets** folder and add a new file. Enter the name of the file as "properties.xml", with the following content.  
+6) Right click again the **widgets** folder and add a new file. Enter the name of the file as **properties.xml**, with the following content.  
 
 NOTE: * If you don't have a gitPromote folder, you need to create a new one an under this directory:  
 
