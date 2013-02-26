@@ -7,7 +7,7 @@
      - **navpoints**  
      - **widgets**  
 
-Figure below used the name "trackMotion" as the project name.  
+_Figure below used the name "trackMotion" as the project name._  
 
 ![step2](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step2.png)
 ***
@@ -72,7 +72,6 @@ NOTE: * substitute the "trackMotion_t" to your tooltwist project name.
       </properties>
 
 ![step6](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step6.png)
-***
 
 NOTE: * If you don't have a gitPromote folder, you need to create a new one an under this directory:  
 
