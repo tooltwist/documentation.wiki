@@ -30,7 +30,7 @@ Figure below used the name "trackMotion" as the project name.
  - *_pages  
  - *_zones  
 
-add new a folder and enter the name as temp/0.1  
+add new a folder and enter the name as **temp/0.1**  
 
 ![step4](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step4.png)
 
