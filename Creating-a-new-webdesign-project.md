@@ -77,12 +77,23 @@ NOTE: * If you don't have a gitPromote folder, you need to create a new one an u
 
 _/tooltwist/tooltwist_osx_8.0-beta/_ 
 
-then create a new folder and specify the name of the project. This is used for specifying the value              `<gitPromoteDirectory></gitPromoteDirectory>`    
+then create a new folder and specify the name of the project. This is used for specifying the value in              `<gitPromoteDirectory></gitPromoteDirectory>`    
 ***
 
 7) Defining navpoints.   
 
   Right click the **navpoints** folder and add a new file. Enter the name of your project. example "trackMotion.xml". With the following initial content.  
+
+	<navpoint>  
+	  <id>trackMotion</id>  
+	  <newId>0</newId>  
+	  <type>group</type>  
+	  <label>trackMotion</label>  
+	  <url></url>  
+	  <useSSL>N</useSSL>  
+	  <notes>Various navpoints for trackMotion</notes>  
+	  <onlyContainsAliases>N</onlyContainsAliases>  
+	</navpoint>
 	
 ![step7](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step7.png)
 ***
