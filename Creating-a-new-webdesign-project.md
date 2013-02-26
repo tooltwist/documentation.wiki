@@ -1,5 +1,4 @@
-1) In the Tooltwist Workbench menubar, Select File -> New -> Folder and choose webdesign project.  
-   Specify the name of the folder and click Finish.  
+1) In the Tooltwist Workbench menubar, Select File -> New -> Folder and choose webdesign project. Specify the name of the folder and click Finish.  
 
 ![step1](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step1.png)
 ***
