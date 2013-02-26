@@ -51,7 +51,7 @@ NOTE: * If you don't have a gitPromote folder, you need to create a new one an u
 
 _/tooltwist/tooltwist_osx_8.0-beta/_ 
 
-then create a new folder and specify the name of the project. This is used for specifying the value in <gitPromoteDirectory></gitPromoteDirectory>  
+then create a new folder and specify the name of the project. This is used for specifying the value `<gitPromoteDirectory></gitPromoteDirectory>` 
 
 
 7) Defining navpoints.   
