@@ -73,7 +73,7 @@ NOTE: * substitute the "trackMotion_t" to your tooltwist project name.
 
 ![step6](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step6.png)
 
-NOTE: * If you don't have a gitPromote folder, you need to create a new one an under this directory:  
+NOTE: * If you don't have a **gitPromote** folder, you need to create a new one an under this directory:  
 
 _/tooltwist/tooltwist_osx_8.0-beta/_ 
 
