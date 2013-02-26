@@ -1,5 +1,3 @@
-Creating a webdesign project from the scratch.
-
 1) In the Tooltwist Workbench menubar, Select File -> New -> Folder and choose webdesign project then specify the name of the project and click Finish.  
 
 ![step1](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step1.png)
