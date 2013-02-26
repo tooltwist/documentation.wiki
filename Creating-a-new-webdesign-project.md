@@ -12,7 +12,7 @@ Figure below used the name "trackMotion" as the project name.
 
 
 3) Under the widgets folder, add the following directories.  
-  NOTE: the following names are mandatory.  
+  NOTE: the following names are mandatory. (* as your project name) 
      * _cutouts  
      * _images  
      * _pages  
