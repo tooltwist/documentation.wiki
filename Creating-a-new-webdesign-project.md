@@ -52,6 +52,25 @@ NOTE: * substitute the "trackMotion_t" to your tooltwist project name.
 
 6) Right click again the **widgets** folder and add a new file. Enter the name of the file as **properties.xml**, with the following content.  
 
+      <properties>  
+	       <gitUserName>test</gitUserName>  
+	       <gitPassword>test</gitPassword>  
+ 
+	       <gitPromoteDirectory>/tooltwist/tooltwist_osx_8.0-beta/gitPromote/trackMotion</gitPromoteDirectory>  
+	       <gitPromote>  
+		      <label>Promote from test to Staging</label>  
+		      <sourceBranch>development</sourceBranch>  
+		      <destinationBranch>staging</destinationBranch>  
+		      <backgroundColor>yellow</backgroundColor> 
+	     </gitPromote>  
+	      <gitPromote>  
+		       <label>Promote from staging to Production</label>  
+		       <sourceBranch>staging</sourceBranch>  
+		       <destinationBranch>production</destinationBranch>  
+		       <backgroundColor>red</backgroundColor>  
+	      </gitPromote>  
+      </properties>
+
 ![step6](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step6.png)
 
 NOTE: * If you don't have a gitPromote folder, you need to create a new one an under this directory:  
@@ -70,4 +89,4 @@ then create a new folder and specify the name of the project. This is used for s
 
 8) This will be the hierarchy of the webdesign project.  
 
-![step8](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step8.png)g)
+![step8](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step8.png)
