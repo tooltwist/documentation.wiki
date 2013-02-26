@@ -25,10 +25,10 @@ Figure below used the name "trackMotion" as the project name.
 
 4) To load the directories in the designer, you need to provide a temp folder for the following:  
 
- - *_cutouts  
- - *_images  
- - *_pages  
- - *_zones  
+    * _cutouts  
+    * _images  
+    * _pages  
+    * _zones  
 
 add new a folder and enter the name as **temp/0.1**  
 
