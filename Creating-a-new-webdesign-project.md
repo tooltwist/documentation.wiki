@@ -15,20 +15,21 @@ Figure below used the name "trackMotion" as the project name.
 
 3) Under the **widgets** folder, add the following directories.  
   NOTE: the following names are mandatory. (* as your project name)  
-     * _cutouts  
-     * _images  
-     * _pages  
-     * _zones  
+
+*_cutouts  
+*_images  
+*_pages  
+*_zones  
      
 ![step3](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step3.png)
      
 
 4) To load the directories in the designer, you need to provide a temp folder for the following:  
 
-  * _cutouts  
-  * _images  
-  * _pages  
-  * _zones  
+*_cutouts  
+*_images  
+*_pages  
+*_zones 
 
 add new a folder and enter the name as **temp/0.1**  
 
@@ -36,6 +37,13 @@ add new a folder and enter the name as **temp/0.1**
 
 
 5) Right click the **widgets** folder and add a new file. Enter the name of the file as **project.xml**, with the following content.    
+
+     <project>  
+              <includeProject>tooltwist</includeProject>  
+              <includeProject>ttStd</includeProject>  
+              <includeProject>ttWbd</includeProject>  
+              <includeProject>trackMotion_t</includeProject>  
+    </project> 
 
 ![step5](https://raw.github.com/tooltwist/documentation/master/images/webdesign/step5.png)
 
