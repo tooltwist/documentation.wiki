@@ -11,24 +11,26 @@ If you wish to return to using the menu, change *enabled* to false and restart t
 
 ### Accessing Maintenance screens
 
-User Maintenance
-http://hostname:38080/ttsvr/login?initialMenuOption=entity_D.phinza.sysUserMaster
+User Maintenance  
+http://hostname:38080/ttsvr/login?initialMenuOption=entity_D.phinza.sysUserMaster  
 
-Maintain Roles
-http://hostname:38080/ttsvr/login?initialMenuOption=entity_D.phinza.sysRoles
+Maintain Roles  
+http://hostname:38080/ttsvr/login?initialMenuOption=entity_D.phinza.sysRoles  
 
-User to Role Mapping
-http://hostname:38080/ttsvr/login?initialMenuOption=roleManagement
+User to Role Mapping  
+http://hostname:38080/ttsvr/login?initialMenuOption=roleManagement  
 
-User to Group Mapping
-http://hostname:38080/ttsvr/login?initialMenuOption=userGroupMap
+User to Group Mapping  
+http://hostname:38080/ttsvr/login?initialMenuOption=userGroupMap  
 
-Group to Role Mapping
-http://hostname:38080/ttsvr/login?initialMenuOption=groupRole
+Group to Role Mapping  
+http://hostname:38080/ttsvr/login?initialMenuOption=groupRole  
 
-User preferences
-http://hostname:38080/ttsvr/login?initialMenuOption=changePassword
+User preferences  
+http://hostname:38080/ttsvr/login?initialMenuOption=changePassword  
 
-Change user password
-admChangeUserPwd
+Change user password  
+http://hostname:38080/ttsvr/login?initialMenuOption=admChangeUserPwd  
+
+
 --
