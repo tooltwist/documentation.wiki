@@ -1,6 +1,6 @@
-Groovy is a Java-like language with the syntax relaxed, making it more like Ruby and other scripting languages. It declares types implicitly, and contains many shortcuts.  Java is actually a subset of Groovy, so you can switch to native Java at any time.
+Groovy is a Java-like language with the syntax relaxed, making it more like Ruby and other scripting languages. It declares types implicitly, and contains many shortcuts.
 
-Groovy compiles down to Java .class files, and you can jump seamlessly from a Groovy class to a Java class and visa versa. Groovy is fully supported in Eclipse, with auto-complete and debugging.
+Java is actually a subset of Groovy, so you can switch to native Java at any time. Groovy compiles down to Java .class files, and you can jump seamlessly from a Groovy class to a Java class and visa versa. Groovy is fully supported in Eclipse, with auto-complete and debugging.
 
 One huge pain in Java is creating JSON and HTML. Look how easy it is in Groovy….
 
@@ -36,10 +36,10 @@ Groovy also works nicely with XData:
 			println "${cnt++} name=${name}"
 		}
 
-### Learn Groovy in 20 minutes
-A quick tutorial can be found at http://www.ibm.com/developerworks/java/tutorials/j-groovy/j-groovy-pdf.pdf. Read chapter 2, then skip to page 16. __Don't follow the installation instructions in this document__.
+## Learn Groovy in 20 minutes
+A quick tutorial can be found at http://www.ibm.com/developerworks/java/tutorials/j-groovy/j-groovy-pdf.pdf. Read chapter 2, then skip to page 16. Don't follow the installation instructions in the tutorial, as they are out of date.
 
-### Installing Groovy
+## Installing Groovy
 In Eclipse, go to _Help->Eclipse Marketplace..._ and search for _Groovy_. Select "Groovy-Eclipse for Juno" (or whatever your version is) and press Finish.
 
 When you create a new project, you might get an error:
@@ -50,7 +50,7 @@ When you create a new project, you might get an error:
 To fix this, open the project properties and go to _Java Build Path->Libraries_, and delete _Groovy DSL Support_. If you want to use DSL (Domain Specific Language), you'll have to work out the problem (then update this page).
 
 
-### Other information
+## Other information
 http://groovy.codehaus.org/For+those+new+to+both+Java+and+Groovy
 
 --
