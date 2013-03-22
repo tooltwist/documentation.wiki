@@ -10,6 +10,7 @@
 [[Custom page widgets]]  
 [[Creating a new Webdesign project]]  
 [[Maven support]]  
+[[Groovy]]  
 
 ## Server setup
 [[Installing a reverse proxy using Apache]]  
