@@ -15,7 +15,15 @@ Steps for creating a new widgets
 
 6. Documentation
 
+7. Signoff by creatives, programmers, QA, and store manager.
+
 =====> Ready for Store
 
 
 To use on a site, the final step is to map it onto an XDS data source (shim).
+
+#### Responsibility
+1 to 3 - creatives
+4 to 6 - programmers
+Note however that close collaboration, and iterative design occurs from step 4 onwards.
+
