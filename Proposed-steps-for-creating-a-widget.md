@@ -23,7 +23,10 @@ Steps for creating a new widgets
 To use on a site, the final step is to map it onto an XDS data source (shim).
 
 #### Responsibility
-1 to 3 - creatives
-4 to 6 - programmers
-Note however that close collaboration, and iterative design occurs from step 4 onwards.
+1 to 3 - creatives  
+4 to 6 - programmers  
+Note however that close collaboration, and iterative design occurs from step 4 onwards.  
 
+As a rule of thumb, the template and CSS files belong to creatives, and the production helper belongs to the programmers. The javascript sits somewhere in between.
+
+--
