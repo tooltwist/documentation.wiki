@@ -3,11 +3,11 @@ Steps for creating a new widgets
 
 ![Widget Development Steps](https://raw.github.com/tooltwist/documentation/master/images/widgetDevelopmentSteps.png)
 
-1. Cutout - usually the result of a Slice and Dice
+1. **Cutout** - usually the result of a Slice and Dice
 
-2. Static HTML
+2. **Static HTML**
 
-3. Templated HTML (mustang) + Example data
+3. **Templated HTML (mustang) + Example data**
 
 4. HTML template + Production helper (logic) + Example data
 
@@ -27,6 +27,8 @@ To use on a site, the final step is to map it onto an XDS data source (shim).
 4 to 6 - programmers  
 Note however that close collaboration, and iterative design occurs from step 4 onwards.  
 
-As a rule of thumb, the template and CSS files belong to creatives, and the production helper belongs to the programmers. The javascript sits somewhere in between.
+As a rule of thumb, the template and CSS files belong to creatives, and the production helper belongs to the programmers. Javascript sits somewhere in between, depending upon the nature of the project.
+
+Note that it's important that the HTML template contains no active UI elements (e.g. links, mouseovers, etc) or Javascript, as these may interfere with the Designer.
 
 --
