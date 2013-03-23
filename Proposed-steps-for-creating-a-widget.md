@@ -27,6 +27,8 @@ To use on a site, the final step is to map it onto an XDS data source (shim).
 4 to 6 - programmers, using Workbench  
 Note however that close collaboration, and iterative design occurs from step 4 onwards.  
 
+In the case where the design is unknown, but the logic is, an inverted process can be used, where the programmer creates a skeletal template and begins at step 4, and then as the creatives evolve the design (starting from 2) they can catch up.
+
 As a rule of thumb, the template and CSS files belong to creatives, and the production helper belongs to the programmers. Javascript sits somewhere in between, depending upon the nature of the project.
 
 Note that it's important that the HTML template contains no active UI elements (e.g. links, mouseovers, etc) or Javascript, as these may interfere with the Designer.
