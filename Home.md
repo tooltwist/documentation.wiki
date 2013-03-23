@@ -5,7 +5,7 @@
 [[Why the "Powered By Tooltwist" widget is important]]  
 
 
-## Development / Workbench
+## Programming / Workbench
 [[Container widgets]]  
 [[Custom page widgets]]  
 [[Creating a new Webdesign project]]  
@@ -28,6 +28,10 @@
 ## Support
 [[Release Notes]]    
 [[Patches]]    
+
+## Future
+[[Proposed Steps for Creating a Widget]]  
+
 
 
 --
