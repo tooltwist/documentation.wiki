@@ -48,13 +48,17 @@ IMPORTANT: Make sure _all_ your changes are committed to git, or else they may b
 
 4. Back in Eclipse, right click on the project and select _Properties -> Java Build Path -> Source_. Click on _\<project name\>/src_ and press _Remove_. Press OK when you're finished.
 
-5. Right click on the project again and select New -> Source Folder. Enter __src/test__ for the Folder Name and press Finish.
+5. Right click on the project again and select New -> Source Folder. Enter __src/main/java__ for the Folder Name and press Finish.
+
+6. Right click on the project again and select New -> Source Folder. Enter __src/test/java__ for the Folder Name and press Finish.
 
 ### Add Maven nature to the project
 * Right click on project -> Configure -> Convert to Maven Project.  If the "Create new POM" dialog is displayed, enter the customer's URL (e.g. com.tooltwist) for the group ID. Version will be based upon your project (e.g. 0.0.1-SNAPSHOT).
 
 ### Updating Project Dependencies
 1. In the project properties, go to _Java Build Path_ -> _Projects_. Take note of the referenced projects, and then remove any that are already available via Maven. This includes tooltwist, ttStd, ttWbd, XData, and any projects you've already converted. Press OK when you've finished.
+
+1. Remove any jar files in WebContent/WEB-INF/lib.
 
 1. Open ___pom.xml___, and select the dependencies tab. Add each of the project dependencies you deleted to this screen. The _Select Dependency_ dialog is easy to use if you use the auto-complete feature - press Control-Space to get a list of allowable values. For tooltwist, ttStd and ttWbd, the Group Id is _com.tooltwist_.
 
