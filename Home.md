@@ -11,6 +11,7 @@
 [[Creating a new Webdesign project]]  
 [[Maven support]]  
 [[Groovy support]]  
+[[Mustache support]]  
 
 ## Server setup
 [[Installing a reverse proxy using Apache]]  
