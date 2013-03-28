@@ -1,4 +1,3 @@
-
 ### Step 1 - Create a new account 
 On the remote server, log on as root and create a new user nexus.
 
@@ -49,9 +48,9 @@ Then check you can access Nexus from your browser at http://50.56.244.123:8081/n
 
 
 ## Links
-http://www.sonatype.com/books/nexus-book/reference/index.html
-http://www.sonatype.org
-http://alexander.holbreich.org/2012/10/sonatype-nexus-setup/
+http://www.sonatype.com/books/nexus-book/reference/index.html    
+http://www.sonatype.org    
+http://alexander.holbreich.org/2012/10/sonatype-nexus-setup/    
 
 
 
