@@ -11,6 +11,6 @@ There's a great utility at http://logback.qos.ch/translator/, where you simply p
 
 
 ### Other links
-
+http://logback.qos.ch/index.html  
 http://bachman.pl/devel/logback-maven-config-in-2-minutes/  
 http://logback.qos.ch/manual/configuration.html  
