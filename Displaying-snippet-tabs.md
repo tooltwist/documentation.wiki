@@ -18,6 +18,10 @@ One major advantage of this feature, is that it allows Web Designers and other p
 
 One the appearance has been adjusted, the web designer can notify to programmer to copy the snippets back to the original widget's configuration directory.
 
+## Permissions
+Tabs to edit snippets are only displayed if the user has the correct file permissions. The following rules are used:
+
+     -- Ryan, can you fill this in please --
 
 --
 
