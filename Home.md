@@ -32,6 +32,8 @@
 ## Future
 [[Proposed Steps for Creating a Widget]]  
 
+## Topics for v8.0
+[[Displaying snippet tabs]] 
 
 ## Topics for v8.1
 [[Maven support]]  
