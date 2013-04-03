@@ -19,3 +19,5 @@ One major advantage of this feature, is that it allows Web Designers and other p
 One the appearance has been adjusted, the web designer can notify to programmer to copy the snippets back to the original widget's configuration directory.
 
 
+--
+
