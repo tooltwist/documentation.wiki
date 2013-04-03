@@ -1,0 +1,10 @@
+Up till v8.1 ToolTwist has used log4j as it's industry standard logging library. In v8.1 it's time to upgrade to the newer _logback_ library (initiated by the same developer).
+
+### Converting source code
+The logback API is almost identical to that of log4j, so the conversion process is quite simple.
+
+
+
+
+### Converting config files
+There's a great utility at http://logback.qos.ch/translator/, where you simply paste in the text of your log4j config file, and it will display the equivalent logback config.
