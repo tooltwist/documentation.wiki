@@ -8,3 +8,9 @@ The logback API is almost identical to that of log4j, so the conversion process 
 
 ### Converting config files
 There's a great utility at http://logback.qos.ch/translator/, where you simply paste in the text of your log4j config file, and it will display the equivalent logback config.
+
+
+### Other links
+
+http://bachman.pl/devel/logback-maven-config-in-2-minutes/  
+http://logback.qos.ch/manual/configuration.html  
