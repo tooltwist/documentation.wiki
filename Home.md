@@ -9,9 +9,7 @@
 [[Container widgets]]  
 [[Custom page widgets]]  
 [[Creating a new Webdesign project]]  
-[[Maven support]]  
-[[Groovy support]]  
-[[Mustache support]]  
+
 
 ## Server setup
 [[Installing a reverse proxy using Apache]]  
@@ -35,5 +33,10 @@
 [[Proposed Steps for Creating a Widget]]  
 
 
+## Topics for v8.1
+[[Maven support]]  
+[[Groovy support]]  
+[[Mustache support]]  
+[[Converting from log4j to logback]]  
 
 --
