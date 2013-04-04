@@ -19,9 +19,8 @@ One major advantage of this feature, is that it allows Web Designers and other p
 Once the appearance has been adjusted, the web designer can notify to programmer to copy the snippets back to the original widget's configuration directory. (In a later version this will be more automated)
 
 ## Permissions
-Tabs to edit snippets are only displayed if the user has the correct file permissions. The following rules are used:
+Tabs to edit snippets are only displayed if the user has the correct file permissions. The following roles are used:
 
-     -- Ryan, can you fill this in please --
-
---
-
+* Edit JSP (ttDesigner-jsp) - to modify snippet with .html or .jsp extension.
+* Edit CSS (ttDesigner-css) - to modify snippet with .css extension.
+* Edit Javascript (ttDesigner-javascript) - to modify snippet with .js extension.
