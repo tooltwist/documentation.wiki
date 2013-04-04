@@ -24,3 +24,7 @@ Tabs to edit snippets are only displayed if the user has the correct file permis
 * Edit JSP (ttDesigner-jsp) - to modify snippet with .html or .jsp extension.
 * Edit CSS (ttDesigner-css) - to modify snippet with .css extension.
 * Edit Javascript (ttDesigner-javascript) - to modify snippet with .js extension.
+
+In v8.1 we now bypass the menu by default, so you'll need to temporarily access the menu again while you update user permissions. See https://github.com/tooltwist/documentation/wiki/Bypassing-the-menu for how to do this.
+
+--
