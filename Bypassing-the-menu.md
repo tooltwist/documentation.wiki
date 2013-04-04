@@ -7,7 +7,7 @@ For the Designer, this done with config/conf/loginRedirect.xml:
     	<class>tooltwist.wbd.RedirectToDesignerUIM</class>
     </redirect>
 
-To temporarily access the menu, login using http://hostname:38080/ttsvr/login?initialMenuOption=menu  
+To temporarily access the menu, login using http://hostname:38080/ttsvr/login?initialMenuOption=menu  (Phil April 2013 - not sure if this works, seems to get an error going into User Maintenance screens)
 
 If you wish to permanently return to using the menu, change *enabled* to false and restart the server.
 
