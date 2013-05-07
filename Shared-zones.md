@@ -13,7 +13,7 @@ There is one restriction on the way shared zones are used: since the zone code i
 ## Using Shared Zones
 Shared zones are created in the same way as regular zones, from the _File->New..._ menu. Similarly they are placed on pages the same way as regular zones, by simply dragging and dropping.
 
-A shared zone will have a navpoint automatically created, similarly to ajax zones, under the _shared zones_ navpoint group. If this group does not already exist, add it in the designer alongside the existing ajaxZones group, then update the navpoint definition file by hand to change the navpoint id.
+A shared zone will have a navpoint automatically created, similarly to ajax zones, under the _shared zones_ navpoint group. If this group does not already exist, add it in the designer alongside the existing ajaxZones group, then update the navpoint definition file by hand to change the navpoint id to **sharedZones**.
 
     <navpoint>
       <id>sharedZones</id>
@@ -46,5 +46,8 @@ Restart the server, then:
 2. Generate the navpoint for the shared zone, found under the _Shared Zones_ navpoint group.
 3. Generate all pages that use the zone.
 
----
+The pages should then work as usual, but using the shared zone. Remember that any time the zone is changed, it's navpoint must be regenerated.
+
+
+--
 
