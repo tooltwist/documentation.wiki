@@ -33,7 +33,8 @@
 [[Proposed Steps for Creating a Widget]]  
 
 ## Topics for v8.0
-[[Displaying snippet tabs]] 
+[[Displaying snippet tabs]]  
+[[Shared Zones]] (from May 2013)  
 
 ## Topics for v8.1
 [[Maven support]]  
