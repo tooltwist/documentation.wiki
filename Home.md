@@ -9,6 +9,7 @@
 [[Container widgets]]  
 [[Custom page widgets]]  
 [[Creating a new Webdesign project]]  
+[[Installing JSHint]]  
 
 
 ## Server setup
