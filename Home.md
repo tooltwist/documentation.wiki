@@ -36,7 +36,7 @@
 [[Adding a project to Maven Central]] (short version)    
 [[Submitting a project to Maven Central]] (from XData project)  
 [[Setting up a private remote Maven repository]]  
-
+[[Requesting a new project]] (i.e. notes for Phil)
 
 ## Topics for v8.0
 [[Displaying snippet tabs]]  
