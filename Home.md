@@ -33,6 +33,9 @@
 ## Future
 [[Proposed Steps for Creating a Widget]]  
 
+## Miscellaneous
+[[Adding a project to Maven Central]]  
+
 ## Topics for v8.0
 [[Displaying snippet tabs]]  
 [[Shared Zones]] (from May 2013)  
