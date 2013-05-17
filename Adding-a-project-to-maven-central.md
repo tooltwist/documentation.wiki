@@ -12,18 +12,32 @@ Firstly a user account needs to be created (we already have one for tooltwist), 
 
 In terms of how to set up your pom.xml, the easiest thing is to copy the pom.xml from the xdata project and make modifications.
 
+
+## Deploying the project
 Here are a few different build options:
 
-#### mvn clean
-Remove files created by a previous build
+Removes files created by a previous build:
 
-#### mvn install
+    mvn clean
+
 Build the project and install it in the local repository (~/.m2/repository/...)
 
+    mvn install
 
-#### mvn release:prepare
-This will build the project, submit it to Github and ad a git tag for the version number, and increment the version number in the pom.xml.
+Install the current snapshot to Maven Central (not certain about this):
 
-#### mvn release:perform
+    mvn deploy
+
+Build the project, submit it to Github and ad a git tag for the version number, and increment the version number in the pom.xml.
+
+    mvn release:prepare
+
 If all goes well with the release:prepare, the project can be submitted to Maven Central using release:perform.
+
+    mvn release:perform
+
+## Promoting
+The previous build options submit the project to the _staging_ repository. To properly release the new version of the project, you need to _close_ the staging repository and then _release_ the project. Follow the steps in section 8a of https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide.
+
+In addition, if it's the first time you've promoted the project you'll need to submit a ticket to Sonatype. See Section 9 of the guide.
 
