@@ -14,7 +14,7 @@ Maven Central requires that repository files are signed. Phil maintains the keyc
 See https://docs.sonatype.org/display/Repository/How+To+Generate+PGP+Signatures+With+Maven  
 
 
-### Deploying the project
+#### Deploying the project
 In terms of how to set up your pom.xml, the easiest thing is to copy the pom.xml from the xdata project and make modifications. The following are a few common build commands:
 
 Removes files created by a previous build:
@@ -37,12 +37,7 @@ If all goes well with the release:prepare, the project can be submitted to Maven
 
     mvn release:perform
 
-### The Staging Repository
-
-
-### Promoting
-The previous build options submit the project to the _staging_ repository. To properly release the new version of the project, you need to _close_ the staging repository and then _release_ the project.
-
-A dashboard to maintain projects and artifacts is provided at https://oss.sonatype.org. Follow the steps in section 8a of the guide to promote from 'staged' to 'released'.
+#### The Staging Repository
+The previous build options submit the project to the _staging_ repository. To properly release the new version of the project, you need to _close_ the staging repository and then _release_ the project. A dashboard to maintain projects and artifacts is provided at https://oss.sonatype.org. Follow the steps in section 8a of the guide to promote from 'staged' to 'released'.
 
 In addition, if it's the first time you've promoted the project you'll need to submit a ticket to Sonatype. See Section 9 of the guide.
