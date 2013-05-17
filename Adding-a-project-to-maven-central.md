@@ -7,6 +7,7 @@ To search for a project, go to http://search.maven.org.
 
 The Central Repository is maintained by the guys at Sonatype. A user account needs to be created with them (we already have one for tooltwist), and we notify them each time a new project is added by submitting a ticket on their issues management system. A guide at https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide explains the process in detail.
 
+Maven Central requires that repository files are signed.  Instructions for how to do this can be found at https://docs.sonatype.org/display/Repository/How+To+Generate+PGP+Signatures+With+Maven .
 
 
 ### Deploying the project
@@ -36,4 +37,3 @@ If all goes well with the release:prepare, the project can be submitted to Maven
 The previous build options submit the project to the _staging_ repository. To properly release the new version of the project, you need to _close_ the staging repository and then _release_ the project. Follow the steps in section 8a of https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide.
 
 In addition, if it's the first time you've promoted the project you'll need to submit a ticket to Sonatype. See Section 9 of the guide.
-
