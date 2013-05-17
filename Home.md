@@ -16,7 +16,6 @@
 [[Installing a reverse proxy using Apache]]  
 [[Installing GIT from source]]  
 [[Partition, Format, Mount a AWS EBS store]]  
-[[Setting up a private remote Maven repository]]  
   
 ## Designer Configuration
 [[Default Search Page]]  
@@ -34,8 +33,10 @@
 [[Proposed Steps for Creating a Widget]]  
 
 ## Maven
-[[Adding a project to Maven Central]]  
-[[Submitting a project to Maven Central]]  
+[[Adding a project to Maven Central]] (short version)    
+[[Submitting a project to Maven Central]] (from XData project)  
+[[Setting up a private remote Maven repository]]  
+
 
 ## Topics for v8.0
 [[Displaying snippet tabs]]  
