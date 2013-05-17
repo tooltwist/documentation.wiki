@@ -33,8 +33,9 @@
 ## Future
 [[Proposed Steps for Creating a Widget]]  
 
-## Miscellaneous
+## Maven
 [[Adding a project to Maven Central]]  
+[[Submitting a project to Maven Central]]  
 
 ## Topics for v8.0
 [[Displaying snippet tabs]]  
