@@ -25,7 +25,7 @@ On OSX a few problems occur when the deployment process wants to ask the user fo
           <gpg.passphrase>passwordGoesHere</gpg.passphrase>
         </properties>
       </profile>
-    </profiles
+    </profiles>
     <activeProfiles>
       <activeProfile>gpg</activeProfile>
     </activeProfiles>
@@ -35,27 +35,29 @@ To upgrade Maven, you may be able to use Homebrew (http://mxcl.github.io/homebre
     brew install maven
 
 To get around this problem I manually upgraded Maven:
+
 1. Download from http://maven.apache.org/download.cgi
+
 2. Find the current location of Maven, and install the new version alongside. Be sure to change file ownerships and remove quarantine attributes from the download process (`xattr -dr com.apple.quarantine *`).
 
-    $ ls -l /usr/share/java
-    total 8
-    drwxr-xr-x  3 root  wheel  102 23 Jun  2012 Stubs
-    drwxr-xr-x  5 root  wheel  170 21 Jun  2012 Tools
-    drwxr-xr-x  7 root  wheel  238 21 Jun  2012 ant-1.8.2
-    drwxr-xr-x  8 root  wheel  272 21 Jun  2012 derby-10.8.1.2
-    drwxr-xr-x  9 root  wheel  306 26 Jul  2012 junit-4.10
-    lrwxr-xr-x  1 root  wheel   20 26 Jul  2012 junit.jar -> junit-4.10/junit.jar
-    drwxr-xr-x  9 root  wheel  306  7 Jan 03:56 maven-3.0.3
-    drwxr-xr-x  9 root  wheel  306 17 May 17:58 maven-3.0.5   <<<<<<<<< THIS IS NEW <<<<<<<
+    $ ls -l /usr/share/java  
+    total 8  
+    drwxr-xr-x  3 root  wheel  102 23 Jun  2012 Stubs  
+    drwxr-xr-x  5 root  wheel  170 21 Jun  2012 Tools  
+    drwxr-xr-x  7 root  wheel  238 21 Jun  2012 ant-1.8.2  
+    drwxr-xr-x  8 root  wheel  272 21 Jun  2012 derby-10.8.1.2  
+    drwxr-xr-x  9 root  wheel  306 26 Jul  2012 junit-4.10  
+    lrwxr-xr-x  1 root  wheel   20 26 Jul  2012 junit.jar -> junit-4.10/junit.jar  
+    drwxr-xr-x  9 root  wheel  306  7 Jan 03:56 maven-3.0.3  
+    drwxr-xr-x  9 root  wheel  306 17 May 17:58 maven-3.0.5   <<<<<<<<< THIS IS NEW <<<<<<<  
 
 3. Replace the symbolic link to the current version
 
-    $ ls -l /usr/share/maven
-    lrwxr-xr-x  1 root  wheel  16 17 May 17:55 /usr/share/maven -> java/maven-3.0.3
+    $ ls -l /usr/share/maven  
+    lrwxr-xr-x  1 root  wheel  16 17 May 17:55 /usr/share/maven -> java/maven-3.0.3  
 
-    $ rm /us/share/maven
-    $ ln -s java/maven-3.0.5 /usr/share/maven
+    $ rm /us/share/maven  
+    $ ln -s java/maven-3.0.5 /usr/share/maven  
 
 
 #### Deploying the project
