@@ -76,6 +76,6 @@ To run Gollum, go to your wiki directory (e.g. tea.wiki) and fire it up. Before 
     $ git pull
     $ gollum
 
-You can then access your wiki at [http://localhost:4567] and make changes as if you were accessing the wiki at github.com. Don't forget to commit and push any changes to github when you are finished.
+You can then access your wiki at <http://localhost:4567> and make changes as if you were accessing the wiki at github.com. Don't forget to commit and push any changes to github when you are finished.
 
 --
