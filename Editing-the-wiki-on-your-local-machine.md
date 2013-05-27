@@ -58,4 +58,26 @@ We can now see the two git repositories, one beneath the other.
 The main project however will remember the version of the wiki in use whenever your make a commit. It is possible to have the main project update the wiki repo using `git submodule update`, but it can lead to confusing syncing issues, so at this point it's probably best to forget about that.
 
 
+## Running the wiki locally
+An tool named [Gollum](https://github.com/gollum/gollum) allows you to edit your wiki locally from a webserver running on your own machine, exactly the same as on Github.
 
+To install Gollum:
+
+    $ sudo gem install gollum
+    Password:
+    Successfully installed gollum-2.4.13
+    1 gem installed
+    Installing ri documentation for gollum-2.4.13...
+    Installing RDoc documentation for gollum-2.4.13...
+
+To run Gollum, go to your wiki directory (e.g. tea.wiki) and fire it up. Before you do this though, it's a good idea to pull the latest changes from github.
+
+    $ cd tea
+    $ git pull
+    $ gollum
+
+You can then access your wiki at http://localhost:4567.
+
+Don't forget to commit and push any changes to github when you are finished.
+
+--
