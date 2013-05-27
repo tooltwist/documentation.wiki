@@ -6,9 +6,7 @@ Information related to running a project should be stored in a wiki related to t
 ### 2. Technical Documentation
 The architecture and details about the innards of the project should be written up in the Github wiki for the project.
 
-The wiki can be easily edited on the github website, but there is no ability to upload images. However, the wiki can also be edited on your local machine, and from there it is easy to add images.
-
-[[Editing the wiki on your local machine]]  
+The wiki can be easily edited on the github website, but there is no ability to upload images. However, the wiki can also be [edited on your local machine](Editing the wiki on your local machine), and from there it is easy to add images.
 
 In general though, it's best to update the wiki directly at github.com.
 
