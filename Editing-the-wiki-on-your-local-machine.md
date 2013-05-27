@@ -1,5 +1,7 @@
-## Cloning a project with submodules
-If you clone a project and it has an empty directory named _projectName_.wiki, then it is already set up with a submodule for the wiki (see below for what this means). You'll need to update that wiki repository directory:
+Github wikis are actually their own git repositories. If you go to a wiki page for your project on Github, you'll see menu items _Home_, _Pages_, _Wiki History_, and... _Git Access_. Click on that tab and you will see the URL for the wiki's github repo.
+
+### Cloning a project with submodules
+If you clone a project and it has an empty directory _projectName_.wiki, then it is already set up with a submodule for the wiki (see below for what this means). You'll need to update that wiki repository directory:
 
     $ git submodule init
     Submodule 'tea.wiki' (https://github.com/tooltwist/tea.wiki.git) registered for path 'tea.wiki'
@@ -12,12 +14,12 @@ If you clone a project and it has an empty directory named _projectName_.wiki, t
     Unpacking objects: 100% (10/10), done.
     Submodule path 'tea.wiki': checked out 'f4ad75061cec4213438e693284aafdc38a2c6a6e'
 
-## Downloading and Updating
-Github wikis are actually their own git repositories. If you go to a wiki page for your project on Github, you'll see menu items _Home_, _Pages_, _Wiki History_, and... _Git Access_. Click on that tab and you will see the URL for the wiki's github repo.
+## Creating a submodule for the wiki
+The wiki repo can be cloned into any place on your machine, but if you also have the source for the project on your machine, the best place to put the wiki's repo is directly under that project repo. Git allows you to do this as a _submodule_.
 
-The wiki repo can be cloned into any place on your machine, but if you also have the source for the project on your machines, the best place to put the wiki's repo is under that project repo. Git allows you to do this as a _submodule_.
+Normally, if you place a git repository B within the hierarchy of git repository A, then repository A would include it's own files and also the files from B. We don't want the wiki files to be duplicated in our source code project, and we can indicate that to git using a submodule. Submodules are described well [here](http://git-scm.com/book/en/Git-Tools-Submodules).
 
-Normally, if you placed git repository B within the hierarchy of git repository A, then repository A would include it's own files and also the files from B. In this case we don't want that to happen, and we can indicate that to git using a submodule. Submodules are described well [here](http://git-scm.com/book/en/Git-Tools-Submodules).
+The following example shows how you would create a wiki submodule under a project named _tea_.
 
     $ cd tea
     
@@ -54,7 +56,6 @@ We can now see the two git repositories, one beneath the other.
 **Note** that these two repositories now operate independently in regard to Github. If you make changes to the wiki, you will need to commit them, separately to the main project.
 
 The main project however will remember the version of the wiki in use whenever your make a commit. It is possible to have the main project update the wiki repo using `git submodule update`, but it can lead to confusing syncing issues, so at this point it's probably best to forget about that.
-
 
 
 
