@@ -36,7 +36,7 @@
 ## Future
 [[Proposed Steps for Creating a Widget]]  
 [[Topics around Node.js]]  
-[[Topics around REST and JSON]]  
+[[Tools related to documenting REST, JSON and Javascript]]  
 
 ## Maven
 [[Adding a project to Maven Central]] (short version)    
