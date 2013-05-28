@@ -1,4 +1,4 @@
-[Github Pages]() are website pages that Github will serve from their website, using a slightly different URL to the normal URL for a project. For example, if the normal project URL is 
+[Github Pages](http://pages.github.com) are website pages that Github will serve from their website, using a slightly different URL to the normal URL for a project. For example, if the normal project URL is 
 
     https://github.com/tooltwist/tea
 
@@ -20,11 +20,53 @@ Common content for the Github Pages includes:
 * Javascript documentation, if relevant.
 
 ### Editing pages on your local machine
-To set up a gh-pages directory in your ToolTwist project, follow the instructions here ___but skip over the first section 'Create a new project repo'___.
 
-<http://blog.blindgaenger.net/generate_github_pages_in_a_submodule.html> 
+We'll use Github's automatic page generator, then sync it down to our local machine where we can make changes.
 
+1. Go to your project on the github website and click on the Settings tab. On this page click on a button _Automatic Page Generator_. Create a nice home page for your website or, if you intend to use Jekyll later you can accept the defaults. Work through the screens, up to publishing the site.
 
+2. Create a _submodule_ under your project directory.
 
+    $ cd devel/tea
+    $ git remote -v
+    origin	https://github.com/tooltwist/tea.git (fetch)
+    origin	https://github.com/tooltwist/tea.git (push)
+
+Take note of the repository name, and substitute it into the following command:
+
+    $ git submodule add https://github.com/tooltwist/tea.git tea.pages
+    Cloning into 'tea.pages'...
+    remote: Counting objects: 60, done.
+    remote: Compressing objects: 100% (44/44), done.
+    remote: Total 60 (delta 5), reused 42 (delta 2)
+    Unpacking objects: 100% (60/60), done.
+
+You will now need to switch the branch in the submodule to gh-pages.
+
+    $ cd tea.pages
+    $ git checkout gh-pages
+    Branch gh-pages set up to track remote branch gh-pages from origin.
+    Switched to a new branch 'gh-pages'
+
+You should now see the web files created by Github.
+
+    $ ls -l
+    total 16
+    drwxr-xr-x  6 philipcallender  staff   204 29 May 00:49 images
+    -rw-r--r--  1 philipcallender  staff  3761 29 May 00:49 index.html
+    drwxr-xr-x  3 philipcallender  staff   102 29 May 00:49 javascripts
+    -rw-r--r--  1 philipcallender  staff  2043 29 May 00:49 params.json
+    drwxr-xr-x  4 philipcallender  staff   136 29 May 00:49 stylesheets
+
+These files can be modified by hand, but more likely you'll want to modify them automatically. Here's a few possibilities:
+
+* Create a blog using [Jekyll](https://help.github.com/articles/using-jekyll-with-pages).
+* Have Maven generate Javadoc into this directory.
+* Use [Carte](https://github.com/devo-ps/carte) to generate documentation for your REST interfaces.
+* Use JSDoc to generate Javascript documentation.
+
+(see [here](Tools for defining, editing, and testing JSON) for more options).
+
+Just remember, anything you push to the remote repository from your _projectname_.pages directory will be published on the Github site.
 
 
