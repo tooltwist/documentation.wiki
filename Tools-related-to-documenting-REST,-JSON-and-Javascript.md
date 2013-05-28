@@ -1,4 +1,4 @@
-## Tools for defining, editing, and testing JSON
+### Tools for defining, editing, and testing JSON
 
 [Apiary](http://apiary.io) is a cloud based service that acts as a proxy and monitors calls to your REST services, checking for compliance. It also has some api definition/documentation ability, but looks a bit simple.  
 
@@ -26,7 +26,7 @@
 
 An awesome list of JSON editing tools can be found [here](http://stackoverflow.com/questions/998832/gui-based-or-web-based-json-editor-that-works-like-property-explorer).
 
-## Tools for Documenting Javascript
+### Tools for Documenting Javascript
 
 [Doxx](http://fgribreau.github.io/doxx/docs/dir.js.html) shows comments and source code interleaved. Nice output. 
 
@@ -35,3 +35,11 @@ An awesome list of JSON editing tools can be found [here](http://stackoverflow.c
 [JSDOC](https://github.com/jsdoc3/jsdoc) produces output similar to Javadoc.
 
 [YuiDoc](http://yui.github.io/yuidoc/) is the tool from Yahoo that produces great looking documentation, but is probably overkill for most projects. It seems very well suited to documenting Object-Oriented Javascript modules, but might not work so well with Node modules (not confirmed).
+
+### Related Topics
+
+#### Examples of god JSON documentation
+<http://dev.librato.com/v1/post/dashboards>
+
+#### Guidelines for writing JSON documentation
+<https://developer.atlassian.com/display/DOCS/Atlassian+REST+API+Design+Guidelines+version+1>
