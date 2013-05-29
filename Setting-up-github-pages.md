@@ -27,10 +27,10 @@ We'll use Github's automatic page generator, then sync it down to our local mach
 
 2. Create a github-pages directory under your project directory.
 
-    $ cd devel/tea  
-    $ git remote -v  
-    origin	https://github.com/tooltwist/tea.git (fetch)  
-    origin	https://github.com/tooltwist/tea.git (push)  
+        $ cd devel/tea  
+        $ git remote -v  
+        origin	https://github.com/tooltwist/tea.git (fetch)  
+        origin	https://github.com/tooltwist/tea.git (push)  
 
 Take note of the repository name, and substitute it into the following command:
 
@@ -86,4 +86,3 @@ These files can be modified by hand, but more likely you'll want to modify them 
 (see [here](Tools for defining, editing, and testing JSON) for more options).
 
 Just remember, anything you push to the remote repository from your github-pages directory will be published on the Github site.
-
