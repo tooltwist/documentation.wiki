@@ -16,7 +16,7 @@ To set up the wiki for editing, clone it into a directory named _github-wiki_.
     remote: Total 49 (delta 18), reused 4 (delta 0)
     Unpacking objects: 100% (49/49), done.
 
-**IMPORTANT**: Check that you have an entry for this directory in _.gitignore_. If you don't, then the contents of the wiki will get uploaded into your main project repository as well as the wiki repo.
+**IMPORTANT**: Check that you have an entry for github-wiki in .gitignore. If you don't, then the contents of the wiki will get uploaded into your main project repository as well as the wiki repo.
 
     $ cat .gitignore 
     .DS_Store
