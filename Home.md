@@ -1,5 +1,5 @@
 # Welcome to the documentation wiki!
-
+[The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
 
 ## Designing Pages / Designer
 [[Why the "Powered By Tooltwist" widget is important]]  
