@@ -15,8 +15,7 @@
 
 ## Testing
 [[Behaviour Driven Development using Cucumber Tests]]  
-[[Unit Testing using JUnit]]  
-[[Performance testing using JUnit]]  
+[[Unit and Performance testing with JUnit]]  
 [[Performance testing using JMeter]]  
 
 
