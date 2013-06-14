@@ -1,8 +1,19 @@
 JUnit tests are used to test Java classes. They can be run from Eclipse, and are also run automatically from Maven. We have JUnit included in the default ToolTwist Workbench install.
 
-When using Maven, the source code for Java packages and classes are usually located under `src/main/java`. JUnit tests to test those class is then stored under `src/tests/java`.
+When using Maven, the source code for Java packages and classes are usually located under `devel/project/src/main/java`. JUnit tests to test those class is then stored under `devel/project/src/tests/java`.
 
 A JUnit source file contains one or more tests, each of which will return a pass or a fail. Annotations in the code specify methods to be called as tests, and methods to be called prior to and after those tests.
+
+
+## Installation
+If you are using Maven, JUnit can be installed using the following dependency.
+
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.11</version>
+      <scope>test</scope>
+    </dependency>
 
 
 ## Unit Testing
@@ -11,7 +22,48 @@ Unit tests should be used where possible to check the code works correctly, with
 * code that lies off the normal path of execution.
 * code that is liable to break due to it's dependencies on other parts of the application.
 
+Here's the basic format of a JUnit unit test. Note that is has no `main()`, as the individual methods will be called directly when JUnit is run.
 
+    package com.example.foo;
+    
+    import static org.junit.Assert.assertTrue;
+    import static org.junit.Assert.fail;
+    
+    import org.junit.Test;
+    import org.junit.Ignore;
+    import org.junit.runner.RunWith;
+    import org.junit.runners.JUnit4;
+    
+    /**
+     * Tests for {@link Foo}.
+     *
+     * @author user@example.com (John Doe)
+     */
+    @RunWith(JUnit4.class)
+    public class FooTest {
+    
+        @Test
+        public void thisAlwaysPasses() {
+        }
+    
+        @Test
+        public void thisAlsoPasses() {
+            int i = 3;
+            assertTrue(i == 3);
+        }
+    
+        @Test
+        public void thisAlwaysFails() {
+            fail();
+        }
+    
+        @Test
+        @Ignore
+        public void thisIsIgnored() {
+        }
+    }
+
+Documentation for the various assertions can be found [here](https://github.com/junit-team/junit/wiki/Assertions) and [here](http://junit.sourceforge.net/javadoc/org/junit/Assert.html).
 
 
 ## Performance Testing
@@ -67,7 +119,9 @@ These benchmarks save their results in a database, and produce graph files, as d
 
 
 ## Links
-http://junit.org
-http://labs.carrotsearch.com/junit-benchmarks.html
-https://github.com/carrotsearch/junit-benchmarks
+http://junit.org  
+[A tutorial](http://www.vogella.com/articles/JUnit/article.html)  
+http://labs.carrotsearch.com/junit-benchmarks.html  
+https://github.com/carrotsearch/junit-benchmarks  
+
 --
