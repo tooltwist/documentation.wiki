@@ -10,10 +10,59 @@ A JUnit source file contains one or more tests, each of which will return a pass
 
 
 ## Performance Testing
+A great tool for testing is [JUnitBenchmarks](http://labs.carrotsearch.com/junit-benchmarks.html) from CarrotSearch. This tool runs as a standard JUnit test, but runs the tests multiple times and produces pretty graphs with the results. Here's a basic example, but look at the documentation for full details.
+
+    import com.carrotsearch.junitbenchmarks.AbstractBenchmark;
+    import com.carrotsearch.junitbenchmarks.BenchmarkOptions;
+    import com.carrotsearch.junitbenchmarks.annotation.BenchmarkMethodChart;
+    ...
+    
+    @AxisRange(min = 0, max = 1)
+    @BenchmarkMethodChart(filePrefix = "jsonToXml-test")
+    public class Check_JsonToXml extends AbstractBenchmark {
+    	    
+        private static final int NUM_ROUNDS = 100;
+    	private static final int NUM_WARMUPS = 5;
+    	private static final int ITERATIONS = 10;
+    
+    	@BeforeClass
+        public static void setUpBeforeClass() throws Exception {
+            ...
+        }
+    
+        @AfterClass
+        public static void tearDownAfterClass() throws Exception {
+            ...
+        }
+    
+        @Before
+        public void setUp() throws Exception {
+        }
+    
+        @After
+        public void tearDown() throws Exception {
+        }
+    
+        @BenchmarkOptions(benchmarkRounds = NUM_ROUNDS, warmupRounds = NUM_WARMUPS)
+        @Test
+        public void thisIsMyFirstTest() throws IOException {
+            ...
+        }
+    
+        @BenchmarkOptions(benchmarkRounds = NUM_ROUNDS, warmupRounds = NUM_WARMUPS)
+        @Test
+        public void thisIsMySecondTest() throws IOException {
+            ...
+        }
+    }
+
+
+These benchmarks save their results in a database, and produce graph files, as defined by the `@BenchmarkMethodChart(filePrefix = "jsonToXml-test")` line.
 
 
 
 ## Links
 http://junit.org
-
+http://labs.carrotsearch.com/junit-benchmarks.html
+https://github.com/carrotsearch/junit-benchmarks
 --
