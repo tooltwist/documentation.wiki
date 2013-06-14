@@ -6,6 +6,11 @@ A JUnit source file contains one or more tests, each of which will return a pass
 
 
 ## Unit Testing
+Unit tests should be used where possible to check the code works correctly, without the need for manual intervention. It is particularly important for testing:
+
+* code that lies off the normal path of execution.
+* code that is liable to break due to it's dependencies on other parts of the application.
+
 
 
 
