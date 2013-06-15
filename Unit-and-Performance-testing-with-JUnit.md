@@ -133,8 +133,7 @@ Here's a basic example, but look at the documentation for full details.
 
 Run the JUnit tests with the following properties set. In Eclipse, these are set by right clicking on the class and selecting _Debug As..._->_Debug Configurations_, then placing the following in _VM Arguments_ on the _Arguments_ tab.
 
-    -DTOOLTWIST_HOME=/tooltwist/tooltwist_osx_8.0-beta/tooltwist -Djub.consumers=CONSOLE,H2 
--Djub.db.file=benchmark-mystuff
+    -DTOOLTWIST_HOME=/tooltwist/tooltwist_osx_8.0-beta/tooltwist -Djub.consumers=CONSOLE,H2 -Djub.db.file=benchmark-mystuff
 
 These benchmarks save their results in an H2 database named benchmark-mystuff.h2.db, and generate a graph in benchmark-mystuff.html (as defined by the `@BenchmarkMethodChart(filePrefix = "benchmark-myStuff")` line.
 
@@ -142,7 +141,7 @@ The database and graphs will record successive runs of the benchmark, which is u
 
 ## Links
 http://junit.org  
-[A tutorial](http://www.vogella.com/articles/JUnit/article.html)  
+[A tutorial on JUnit](http://www.vogella.com/articles/JUnit/article.html)  
 http://labs.carrotsearch.com/junit-benchmarks.html  
 https://github.com/carrotsearch/junit-benchmarks  
 
