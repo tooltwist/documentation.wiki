@@ -11,6 +11,7 @@
 [[Creating a new Webdesign project]]  
 [[Installing JSHint]]  
 [[Project Documentation]]  
+[[Mustache Widgets]] (v8.2)  
 
 
 ## Testing
