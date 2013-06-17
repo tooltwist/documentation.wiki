@@ -3,3 +3,7 @@ If your machine is running out of disk space, a lot of space may be being used b
     sudo dynamic_pager -L 1073741824
 
 See http://jrwren.wrenfam.com/blog/2011/12/16/osx-privatevarvm-disk-usage/ for details.
+
+--
+
+
