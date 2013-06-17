@@ -38,10 +38,11 @@
 [[Release Notes]]    
 [[Patches]]    
 
-## Future
+## Other
 [[Proposed Steps for Creating a Widget]]  
 [[Topics around Node.js]]  
 [[Tools related to documenting REST, JSON and Javascript]]  
+[[Keeping a Mac running nicely]]  
 
 ## Maven
 [[Adding a project to Maven Central]] (short version)    
