@@ -1,4 +1,3 @@
-
 These four packages form a useful testing platform:
 
 * Cucumber.js - Cucumber using Javascript
@@ -12,15 +11,23 @@ These four packages form a useful testing platform:
 
 https://github.com/keithamus/WebCumberNode  
 https://github.com/meza/webdriver-js-example  
-http://zombie.labnotes.org  
+http://docs.seleniumhq.org/download/ (Selenium standalone server)  
+http://net.tutsplus.com/tutorials/javascript-ajax/headless-functional-testing-with-selenium-and-phantomjs/
+http://stackoverflow.com/questions/14305806/agile-development-with-javascript
 
-#### Other frameworks
+#### Other testing frameworks
 http://pivotal.github.io/jasmine/  
 https://github.com/searls/jasmine-maven-plugin  
 http://visionmedia.github.io/mocha/  
-http://docs.busterjs.org  
+http://docs.busterjs.org (testing framework with browser testing built in)    
 http://vowsjs.org  
-http://chaijs.com  
 https://github.com/jbpros/cukestall (looks raw)  
+
+#### Other
+http://sinonjs.org
+[Chai](http://chaijs.com) - assertions  
+[Zombie](http://zombie.labnotes.org) - headless browser  
+[Soda](https://github.com/LearnBoost/soda) - Selenium/Node integration  
+[Mocha-cakes](https://github.com/quangv/mocha-cakes) - Convert gherkin tests (like cucumber) into tests for Mocha.  
 
 --
