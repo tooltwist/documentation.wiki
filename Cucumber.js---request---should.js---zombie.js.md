@@ -6,8 +6,15 @@ These four packages form a useful testing platform:
 
 
 
+###Install PhantomJS
+This is a headless browser, meaning it is a browser that is invisible.
 
-### Useful Links
+    brew update && brew install phantomjs
+
+(If you don't have `brew` installed, see http://mxcl.github.io/homebrew/)
+
+
+## Useful Links
 
 [Getting started with cucumber.js](http://transitioning.to/2012/01/cucumber-and-js-getting-started-with-cucumber-js/)  
 https://github.com/keithamus/WebCumberNode  
@@ -30,5 +37,6 @@ http://sinonjs.org
 [Zombie](http://zombie.labnotes.org) - headless browser  
 [Soda](https://github.com/LearnBoost/soda) - Selenium/Node integration  
 [Mocha-cakes](https://github.com/quangv/mocha-cakes) - Convert gherkin tests (like cucumber) into tests for Mocha.  
+[ChromeDriver](https://code.google.com/p/chromedriver/wiki/GettingStarted) - Chrome adaptor for webdriver (Selenium)  
 
 --
