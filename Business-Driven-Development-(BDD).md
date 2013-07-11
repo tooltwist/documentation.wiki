@@ -20,6 +20,31 @@ In BDD, the objective is to test the various _features_ of the product under dev
 
 This _Gherkin_ syntax is supported by various testing tool including the Tool we use, ___Cucumber___. In most cases we use _cucumber.js_, a Javascript implementation of Cucumber. In these test definitions, the format is always the same:  _Given... When I... Then..._ A few other keywords are available (e.g. "And") which are explained [here](http://docs.behat.org/guides/1.gherkin.html).
 
+Cucumber obviously does not magically understand how to read English and perform the required tests, so how do these plain text descriptions get used? Well, the idea is that once the test have been written, developers then write the test cases to implement those test cases. They do this by writing _Steps_ that pattern match against the descriptions. The following, very cut down example, is written in Javascript, which cucumber.js runs using Node.js. Note that the _Given_, _When_, and _Then_ clauses match the test description above.
+
+        ...
+        this.Given(/^a clean database$/, function(callback) {
+
+                // Clear existing records from the database
+                ...
+                callback(); // Pass control back to Cucumber
+        });
+
+        this.When(/^I call the web service to create a new shopping cart$/, function(callback) {
+
+                // Call the web service
+                ...
+                callback();
+        });
+
+        this.Then(/^the shopping cart should be in the database$/, function(callback) {
+
+                // Check for the cart the database
+                ...
+                if (cart_can_not_be_found) {
+                        return callback.fail(new Error("Cart not found in REDIS: " + cartId));
+                }
+                callback();
+        });
 
 
-Cucumber does not magically understand how to read English and perform the required tests. Rather, it does 
