@@ -1,6 +1,6 @@
-_Business Driven Development_ is where test cases are written in plain English (or any other language). A convention is followed, allowing the individual tests to be recognised.
+_Business Driven Development_ is where test cases are written in plain English (or any other language). A specific convention named _Gherkin_ is followed, where the use of specific keywords allow the individual tests to be recognised.
 
-The objective is to test the various _features_ of the product under development, and this can done by specifying various _scenarios_ that need to be tested. For example:
+In BDD, the objective is to test the various _features_ of the product under development, and this can done by specifying various _scenarios_ that need to be tested. For example:
 
 
     Feature: Testing the shopping cart
@@ -18,6 +18,8 @@ The objective is to test the various _features_ of the product under development
                     When I add 2 of product 63 to the shopping cart
                     Then the shopping cart should contain 2 of product 63
 
-This syntax for formatting is called _Gherkin_, and is supported by various testing tool including the Tool we use, ___Cucumber___.
+This _Gherkin_ syntax is supported by various testing tool including the Tool we use, ___Cucumber___. In most cases we use _cucumber.js_, a Javascript implementation of Cucumber. In these test definitions, the format is always the same:  _Given... When I... Then..._ A few other keywords are available (e.g. "And") which are explained [here](http://docs.behat.org/guides/1.gherkin.html).
 
 
+
+Cucumber does not magically understand how to read English and perform the required tests. Rather, it does 
