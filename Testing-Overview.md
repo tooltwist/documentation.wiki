@@ -1,7 +1,7 @@
 Testing is a very broad subject, but here is how we commonly do it with ToolTwist projects...
 
 ### Types of Testing
-* [[BDD (Business Driven Development)]] 
+* [[Business Driven Development (BDD)]] 
 * [[Unit testing]] specific modules.
 * [[Performance/Load Testing]]
 
