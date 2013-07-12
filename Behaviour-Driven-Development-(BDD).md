@@ -98,7 +98,7 @@ The steps in a test can do anything, but commonly will do things like:
 
 - **Browser Testing**, which drives the application via it's website. At Twist Resources we do this using Selenium ([see here for details](Browser testing using Selenium)).
 - **Call code directly**. This is possible where the application is written in Javascript, but it's not practical to call Java code from Cucumber.js. In most cases though, code testing is best done using [Unit Testing]. 
-- **Call web services**. We do this using a Javascript package named [Request](https://github.com/mikeal/request). If you have access, the TEA project provides examples of testing web services using Request.
+- **Call web services**. We do this using a Javascript package named [Request](https://github.com/mikeal/request). If you have access, the TEA project provides examples of testing web services using Request. See [Testing Web Services] for details.
 - **Command Line**. Often steps will use command line operations to set up the initial state of tests, such as loading initial data into a database.
 
 
