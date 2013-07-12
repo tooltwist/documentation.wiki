@@ -4,6 +4,7 @@ Testing is a very broad subject, but here is how we commonly do it with ToolTwis
 * [[Behaviour Driven Development (BDD)]]  
 * [[Unit testing]]  
 * [[Performance/Load Testing]]  
+* [[Infrastructure tests]]  
 
 ### What is being tested
 * Blocks of code.
