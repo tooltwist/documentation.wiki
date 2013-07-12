@@ -1,4 +1,4 @@
-Business Driven Development, or BDD is a software development process where:
+Behaviour Driven Development, or BDD, is a software development process where:
 
 1. business requirements are written in plain English (or any other language)  
 2. these requirements are used to create tests  
@@ -143,5 +143,4 @@ http://sinonjs.org
 [Soda](https://github.com/LearnBoost/soda) - Selenium/Node integration  
 [Mocha-cakes](https://github.com/quangv/mocha-cakes) - Convert gherkin tests (like cucumber) into tests for Mocha.  
 [ChromeDriver](https://code.google.com/p/chromedriver/wiki/GettingStarted) - Chrome adaptor for webdriver (Selenium)  
-
 
