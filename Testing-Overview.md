@@ -1,7 +1,7 @@
 Testing is a very broad subject, but here is how we commonly do it with ToolTwist projects...
 
 ### Types of Testing
-* [[Business Driven Development (BDD)]] 
+* [[Behaviour Driven Development (BDD)]] 
 * [[Unit testing]] specific modules.
 * [[Performance/Load Testing]]
 
@@ -16,5 +16,4 @@ Testing is a very broad subject, but here is how we commonly do it with ToolTwis
 
 ## User Interface Testing
 We usually test the UI using Selenium. Selenium can test the application on all the popular browsers, including mobile browsers). It can also test on a headless browser (a browser not visible on the desktop), allowing fast background tests to be performed.
-
 
