@@ -53,7 +53,7 @@ Cucumber obviously does not magically understand how to read English and perform
                 callback();
         });
 
-### Links about BDD
+#### Links about BDD
 
 http://en.wikipedia.org/wiki/Behavior_driven_development
 
@@ -82,8 +82,66 @@ In ToolTwist projects, we set up cucumber.js with the following directory struct
                 +-- world.js
 
 
-### Links about Cucumber.js
+If you have access, the CloudMall project provides a good example that you may wish to clone as a starting point for other projects.
+
+
+#### Links about Cucumber.js
 
 A great guide for getting started with Cucumber.js - http://transitioning.to/2012/01/cucumber-and-js-getting-started-with-cucumber-js/  
 
 Website for cucumber.js - https://github.com/cucumber/cucumber-js  
+
+
+## So how do you Test?
+
+The steps in a test can do anything, but commonly will do things like:
+
+- **Browser Testing**, which drives the application via it's website. At Twist Resources we do this using Selenium ([see here for details](Browser testing using Selenium)).
+- **Call code directly**. This is possible where the application is written in Javascript, but it's not practical to call Java code from Cucumber.js. In most cases though, code testing is best done using [Unit Testing]. 
+- **Call web services**. We do this using a Javascript package named [Request](https://github.com/mikeal/request). If you have access, the TEA project provides examples of testing web services using Request.
+- **Command Line**. Often steps will use command line operations to set up the initial state of tests, such as loading initial data into a database.
+
+
+### Assertions
+We use a package named **should.js** that can be used to test the values of Javascript objects.
+
+    user.should.have.property('pets').with.lengthOf(4)
+
+Details of should.js can be found [here](https://github.com/visionmedia/should.js).
+
+
+
+### A "Rule of Thumb"
+
+___IMPORTANT___
+In most cases, BDD should be used to test from the user's point of view. For example, if you are testing that a webpage correctly adds records to a database, it might seem reasonable to use the web page to add records, and then access the database to confirm that the records are now there. While this works, it is not the best approach for BDD.
+
+A more correct way to check the application is as above - check the application _from the user's point of view_. In other words, add using the web page (as the user would), and then confirm that the records were added using another web page (as the user would). The important factor is that we are testing the fact that the web pages work to correctly save and retrieve data - the actual method of storage is a separate issue that should probably be tested using unit tests.
+
+
+## Other Useful Links
+
+[Getting started with cucumber.js](http://transitioning.to/2012/01/cucumber-and-js-getting-started-with-cucumber-js/)  
+https://github.com/keithamus/WebCumberNode  
+https://github.com/meza/webdriver-js-example  
+http://docs.seleniumhq.org/download/ (Selenium standalone server)  
+http://net.tutsplus.com/tutorials/javascript-ajax/headless-functional-testing-with-selenium-and-phantomjs/
+http://stackoverflow.com/questions/14305806/agile-development-with-javascript
+
+#### Other testing frameworks
+http://pivotal.github.io/jasmine/  
+https://github.com/searls/jasmine-maven-plugin  
+http://visionmedia.github.io/mocha/  
+http://docs.busterjs.org (testing framework with browser testing built in)    
+http://vowsjs.org  
+https://github.com/jbpros/cukestall (looks raw)  
+
+#### Other
+http://sinonjs.org
+[Chai](http://chaijs.com) - assertions  
+[Zombie](http://zombie.labnotes.org) - headless browser  
+[Soda](https://github.com/LearnBoost/soda) - Selenium/Node integration  
+[Mocha-cakes](https://github.com/quangv/mocha-cakes) - Convert gherkin tests (like cucumber) into tests for Mocha.  
+[ChromeDriver](https://code.google.com/p/chromedriver/wiki/GettingStarted) - Chrome adaptor for webdriver (Selenium)  
+
+
