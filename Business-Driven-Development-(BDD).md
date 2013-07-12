@@ -1,6 +1,12 @@
-_Business Driven Development_ is where test cases are written in plain English (or any other language). A specific convention named _Gherkin_ is followed, where the use of specific keywords allow the individual tests to be recognised.
+Business Driven Development, or BDD is a software development process where:
 
-In BDD, the objective is to test the various _features_ of the product under development, and this can done by specifying various _scenarios_ that need to be tested. For example:
+1. business requirements are written in plain English (or any other language)  
+2. these requirements are used to create tests  
+3. software is written to pass those tests  
+
+The objective is that software is built to meet specific business objectives, and in this way it ties in nicely with Agile development. If you aren't familiar with BDD, I recommend reading [Specification by Example - A love story](http://watirmelon.files.wordpress.com/2011/05/specificationbyexamplealovestory1.pdf) before reading on.
+
+We use a tool named Cucumber, or more specifically cucumber.js, which supports Behaviour Driven Development. A convention named _Gherkin_ is followed, where the use of specific keywords are used to define the business requirements. The objective is to test the various _features_ of the product under development, and this can done by specifying various _scenarios_ that need to be tested for each feature. For example:
 
 
     Feature: Testing the shopping cart
@@ -47,4 +53,37 @@ Cucumber obviously does not magically understand how to read English and perform
                 callback();
         });
 
+### Links about BDD
 
+http://en.wikipedia.org/wiki/Behavior_driven_development
+
+Another backgrounder can be found at https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder.
+
+Another good link is http://cukes.info.
+
+This example may be of interest, but don't get led astray by the Ruby on Rails: https://github.com/jbpros/cucumber-js-example  
+
+
+
+## Cucumber.js
+
+In ToolTwist projects, we set up cucumber.js with the following directory structure:
+
+
+    tests
+      |
+      +-- features
+           +-- shoppingCart.feature
+           |
+           +-- step_definitions
+           |     +-- shoppingCartStepDef.js
+           |
+           +-- support
+                +-- world.js
+
+
+### Links about Cucumber.js
+
+A great guide for getting started with Cucumber.js - http://transitioning.to/2012/01/cucumber-and-js-getting-started-with-cucumber-js/  
+
+Website for cucumber.js - https://github.com/cucumber/cucumber-js  
