@@ -21,6 +21,7 @@
 [[Browser testing using Selenium]]  
 [[Unit testing using Mocha]]  
 [[Performance testing using JMeter]]  
+[[Infrastructure tests]]  
 
 
 ## Server setup
