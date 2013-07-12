@@ -1,14 +1,14 @@
 Testing is a very broad subject, but here is how we commonly do it with ToolTwist projects...
 
 ### Types of Testing
-* [[Behaviour Driven Development (BDD)]] 
-* [[Unit testing]] specific modules.
-* [[Performance/Load Testing]]
+* [[Behaviour Driven Development (BDD)]]  
+* [[Unit testing]]  
+* [[Performance/Load Testing]]  
 
 ### What is being tested
 * Blocks of code.
 * Web services.
-* User Interface, via the browser.
+* User Interface via the browser.
 
 ### Technology
 * Language - Java and Node
