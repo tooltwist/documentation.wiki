@@ -1,4 +1,3 @@
-
 Infrastructure tests are used to check the serviceability of an applications infrastructure.
 
 There's an overlap between this an system monitoring, however monitoring is usually related with recognising a problem, whereas infrastructure tests are used to diagnose the cause of the problem.
@@ -18,6 +17,6 @@ In most cases these tests just perform a simple sanity checks that will detect o
 
 
 ### Links
-jMeter can be a useful tool for exercising an application. See [Performance testing using JMeter] for details.
+jMeter can be a useful tool for exercising an application. See [[Performance testing using JMeter]] for details.
 
 --
