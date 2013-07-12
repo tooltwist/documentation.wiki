@@ -55,13 +55,13 @@ Cucumber obviously does not magically understand how to read English and perform
 
 #### Links about BDD
 
-http://en.wikipedia.org/wiki/Behavior_driven_development
+Original Cucumber website - http://cukes.info.
 
-Another backgrounder can be found at https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder.
+Wikipedia - http://en.wikipedia.org/wiki/Behavior_driven_development
 
-Another good link is http://cukes.info.
+A backgrounder for Cucumber - https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder.
 
-This example may be of interest, but don't get led astray by the Ruby on Rails: https://github.com/jbpros/cucumber-js-example  
+An example may be of interest, but don't get led astray by the Ruby on Rails: https://github.com/jbpros/cucumber-js-example  
 
 
 
