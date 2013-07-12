@@ -16,7 +16,7 @@
 
 ## Testing
 [[Testing Overview]]  
-[[Behaviour Driven Development using Cucumber Tests]]  
+[[Business Driven Development (BDD)]]  
 [[Cucumber.js + request + should.js + zombie.js]]  
 [[Unit and Performance testing with JUnit]]  
 [[Browser testing using Selenium]]  
