@@ -26,7 +26,7 @@ On OSX and Linux systems, the encoding of a file can be determined using the _fi
 1. Open the file in Eclipse and copy the entire file into the cut&paste buffer (**Ctrl-A, Ctrl-C**).
 2. Right click on the file in the _Project Explorer_ and select _Properties_.
 3. In the _Resource_ section, under _Text File Encoding_, select _Other_ and _UTF-8_ and press OK.
-4. Replace the source code from the cut&paste buffer and save the file (**Ctrl-A, Ctrl-V, Ctrl-S**).
+4. Replace the source code from the cut&paste buffer and save the file ( **Ctrl-A, Ctrl-V, Ctrl-S** ).
 
 Note that simply changing the encoding will result in the non-ASCII characters being converted incorrectly.
 
