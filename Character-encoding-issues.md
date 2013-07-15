@@ -28,4 +28,6 @@ On OSX and Linux systems, the encoding of a file can be determined using the _fi
 3. In the _Resource_ section, under _Text File Encoding_, select _Other_ and _UTF-8_ and press OK.
 4. Replace the source code from the cut&paste buffer and save the file (**Ctrl-A, Ctrl-V, Ctrl-S**).
 
+Note that simply changing the encoding will result in the non-ASCII characters being converted incorrectly.
+
 --
