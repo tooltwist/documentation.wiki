@@ -47,6 +47,7 @@
 [[Topics around Node.js]]  
 [[Tools related to documenting REST, JSON and Javascript]]  
 [[Keeping a Mac running nicely]]  
+[[Character Encoding Issues]]  
 
 ## Maven
 [[Adding a project to Maven Central]] (short version)    
