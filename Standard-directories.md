@@ -1,4 +1,3 @@
-## Standard Directories
 ToolTwist has standard directory locations for documentation and testing.
 
 Some of these directories are created automatically in the github repository when you create a new project, but others require setting up after a project repository has been cloned onto your machine. The following command can be used to check the directories exist, and create them as necessary:
