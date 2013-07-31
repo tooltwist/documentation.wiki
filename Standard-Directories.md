@@ -26,8 +26,10 @@ Here's a quick description of the directories:
     
     testing
        |
-       +--> features
-       |    This directory contains tests using cucumber - "features" explained using plain English.
-       |       |
-       |       +--> step_definitions
-       |       |    These are test cases written in Nodejs, that implement the features.
+       +--> cucumber
+       |      |
+       |      +--> features
+       |      |    This directory contains tests using cucumber - "features" explained using plain English.
+       |      |       |
+       |      |       +--> step_definitions
+       |      |       |    These are test cases written in Nodejs, that implement the features.
