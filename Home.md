@@ -32,6 +32,7 @@
 [[Installing GIT from source]]  
 [[Partition, Format, Mount a AWS EBS store]]  
 [[Automatic Deployment]]  
+[[Changing Timezones]]
 
 ## Designer Configuration
 [[Default Search Page]]  
