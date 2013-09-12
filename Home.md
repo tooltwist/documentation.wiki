@@ -25,7 +25,7 @@
 [[Unit testing using Mocha]]  
 [[Performance testing using JMeter]]  
 [[Infrastructure tests]]  
-
+[[How To Setup : Selenium Web Driver]]
 
 ## Server setup
 [[Installing a reverse proxy using Apache]]  
