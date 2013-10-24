@@ -14,6 +14,9 @@
 [[Installing JSHint]]  
 [[Project Documentation]]  
 [[Mustache Widgets]] (v8.2)  
+[[Mustache Widgets Update]] (Oct 2013)  
+[[Mustache Containers]]  
+[[Mustache Pages]]  
 [[Standard Directories]] (July 2013)    
 
 
