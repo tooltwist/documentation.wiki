@@ -14,6 +14,21 @@ When the user uses the _New..._ menu to create a new _Mustache Page_, the newly 
     <widget>
       <widgetType>silent</widgetType>
       <widgetClass>tooltwist.wbd.MustachePageWidget</widgetClass>
+      <editableSnippet>
+        <name>template.mustache</name>
+      </editableSnippet>
+      <editableSnippet>
+        <name>input.json</name>
+      </editableSnippet>
+      <editableSnippet>
+        <name>cssHeader.css</name>
+      </editableSnippet>
+      <editableSnippet>
+        <name>jsHeader.js</name>
+      </editableSnippet>
+      <editableSnippet>
+        <name>conf.xml</name>
+      </editableSnippet>
     </widget>
 
 If you are currently working on the silent widget, the _<widgetType>_ element can be commented so it is shown in the Designer. When you finish working on the widget add that entry back, because you don't want users of the Designer trying to drag in onto a page.
