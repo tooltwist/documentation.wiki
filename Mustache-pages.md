@@ -67,45 +67,6 @@ There are a few important parts to this template:
 		PAGE:keywordMetatag  
 		PAGE:canonicalUrl  
 
-Here is an example template:
+For an example template, look at ttWbd/widgets/toolbox/mustachePage/8.2/template.mustache.
 
-    \[\[^PAGE:DESIGNER_MODE]]<!DOCTYPE html>
-    \[[PAGE:importCode]]
-    <%
-	String jspName = "searchPage";
-	JspHelper jh = JspHelper.getJspHelper(pageContext, jspName);
-        [\[preFetchCode]]
-    %>
-    <html>
-      <head>
-        <title>\[\[PAGE:pageTitle]]</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="\[\[PAGE:descriptionMetatag]]">
-        <meta name="keywords" content="\[\[PAGE:keywordMetatag]]">
-        <meta name="generator" content="ToolTwist" />
-    \[\[#PAGE:canonicalUrl]]
-        <link rel="canonical" href="\[\[PAGE:canonicalUrl]]">
-    \[\[/PAGE:canonicalUrl]]
-        <!-- Bootstrap -->
-        <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet"     media="screen">
-        \[\[PAGE:headerCode]]
-      </head>
-      <body>
-    \[\[/PAGE:DESIGNER_MODE]]
-        \[\[PAGE:topCode]]
-    
-    \[\[PAGE:GENERATED_HTML_FOR_CHILD]]
-    
-    \[\[^PAGE:DESIGNER_MODE]]
-        <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-        <script src="//code.jquery.com/jquery.js"></script>
-        <!-- Include all compiled plugins (below), or include individual files as needed -->
-        <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-      </body>
-
-    \[\[PAGE:bottomCode]]
-    </html>
-
-
-\[\[/PAGE:DESIGNER_MODE]]
-
+--
