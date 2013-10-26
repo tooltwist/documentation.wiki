@@ -29,6 +29,8 @@ Here is a typical build.gradle file for a ToolTwist extension project:
         test.compileClasspath += configurations.provided
         test.runtimeClasspath += configurations.provided
     }    
+    eclipse.classpath.plusConfigurations += configurations.provided
+    javadoc.classpath=sourceSets.main.compileClasspath
     
     dependencies {
     	compile project(':ttWbd')
@@ -83,19 +85,22 @@ Things to note:
 
 1. the `apply plugin: 'eclipse'` line adds extra tasks to gradle that can be used by Eclipse to update it's classpath.
 
-2. The `url "file:/${localRepo}"` line tells Gradle where you wish to store jar files on your machine. The _localRepo_ property can be set system wide, as seen here:
+1. The _group_ and _version_ definitions describe the project. The name identifier is taken from the current directory name.
+
+
+1. The `url "file:/${localRepo}"` line tells Gradle where you wish to store jar files on your machine. The _localRepo_ property can be set system wide, as seen here:
 
     $ cat ~/.gradle/gradle.properties 
     localRepo=/Users/philipcallender/Development/gradle-repo
 
-3. Gradle does not have a _provided_ keyword for dependencies like Maven, to allow a jar to be used while compiling, but not to be installed to production. The most common case for this is the J2EE Servlet API, where we need a jar while compiling, but don't need that jar later because it's supplied by Tomcat.
+1. Gradle does not have a _provided_ keyword for dependencies like Maven, to allow a jar to be used while compiling, but not to be installed to production. The most common case for this is the J2EE Servlet API, where we need a jar while compiling, but don't need that jar later because it's supplied by Tomcat.
 
-4. Where a dependency is another project in the workbench, we want Eclipse to provide the class files so we can modify the code any time and run the debugger. We do this with a dependency declaration like `compile project(':filemap')`. This must be matched up with a line in gradle.settings in the same directory:
+1. Where a dependency is another project in the workbench, we want Eclipse to provide the class files so we can modify the code any time and run the debugger. We do this with a dependency declaration like `compile project(':filemap')`. This must be matched up with a line in gradle.settings in the same directory:
 
     includeFlat 'xdata'
     includeFlat 'filemap'
 
-5. The _processResources_ task installs the _WebContent_, _widgets_, and _config_ directories into the jar file (Notice that _myProject_ should be replaced).
+1. The _processResources_ task installs the _WebContent_, _widgets_, and _config_ directories into the jar file (Notice that _myProject_ should be replaced).
 
 
 ### Building from the command line
