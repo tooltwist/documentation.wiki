@@ -56,10 +56,14 @@
 [[Keeping a Mac running nicely]]  
 [[Character Encoding Issues]]  
 
-## Maven
+## Maven / Gradle
+Note we have switched to using Gradle instead of Maven.
 [[Adding a project to Maven Central]] (short version)    
 [[Submitting a project to Maven Central]] (from XData project)  
 [[Setting up a private remote Maven repository]]  
+[[Building a project with Eclipse / Gradle]]  
+
+
 
 ## Topics for v8.0
 [[Displaying snippet tabs]]  
