@@ -1,3 +1,6 @@
+[[Notes screwing around with Eclipse / Gradle]]  
+
+
 There are a couple of tricks to getting a ToolTwist application building correctly in the Eclipse workbench.
 
 Here is a typical build.gradle file for a ToolTwist extension project:
