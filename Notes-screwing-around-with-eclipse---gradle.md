@@ -2,23 +2,25 @@ Phil, 27th October 2013
 
 There are two (overlapping?) ways of loading gradle build information into Eclipse.
 
-### Eclipse plugin from Springsoft
+#### Eclipse plugin from Springsoft
 * I'm not sure if this is installed by default.
 * If you _[right click on the project]->Configure->Convert to Gradle Project_ it will create a nice _Gradle Dependencies_ entry in the Java Build Path.
 * The Deployment Assembly disappears, so you can't configure 3rd party libraries, config and widgets to be installed.
 * In the global settings on the Gradle tab, there is the ability to exclude  specific jars from deployment (e.g. servlet-api-*.jar).
 
-### Gradle Plugin
+#### Gradle Plugin
 * Run from the command line in the project directory using `gradle eclipse`.
 * Use `apply plugin: 'eclipse-wtp'` at the top of build.gradle.
 * Overwrites some of the config files.
-* Does not add a jar for servlet-api. This needs to be re-added each time into the Java Build Path, as a "Server Runtime".
+* Includes the jar for j2ee-api, and excludes it from being exported.
 
 Not sure how each of these approaches handles deploying the web and config files. This is probably necessary through Deployment Assembly.
 
 
 
-#### A Few Notes
+### A Few Notes
+
+1. Changing config files beneath Eclipse confuses it, doesn't update the little icons on the projects, and may cause it to crash. Restart regularly idf you are experimenting.
 
 1. Maybe try the servlet-api instead of j2ee-api jar file.
 
