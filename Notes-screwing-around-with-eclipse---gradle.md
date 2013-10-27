@@ -19,17 +19,17 @@ Not sure how each of these approaches handles deploying the web and config files
 ### Config files
 ***.project***  
 
-    \<?xml version="1.0" encoding="UTF-8"?>
-        \<projectDescription>
-    	\<name>ttWbd</name>
-    	\<comment/>
-    	\<projects/>
-    	\<natures>
-    		\<nature>org.eclipse.jdt.core.javanature</nature>
-    		\<nature>org.eclipse.wst.common.project.facet.core.nature</nature>
-    		\<nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
-    	\</natures>
-    	\<buildSpec>
+    <?xml version="1.0" encoding="UTF-8"?>
+        <projectDescription>
+    	<name>ttWbd</name>
+    	<comment/>
+    	<projects/>
+    	<natures>
+    		<nature>org.eclipse.jdt.core.javanature</nature>
+    		<nature>org.eclipse.wst.common.project.facet.core.nature</nature>
+    		<nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
+    	</natures>
+    	<buildSpec>
     		\<buildCommand>
     			\<name>org.eclipse.wst.common.project.facet.core.builder</name>
     			\<arguments/>
