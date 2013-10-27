@@ -33,6 +33,16 @@ Not sure how each of these approaches handles deploying the web and config files
 
     \<nature>org.eclipse.wst.common.modulecore.ModuleCoreNature\</nature>
 
+1. Beware of these .project settings - they sometimes create a zillion debug messages for Javascript files. Best to save them for true Javascript projects.
+
+    	<buildCommand>
+    		<name>org.eclipse.wst.jsdt.core.javascriptValidator</name>
+   		<arguments>
+    		</arguments>
+    	</buildCommand>
+
+    	<nature>org.eclipse.wst.jsdt.core.jsNature</nature>
+
 
 1. If your Web Fragment project gets turned into a Utility project, change .settings/org.eclipse.wst.common.project.facet.core.xml to look like this:
 
