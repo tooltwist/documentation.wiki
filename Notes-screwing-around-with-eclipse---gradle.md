@@ -37,12 +37,11 @@ Not sure how each of these approaches handles deploying the web and config files
 
     	<buildCommand>
     		<name>org.eclipse.wst.jsdt.core.javascriptValidator</name>
-   		<arguments>
-    		</arguments>
     	</buildCommand>
 
     	<nature>org.eclipse.wst.jsdt.core.jsNature</nature>
 
+If you have Javascript errors and remove these entries, you will be unable to remove the errors from the error log. First, follow the instructions [here](http://stackoverflow.com/questions/7102299/eclipse-javascript-validation-disabled-but-still-generating-errors) to exclude all files (**) from Javascript validation.
 
 1. If your Web Fragment project gets turned into a Utility project, change .settings/org.eclipse.wst.common.project.facet.core.xml to look like this:
 
