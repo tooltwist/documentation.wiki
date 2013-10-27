@@ -2,7 +2,7 @@ Phil, 27th October 2013
 
 There are two (overlapping?) ways of loading gradle build information into Eclipse.
 
-#### Eclipse plugin from Springsoft
+#### Eclipse plugin from Springsoft (don't use this)
 * I'm not sure if this is installed by default.
 * If you _[right click on the project]->Configure->Convert to Gradle Project_ it will create a nice _Gradle Dependencies_ entry in the Java Build Path.
 * The Deployment Assembly disappears, so you can't configure 3rd party libraries, config and widgets to be installed.
@@ -23,6 +23,11 @@ Not sure how each of these approaches handles deploying the web and config files
 1. Changing config files beneath Eclipse confuses it, doesn't update the little icons on the projects, and may cause it to crash. Restart regularly idf you are experimenting.
 
 1. Maybe try the servlet-api instead of j2ee-api jar file.
+
+1. If you get this error, then one of your projects in including this jar in it's Deployment Assembly. Remove it.
+
+    INFO: validateJarFile(/tooltwist/tooltwist_osx_8.0-beta/z1/wtpwebapps/ttsvr2/WEB-INF/lib/javaee-api-6.0.jar) - jar not loaded. See Servlet Spec 2.3, section 9.7.2. Offending class: javax/servlet/Servlet.class
+
 
 1. The menu option in Eclipse [right click on project]->Gradle->Refresh.. (etc) does not display error messages. To see errors run this manually in the project directory:
 
