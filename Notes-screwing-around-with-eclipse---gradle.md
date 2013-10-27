@@ -16,6 +16,46 @@ There are two (overlapping?) ways of loading gradle build information into Eclip
 
 Not sure how each of these approaches handles deploying the web and config files. This is probably necessary through Deployment Assembly.
 
+### Config files
+#### .project
+    \<?xml version="1.0" encoding="UTF-8"?>
+    \<projectDescription>
+	\<name>ttWbd</name>
+	\<comment/>
+	\<projects/>
+	\<natures>
+		\<nature>org.eclipse.jdt.core.javanature</nature>
+		\<nature>org.eclipse.wst.common.project.facet.core.nature</nature>
+		\<nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
+	\</natures>
+	\<buildSpec>
+		\<buildCommand>
+			\<name>org.eclipse.wst.common.project.facet.core.builder</name>
+			\<arguments/>
+		\</buildCommand>
+		\<buildCommand>
+			\<name>org.eclipse.jdt.core.javabuilder</name>
+			\<arguments/>
+		\</buildCommand>
+	\</buildSpec>
+	\<linkedResources/>
+    \</projectDescription>
+
+
+#### .settings/org.eclipse.wst.common.project.facet.core.xml
+This is for a Java Web Fragment project.
+
+    \<?xml version="1.0" encoding="UTF-8"?>
+    \<faceted-project>
+      \<runtime name="Apache Tomcat v7.0"/>
+      \<fixed facet="java"/>
+      \<fixed facet="wst.jsdt.web"/>
+      \<fixed facet="jst.webfragment"/>
+      \<installed facet="java" version="1.7"/>
+      \<installed facet="jst.webfragment" version="3.0"/>
+      \<installed facet="wst.jsdt.web" version="1.0"/>
+    \</faceted-project>
+
 
 
 ### A Few Notes
@@ -40,7 +80,7 @@ Not sure how each of these approaches handles deploying the web and config files
 
 Sometimes after making changes the Deployment Assembly screen comes up with an error. Restarting Eclipse should fix that.
 
-1. Beware of these .project settings - they sometimes create a zillion debug messages for Javascript files. Best to save them for true Javascript projects.
+1. Beware of the Javascript validator, as it can report huge numbers of errors on 3rd party Javascript libraries like jQuery. Try to avoid the .project entries below. If you have Javascript errors and then remove them, you will be unable to remove the errors from the error log. First, follow the instructions [here](http://stackoverflow.com/questions/7102299/eclipse-javascript-validation-disabled-but-still-generating-errors) to exclude all files (**) from Javascript validation.
 
     	<buildCommand>
     		<name>org.eclipse.wst.jsdt.core.javascriptValidator</name>
@@ -48,19 +88,6 @@ Sometimes after making changes the Deployment Assembly screen comes up with an e
 
     	<nature>org.eclipse.wst.jsdt.core.jsNature</nature>
 
-If you have Javascript errors and remove these entries, you will be unable to remove the errors from the error log. First, follow the instructions [here](http://stackoverflow.com/questions/7102299/eclipse-javascript-validation-disabled-but-still-generating-errors) to exclude all files (**) from Javascript validation.
 
-1. If your Web Fragment project gets turned into a Utility project, change .settings/org.eclipse.wst.common.project.facet.core.xml to look like this:
-
-    \<?xml version="1.0" encoding="UTF-8"?\>  
-    \<faceted-project\>  
-    	\<runtime name="Apache Tomcat v7.0"/>  
-    	\<fixed facet="jst.webfragment"/>  
-    	\<fixed facet="java"/>  
-          \<fixed facet="wst.jsdt.web"/>  
-          \<installed facet="java" version="1.7"/>  
-          \<installed facet="jst.webfragment" version="3.0"/>  
-          \<installed facet="wst.jsdt.web" version="1.0"/>  
-    \</faceted-project>  
-
-1. Running eclipse plugin: <http://www.gradle.org/docs/current/userguide/userguide_single.html#useEclipsePlugin>
+1. Running eclipse plugin:  
+<http://www.gradle.org/docs/current/userguide/userguide_single.html#useEclipsePlugin>
