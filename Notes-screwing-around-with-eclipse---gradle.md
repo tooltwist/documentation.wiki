@@ -17,28 +17,29 @@ There are two (overlapping?) ways of loading gradle build information into Eclip
 Not sure how each of these approaches handles deploying the web and config files. This is probably necessary through Deployment Assembly.
 
 ### Config files
-#### .project
+***.project***  
+
     \<?xml version="1.0" encoding="UTF-8"?>
-    \<projectDescription>
-	\<name>ttWbd</name>
-	\<comment/>
-	\<projects/>
-	\<natures>
-		\<nature>org.eclipse.jdt.core.javanature</nature>
-		\<nature>org.eclipse.wst.common.project.facet.core.nature</nature>
-		\<nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
-	\</natures>
-	\<buildSpec>
-		\<buildCommand>
-			\<name>org.eclipse.wst.common.project.facet.core.builder</name>
-			\<arguments/>
-		\</buildCommand>
-		\<buildCommand>
-			\<name>org.eclipse.jdt.core.javabuilder</name>
-			\<arguments/>
-		\</buildCommand>
-	\</buildSpec>
-	\<linkedResources/>
+        \<projectDescription>
+    	\<name>ttWbd</name>
+    	\<comment/>
+    	\<projects/>
+    	\<natures>
+    		\<nature>org.eclipse.jdt.core.javanature</nature>
+    		\<nature>org.eclipse.wst.common.project.facet.core.nature</nature>
+    		\<nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
+    	\</natures>
+    	\<buildSpec>
+    		\<buildCommand>
+    			\<name>org.eclipse.wst.common.project.facet.core.builder</name>
+    			\<arguments/>
+    		\</buildCommand>
+    		\<buildCommand>
+    			\<name>org.eclipse.jdt.core.javabuilder</name>
+    			\<arguments/>
+    		\</buildCommand>
+    	\</buildSpec>
+    	\<linkedResources/>
     \</projectDescription>
 
 
