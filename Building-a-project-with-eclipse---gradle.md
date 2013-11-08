@@ -98,10 +98,10 @@ Things to note:
 
 1. Gradle does not have a _provided_ keyword for dependencies like Maven, to allow a jar to be used while compiling, but not to be installed to production. The most common case for this is the J2EE Servlet API, where we need a jar while compiling, but don't need that jar later because it's supplied by Tomcat.
 
-1. Where a dependency is another project in the workbench, we want Eclipse to provide the class files so we can modify the code any time and run the debugger. We do this with a dependency declaration like `compile project(':filemap')`. This must be matched up with a line in gradle.settings in the same directory:
+1. Where a dependency is another project in the workbench, we want Eclipse to provide the class files so we can modify the code any time and run the debugger. We do this with a dependency declaration like `compile project(':filemap')` in the build.gradle file. This must be matched up with a line in settings.gradle in the parent directory (i.e. devel). Note that gradle always loads the definitions from all the build.gradle files in all the directories below the settings.gradle file.
 
-    includeFlat 'xdata'
-    includeFlat 'filemap'
+    includeFlat 'xdata'  
+    includeFlat 'filemap'  
 
 1. The _processResources_ task installs the _WebContent_, _widgets_, and _config_ directories into the jar file (Notice that _myProject_ should be replaced).
 
@@ -111,10 +111,14 @@ If you have gradle installed properly, you should be able to compile and install
 
     gradle uploadArchives
 
+To update the class path in Eclipse, run
+
+    gradle eclipse
+
 ### Building from within the Workbench.
-1. Check you have Gradle installed in your installation of Eclipse.
-1. Convert your project to a gradle project. In project exporer, right click on the project and set _Configure->Convert To Gradle Project_. The project should then build propoerly, and you should see the class path has been changed to include "Gradle Dependencies".
-1. If you change the build.gradle file, right click on the project and select _Gradle->Refresh All_.
+**We do not use the Spring STS Gradle plugin**. If it is installed, do _not_ use the menu options in Eclipse.
+
+After you've run the command line option mentioned above, Eclipse should just build normally. If you any problems contact Phil.
 
 
 --
