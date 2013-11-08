@@ -57,7 +57,7 @@
 [[Character Encoding Issues]]  
 
 ## Maven / Gradle
-Note we have switched to using Gradle instead of Maven.
+Note we have switched to using Gradle instead of Maven.  
 [[Adding a project to Maven Central]] (short version)    
 [[Submitting a project to Maven Central]] (from XData project)  
 [[Setting up a private remote Maven repository]]  
