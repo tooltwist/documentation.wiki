@@ -24,8 +24,9 @@ http://www.cyberciti.biz/faq/centos-ssh/
 
 The firewall or config might be okay without changes, so try it before making changes.
 
+Using ssh to accesses the VM has the advantage that you can more easily cut and paste URLs and commands from your browser (here), and you can also install things in parallel (but be careful if reboots are required).
+
 To get the IP address so you can ssh to this server from the host machine, run `ifconfig`.
-    
 
 
 #### Install VMWare Tools (probably optional)
@@ -33,11 +34,25 @@ To get the IP address so you can ssh to this server from the host machine, run `
 http://www.ehowstuff.com/how-to-install-vmware-tools-on-centos-6-3/
 
 #### Install NodeJS
+Follow the instructions for Centos here:
+
 https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager
 
 #### Install JDK
+You'll need to download the RPM package from Oracle first, but this needs to be done from a browser so you can accept Oracle's license terms, and that results in the package being downloaded to your local machine (the host of the Centos VM).
+
+Download the *Java SE Development Kit 7u45* Linux x64 RPM package from here...
 
 http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
+
+You can upload it by using Terminal on the host machine:
+
+    # cd ~/Downloads
+    # scp jdk-7u45-linux-x64.rpm root@192.168.16.130
+
+On the VM, try this:
+
+
 
 #### Install Gradle
 Later this will be installed automatically by the `tooltwist` command.
@@ -45,9 +60,11 @@ Later this will be installed automatically by the `tooltwist` command.
 http://www.gradle.org/installation
 
 #### Install Ruby (maybe not in the future)
-Installing from source might be the easiest in the long run.
+Install Ruby using RVM (Ruby Version Manager):
 
 http://www.ruby-lang.org/en/downloads/
+
+    # curl -L https://get.rvm.io | bash -s stable --ruby
 
 #### Install ImageMagick
 
