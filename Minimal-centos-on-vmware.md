@@ -19,6 +19,11 @@ http://serverfault.com/questions/386033/no-network-connectivity-for-my-centos-6-
 You might already have the config file. If so, just check that `ONBOOT="yes"`.
 
 #### Install sshd
+
+http://www.cyberciti.biz/faq/centos-ssh/
+
+or
+
 http://techs2resolve.blogspot.com/2013/04/how-to-install-ssh-server-in-centos.html
 
 To get the IP address so you can ssh to this server...
@@ -52,4 +57,3 @@ http://www.ruby-lang.org/en/downloads/
 
 
 --
-
