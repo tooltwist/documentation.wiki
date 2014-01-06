@@ -22,13 +22,9 @@ You might already have the config file. If so, just check that `ONBOOT="yes"`.
 
 http://www.cyberciti.biz/faq/centos-ssh/
 
-or
+The firewall or config might be okay without changes, so try it before making changes.
 
-http://techs2resolve.blogspot.com/2013/04/how-to-install-ssh-server-in-centos.html
-
-To get the IP address so you can ssh to this server...
-
-    # ifconfig
+To get the IP address so you can ssh to this server from the host machine, run `ifconfig`.
     
 
 
