@@ -90,5 +90,6 @@ http://www.ruby-lang.org/en/downloads/
 
 #### Install ImageMagick
 
+http://blog.solidshellsecurity.com/2013/05/21/how-to-install-imagemagick-centos-6/
 
 --
