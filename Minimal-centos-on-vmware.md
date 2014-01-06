@@ -1,5 +1,4 @@
-
-#### Installing the OS.
+#### Installing Minimal Centos
 This is from an old version of VMWare, but gives the idea...
 
 http://www.deepshiftlabs.com/dev_blog/?p=1571&lang=en-us
@@ -19,9 +18,38 @@ http://serverfault.com/questions/386033/no-network-connectivity-for-my-centos-6-
 
 You might already have the config file. If so, just check that `ONBOOT="yes"`.
 
+#### Install sshd
+http://techs2resolve.blogspot.com/2013/04/how-to-install-ssh-server-in-centos.html
+
+To get the IP address so you can ssh to this server...
+
+    # ifconfig
+    
+
+
 #### Install VMWare Tools (probably optional)
-First install the prerequisites:
 
 http://www.ehowstuff.com/how-to-install-vmware-tools-on-centos-6-3/
 
+#### Install NodeJS
+https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager
+
+#### Install JDK
+
+http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
+
+#### Install Gradle
+Later this will be installed automatically by the `tooltwist` command.
+
+http://www.gradle.org/installation
+
+#### Install Ruby (maybe not in the future)
+Installing from source might be the easiest in the long run.
+
+http://www.ruby-lang.org/en/downloads/
+
+#### Install ImageMagick
+
+
+--
 
