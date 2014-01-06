@@ -35,7 +35,8 @@
 [[Installing GIT from source]]  
 [[Partition, Format, Mount a AWS EBS store]]  
 [[Automatic Deployment]]  
-[[Changing Timezones]]
+[[Changing Timezones]]  
+[[Minimal Centos on VMWare]]  
 
 ## Designer Configuration
 [[Default Search Page]]  
