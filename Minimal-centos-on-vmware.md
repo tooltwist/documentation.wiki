@@ -39,25 +39,47 @@ Follow the instructions for Centos here:
 https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager
 
 #### Install JDK
-You'll need to download the RPM package from Oracle first, but this needs to be done from a browser so you can accept Oracle's license terms, and that results in the package being downloaded to your local machine (the host of the Centos VM).
 
-Download the *Java SE Development Kit 7u45* Linux x64 RPM package from here...
+***Option 1 - Open JDK***
 
-http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
+    # yum install java-1.7.0-openjdk-devel
 
-You can upload it by using Terminal on the host machine:
+***Option 2 - From Oracle***
+(I didn't do this)  
+You'll need to download the RPM package from the Oracle website first, but this needs to be done from a browser so you can accept Oracle's license terms, and that results in the package being downloaded to your local machine (the host) rather than the VM.
+
+Download the *Java SE Development Kit 7u45* Linux x64 RPM package from
+[here](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
+
+Once it's downloaded you can upload from the host machine to the VM by using Terminal on the host machine:
 
     # cd ~/Downloads
     # scp jdk-7u45-linux-x64.rpm root@192.168.16.130
 
 On the VM, try this:
 
+    # cd /tmp
+    # rpm -ivh jdk-7u<version>-linux-x64.rpm
 
+Full instructions [here](http://docs.oracle.com/javase/7/docs/webnotes/install/linux/linux-jdk.html).
 
 #### Install Gradle
 Later this will be installed automatically by the `tooltwist` command.
 
-http://www.gradle.org/installation
+Find out the latest version from http://www.gradle.org/installation, then use it like this:
+
+    # mkdir /usr/local/gradle
+    # cd /usr/local/gradle
+    # curl -O http://downloads.gradle.org/distributions/gradle-1.10-all.zip
+    # yum install zip unzip
+    # unzip gradle-1.10-all.zip
+    # rm gradle-1.10-all.zip
+
+You'll need to set the path for any user who wishes to use Gradle. This is best placed in ~/.bashrc for the user.
+
+    # export PATH=/usr/local/gradle/gradle-1.10/bin:$PATH
+
+You can check it's installed correctly using `# gradle --version`. Full instructions [here](http://www.javacodegeeks.com/2013/04/how-to-install-gradle-2.html).
 
 #### Install Ruby (maybe not in the future)
 Install Ruby using RVM (Ruby Version Manager):
