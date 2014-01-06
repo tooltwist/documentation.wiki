@@ -92,4 +92,8 @@ http://www.ruby-lang.org/en/downloads/
 
 http://blog.solidshellsecurity.com/2013/05/21/how-to-install-imagemagick-centos-6/
 
+Replace the wget command with
+
+    # curl -O http://www.imagemagick.org/download/ImageMagick.tar.gz
+
 --
