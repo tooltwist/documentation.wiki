@@ -105,11 +105,31 @@ First use the _yum_ install
 
 Further details [here](https://www.digitalocean.com/community/articles/how-to-install-git-on-a-centos-6-4-vps).
 
-#### Create a user account and set up SSH access to the server
+
+
+#### Create a user account
 
     # useradd tooltwist
     # passwd tooltwist
 
+#### Install sudo
+
+    # yum install sudo
+    # vi /etc/sudoers
+
+        Find the line like this:
+
+    root ALL=(ALL) ALL
+
+        and add our new user:
+
+    tooltwist ALL=(ALL) ALL
+
+
+
+***From this point, log in as user tooltwist***
+
+#### Set up SSH access to the server
 If you have a `~/.ssh/id_rsa.pub` on the host machine, copy the entire line and add it to the VM:
 
     # mkdir ~/.ssh
