@@ -99,9 +99,10 @@ Replace the wget command with
 #### Install Git
 First use the _yum_ install
 
-    sudo yum install git
+    # sudo yum install git
+    # git config --global user.name "Your Name Here"
+    # git config --global user.email "your_email@example.com"
 
-Then follow _How to Set Up Git_ from 
-[here](https://www.digitalocean.com/community/articles/how-to-install-git-on-a-centos-6-4-vps).
+Further details [here](https://www.digitalocean.com/community/articles/how-to-install-git-on-a-centos-6-4-vps).
 
 --
