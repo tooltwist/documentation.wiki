@@ -99,10 +99,24 @@ Replace the wget command with
 #### Install Git
 First use the _yum_ install
 
-    # sudo yum install git
+    # yum install git
     # git config --global user.name "Your Name Here"
     # git config --global user.email "your_email@example.com"
 
 Further details [here](https://www.digitalocean.com/community/articles/how-to-install-git-on-a-centos-6-4-vps).
+
+#### Create a user account and set up SSH access to the server
+
+    # useradd tooltwist
+    # passwd tooltwist
+
+If you have a `~/.ssh/id_rsa.pub` on the host machine, copy the entire line and add it to the VM:
+
+    # mkdir ~/.ssh
+    # chmod 700 ~/.ssh
+    # vi ~/.ssh/authorized_keys
+    ...add the public key to the file...
+    # chmod 644 ~/.ssh/authorized_keys
+
 
 --
