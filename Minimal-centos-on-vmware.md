@@ -96,4 +96,12 @@ Replace the wget command with
 
     # curl -O http://www.imagemagick.org/download/ImageMagick.tar.gz
 
+#### Install Git
+First use the _yum_ install
+
+    sudo yum install git
+
+Then follow _How to Set Up Git_ from 
+[here](https://www.digitalocean.com/community/articles/how-to-install-git-on-a-centos-6-4-vps).
+
 --
