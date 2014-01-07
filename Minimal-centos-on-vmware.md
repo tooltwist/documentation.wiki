@@ -96,15 +96,6 @@ Replace the wget command with
 
     # curl -O http://www.imagemagick.org/download/ImageMagick.tar.gz
 
-#### Install Git
-First use the _yum_ install
-
-    # yum install git
-    # git config --global user.name "Your Name Here"
-    # git config --global user.email "your_email@example.com"
-
-Further details [here](https://www.digitalocean.com/community/articles/how-to-install-git-on-a-centos-6-4-vps).
-
 
 
 #### Create a user account
@@ -138,5 +129,19 @@ If you have a `~/.ssh/id_rsa.pub` on the host machine, copy the entire line and 
     ...add the public key to the file...
     # chmod 644 ~/.ssh/authorized_keys
 
+
+#### Install Git
+
+    # sudo yum install git
+    # git config --global user.name "Your Name Here"
+    # git config --global user.email "your_email@example.com"
+
+Further details [here](https://www.digitalocean.com/community/articles/how-to-install-git-on-a-centos-6-4-vps).
+
+#### Install tooltwist
+
+***not ready yet***
+
+    npm install -g tooltwist
 
 --
