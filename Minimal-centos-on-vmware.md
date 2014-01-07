@@ -117,7 +117,6 @@ Replace the wget command with
     tooltwist ALL=(ALL) ALL
 
 
-
 ***From this point, log in as user tooltwist***
 
 #### Set up SSH access to the server
@@ -130,6 +129,19 @@ If you have a `~/.ssh/id_rsa.pub` on the host machine, copy the entire line and 
     # chmod 644 ~/.ssh/authorized_keys
 
 
+# Setup Gradle for the user
+
+Set the path in ~/.bashrc
+
+    # export PATH=/usr/local/gradle/gradle-1.10/bin:$PATH
+
+Place the following lines in `~/.gradle/gradle.properties`
+
+    PROPERTY_LOCAL_REPOSITORY=file://home/tooltwist/gradle-repo
+    PROPERTY_TOOLTWIST_REPOSITORY=http://10.0.1.149:9786
+
+
+
 #### Install Git
 
     # sudo yum install git
@@ -140,7 +152,7 @@ Further details [here](https://www.digitalocean.com/community/articles/how-to-in
 
 #### Install tooltwist
 
-***not ready yet***
+_not ready yet_
 
     npm install -g tooltwist
 
