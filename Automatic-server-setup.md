@@ -7,9 +7,8 @@ Creates instances of virtual machines.
 
 #### Ansible
 Installs software and configures servers.  
-[Installing](http://weluse.de/blog/installing-ansible-on-os-x.html)  [QuickStart](http://docs.ansible.com/quickstart.html)  
+[Installing](http://devopsu.com/guides/ansible-mac-osx.html)  [Video](http://docs.ansible.com/quickstart.html)  
 
 --
-
 
 
