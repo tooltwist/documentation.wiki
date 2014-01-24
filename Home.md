@@ -1,4 +1,4 @@
-# Welcome to the documentation wiki!
+# Welcome to the ToolTwist wiki!
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
 
 
@@ -77,8 +77,13 @@ Note we have switched to using Gradle instead of Maven.
 [[Filemap and server startup]]  
 [[Converting from log4j to logback]]  
 
-## Topics for v8.2 (future)
+## Topics for v8.2
 [[Fast widget loading]]  
+
+
+## Topics for v8.3
+[[Installation]]  
+[[Upgrading from previous versions]]  
 
 
 
