@@ -85,7 +85,7 @@ Note we have switched to using Gradle instead of Maven.
 [[Release Notes for v8.3]]  
 [[Installing v8.3]]  
 [[Upgrading to v8.3 from previous versions]]  
-
+[[Automatic server setup]]  
 
 
 --
