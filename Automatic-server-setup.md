@@ -9,6 +9,9 @@ Creates instances of virtual machines.
 Installs software and configures servers.  
 [Installing](http://devopsu.com/guides/ansible-mac-osx.html)  [Video](http://docs.ansible.com/quickstart.html)  
 
---
 
+### Links
+http://julien.ponge.org/blog/scalable-and-understandable-provisioning-with-ansible-and-vagrant/  
+
+--
 
