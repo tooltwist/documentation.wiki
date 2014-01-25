@@ -61,14 +61,21 @@ You then need to create these config files:
 
 
 ### Install your extension projects
-Existing Project:
+Existing Project:  
 In the clean Eclipse workspace, select *File->Import->Git->Projects from Git->Next->Clone URI->Next*, then enter the URL for you git repository (for example git@github.com:philcal/trackmotion.git).
 
-New Extension Project:
+When it asks for the location to clone the repository, make sure you use your workspace directory, not ~/git.
+
+New Extension Project:  
 _Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
+
+
+### Create a build.gradle
+
+In your extension project directory, create a file named ___build.gradle___. You can use [this example](https://github.com/tooltwist/documentation/wiki/Example-build.gradle-for-v8.3) as is, and simply update the project dependencies.
+
 
 
 ### Creating the Web Server project
 _Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
-
 
