@@ -23,7 +23,7 @@ Create a file named *~/.gradle/gradle.properties*, replacing the paths to your h
     PROPERTY_LOCAL_REPOSITORY=file://Users/philipcallender/Development/gradle-repo
     PROPERTY_TOOLTWIST_REPOSITORY=file://Users/philipcallender/Development/tooltwist-repo
 
-#### Eclipse
+#### Install Eclipse
 1. Install a standard J2EE version of Eclipse. While preparing this wiki page we used `eclipse-jee-kepler-SR1-macosx-cocoa-x86_64.tar` on OSX and installed it at `~/Tools/eclipse-kepler`.
 
 2. Start Eclipse, and create a new workspace, for example at `~/Development/Tooltwist-8.3.1`.
@@ -46,7 +46,7 @@ ZZZZ
 
 3. Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
 
-
+4. You might need to install a keystore file for Tomcat to provide https (get one from a previous install?). It needs to be placed in _Servers/Tomcat\ v7.0\ Server\ at\ localhost-config/keystore_.
 
 
 #### Create configuration files
@@ -98,8 +98,7 @@ In your extension project directory, create a file named ___build.gradle___. You
 5. Update classpath in Eclipse
 In Eclipse, right click on the project and select _Refresh_, then right click again and select _Properties_.
 
-In _Java Build Path->Libraries_ you should see a library for each project dependency. If you see _junit_ or _javaee-api_, delete it from the list.
+6. In _Java Build Path->Libraries_ you should see a library for each project dependency. If you see _junit_ or _javaee-api_, delete it from the list.
 
-Also under the Libraries tab - check Apache Tomcat Runtime (use Add Library... if required to add it).
-
+7. Also under the Libraries tab - check Apache Tomcat Runtime (use Add Library... if required to add it).
 
