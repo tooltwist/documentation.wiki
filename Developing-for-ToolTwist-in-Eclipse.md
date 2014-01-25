@@ -5,7 +5,7 @@ Before starting, you'll need these technologies installed on your machine:
 * MySQL (if you wish to use traditional ToolTwist security)
 * Tomcat
 
-#### Setup for Gradle
+#### Set up Gradle
 
 Create a location for you application specific repository. When you publish extension projects they will be added here.
 
@@ -24,14 +24,14 @@ Create a file named *~/.gradle/gradle.properties*, replacing the paths to your h
     PROPERTY_TOOLTWIST_REPOSITORY=file://Users/philipcallender/Development/tooltwist-repo
 
 #### Eclipse
-Install a standard J2EE version of Eclipse. While preparing this wiki page we used `eclipse-jee-kepler-SR1-macosx-cocoa-x86_64.tar` on OSX and installed it at `~/Tools/eclipse-kepler`.
+1. Install a standard J2EE version of Eclipse. While preparing this wiki page we used `eclipse-jee-kepler-SR1-macosx-cocoa-x86_64.tar` on OSX and installed it at `~/Tools/eclipse-kepler`.
 
-Start Eclipse, and create a new workspace, for example at `~/Development/Tooltwist-8.3.1`.
+2. Start Eclipse, and create a new workspace, for example at `~/Development/Tooltwist-8.3.1`.
 
-If you wish to use Github, instructions can be found [here](http://eclipse.github.com). You might need to use `Help->Eclipse Marketplace->Installed` update EGIT first.
+3. If you wish to use Github, instructions can be found [here](http://eclipse.github.com). You might need to use `Help->Eclipse Marketplace->Installed` update EGIT first.
 
 
-### Install the ToolTwist wizard
+#### Install the ToolTwist wizard
 (At the time of writing the wizard has not been updated to v8.3)
 
 ZZZZ
@@ -39,13 +39,12 @@ ZZZZ
 
 
 
-### Creating the Web Server project
+#### Tomcat Web Server
 1. _Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
 
 2. Add a file ttsvr/src/main/webapp/WEB-INF/web.xml containing [something like this](https://github.com/tooltwist/documentation/wiki/Example-web.xml-for-v8.3). Note that the TOOLTWIST_HOME defined at the bottom of the file must be updated.
 
-### Create Tomcat server
-Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
+3. Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
 
 
 
@@ -65,14 +64,16 @@ You then need to create these config files:
 
 #### Download the demo project
 
-    $ cd ~/Development
+    $ cd ~/Development/ToolTwist-8.3.1
     $ mkdir webdesign
     $ cd webdesign
     $ git clone https://github.com/twistresources/ttdemo.git
 
 
 
-### Install your extension projects
+#### Extension Projects
+
+1. Install your projects
 Existing Project:  
 In the clean Eclipse workspace, select *File->Import->Git->Projects from Git->Next->Clone URI->Next*, then enter the URL for you git repository (for example git@github.com:philcal/trackmotion.git).
 
@@ -82,21 +83,23 @@ New Extension Project:
 _Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
 
 
-### Create a build.gradle
+2. Create a build.gradle
 
 In your extension project directory, create a file named ___build.gradle___. You can use [this example](https://github.com/tooltwist/documentation/wiki/Example-build.gradle-for-v8.3) as is, and simply update the project dependencies.
 
-You should then be able to compile your project.
+3. Compile your project using gradle (run in project directory).
 
-    gradle compileJava
+    $ gradle compileJava
 
-To update the Eclipse classpath to match the dependencies, run this command in a terminal in your project directory.
+4. Update the Eclipse classpath to match the dependencies
 
-    gradle eclipse
+    $ gradle eclipse
 
+5. Update classpath in Eclipse
 In Eclipse, right click on the project and select _Refresh_, then right click again and select _Properties_.
 
+In _Java Build Path->Libraries_ you should see a library for each project dependency. If you see _junit_ or _javaee-api_, delete it from the list.
 
-Libraries - check Apache Tomcat Runtime (use Add Library... if required to add it)
+Also under the Libraries tab - check Apache Tomcat Runtime (use Add Library... if required to add it).
 
 
