@@ -66,9 +66,7 @@ You then need to create these config files:
 
     $ cd ~/Development/ToolTwist-8.3.1
     $ mkdir webdesign
-    $ cd webdesign
-    $ git clone https://github.com/twistresources/ttdemo.git
-
+    $ (cd webdesign; git clone https://github.com/twistresources/ttdemo.git)
 
 
 #### Extension Projects
@@ -102,3 +100,12 @@ In Eclipse, right click on the project and select _Refresh_, then right click ag
 
 7. Also under the Libraries tab - check Apache Tomcat Runtime (use Add Library... if required to add it).
 
+
+
+
+#### Some Housekeeping
+A few directories to keep legacy code happy.
+
+    $ mkdir webdesign/config
+    $ mkdir config_plugin
+    $ mkdir ttsvr/src/main/webapp
