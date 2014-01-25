@@ -31,8 +31,7 @@
 [[How To Setup : Selenium Web Driver]]
 
 ## Server setup
-[Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible)  
-  
+**[Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible)**  
 [[Installing a reverse proxy using Apache]]  
 [[Installing GIT from source]]  
 [[Partition, Format, Mount a AWS EBS store]]  
