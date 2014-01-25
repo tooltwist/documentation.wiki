@@ -1,4 +1,9 @@
 #### Installing Minimal Centos
+
+***Note: these steps are NOT normally used. To set up a server for ToolTwist, see [https://github.com/tooltwist/tooltwist-ansible].
+
+
+
 This is from an old version of VMWare, but gives the idea...
 
 http://www.deepshiftlabs.com/dev_blog/?p=1571&lang=en-us
