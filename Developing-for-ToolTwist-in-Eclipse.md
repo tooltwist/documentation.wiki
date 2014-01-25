@@ -3,7 +3,7 @@ Before starting, you'll need these technologies installed on your machine:
 * gradle
 * ImageMagick
 * MySQL (if you wish to use traditional ToolTwist security)
-
+* Tomcat
 
 #### Setup for Gradle
 
@@ -37,8 +37,20 @@ If you wish to use Github, instructions can be found [here](http://eclipse.githu
 ZZZZ
 
 
-#### Create the configuration files
 
+
+### Creating the Web Server project
+1. _Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
+
+2. Add a file ttsvr/src/main/webapp/WEB-INF/web.xml containing [something like this](https://github.com/tooltwist/documentation/wiki/Example-web.xml-for-v8.3). Note that the TOOLTWIST_HOME defined at the bottom of the file must be updated.
+
+### Create Tomcat server
+Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
+
+
+
+
+#### Create configuration files
 
     $ export TOOLTWIST_HOME=$HOME/Development/Tooltwist-8.3.1/tooltwist
     $ mkdir -p $TOOLTWIST_HOME/conf
@@ -74,8 +86,17 @@ _Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
 
 In your extension project directory, create a file named ___build.gradle___. You can use [this example](https://github.com/tooltwist/documentation/wiki/Example-build.gradle-for-v8.3) as is, and simply update the project dependencies.
 
+You should then be able to compile your project.
+
+    gradle compileJava
+
+To update the Eclipse classpath to match the dependencies, run this command in a terminal in your project directory.
+
+    gradle eclipse
+
+In Eclipse, right click on the project and select _Refresh_, then right click again and select _Properties_.
 
 
-### Creating the Web Server project
-_Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
+Libraries - check Apache Tomcat Runtime (use Add Library... if required to add it)
+
 
