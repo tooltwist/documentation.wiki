@@ -1,5 +1,7 @@
-Please Note:  
-At the bottom of this file, TOOLTWIST_HOME must be updated with the path to your configuration files.
+
+***Please Note:***  
+***At the bottom of this file, TOOLTWIST_HOME must be updated with the path to your configuration files.***  
+
 
     <?xml version="1.0" encoding="ISO-8859-1"?>
     <!--
