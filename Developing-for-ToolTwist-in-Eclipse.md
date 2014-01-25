@@ -16,7 +16,7 @@ Unzip the tooltwist repository files into a directory on your own machine, or on
     $ cd ~/Development
     $ unzip tooltwist-repo-8.3.1.zip
 
-Create a file named ***~/.gradle/gradle.properties***, replacing the paths to your home directory:
+Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
 
     localRepo=/Users/philipcallender/Development/gradle-repo
 
@@ -45,9 +45,9 @@ ZZZZ
 
 You then need to create these config files:
 
-- $TOOLTWIST_HOME/conf/filemap.xml [[Example filemap.xml for v8.3]]  
-- $TOOLTWIST_HOME/conf/logback.xml [[Example logback.xml for v8.3]]  
-- $TOOLTWIST_HOME/conf/tooltwist.xml [[Example tooltwist.xml for v8.3]]  
+- $TOOLTWIST_HOME/conf/filemap.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-filemap.xml-for-v8.3))  
+- $TOOLTWIST_HOME/conf/logback.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-logback.xml-for-v8.3))  
+- $TOOLTWIST_HOME/conf/tooltwist.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-tooltwist.xml-for-v8.3))
 
 
 
@@ -70,6 +70,5 @@ _Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
 
 ### Creating the Web Server project
 _Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
-
 
 
