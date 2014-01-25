@@ -1,4 +1,3 @@
-
 ***Please Note:***  
 ***At the bottom of this file, TOOLTWIST_HOME must be updated with the path to your configuration files.***  
 
@@ -26,7 +25,7 @@
       xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
                           http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
       version="3.0"
-      metadata-complete="true">  
+      metadata-complete="false">  
     
       <display-name>Welcome to Tomcat</display-name>
       <description>
