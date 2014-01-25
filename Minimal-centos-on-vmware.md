@@ -1,6 +1,12 @@
+***Please Note:***  
+***These steps are NOT normally used.***  
+***To set up a server for ToolTwist, see [Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible).***  
+  
+
+####
+
 #### Installing Minimal Centos
 
-***Note: these steps are NOT normally used. To set up a server for ToolTwist, see [https://github.com/tooltwist/tooltwist-ansible].
 
 
 
