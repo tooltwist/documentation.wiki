@@ -28,8 +28,48 @@ Install a standard J2EE version of Eclipse. While preparing this wiki page we us
 
 Start Eclipse, and create a new workspace, for example at `~/Development/Tooltwist-8.3.1`.
 
-Install Github integration using instructions [here](http://eclipse.github.com).
+If you wish to use Github, instructions can be found [here](http://eclipse.github.com). You might need to use `Help->Eclipse Marketplace->Installed` update EGIT first.
+
+
+### Install the ToolTwist wizard
+(At the time of writing the wizard has not been updated to v8.3)
+
+ZZZZ
+
+
+#### Create the configuration files
+
+
+    $ export TOOLTWIST_HOME=$HOME/Development/Tooltwist-8.3.1/tooltwist
+    $ mkdir -p $TOOLTWIST_HOME/conf
+
+You then need to create these config files:
+
+- $TOOLTWIST_HOME/conf/filemap.xml [[Example filemap.xml for v8.3]]  
+- $TOOLTWIST_HOME/conf/logback.xml [[Example logback.xml for v8.3]]  
+- $TOOLTWIST_HOME/conf/tooltwist.xml [[Example tooltwist.xml for v8.3]]  
+
 
 
 #### Download the demo project
-In the clean Eclipse workspace, select File->import->Git->Projects from Git
+
+    $ cd ~/Development
+    $ mkdir webdesign
+    $ cd webdesign
+    $ git clone https://github.com/twistresources/ttdemo.git
+
+
+
+### Install your extension projects
+Existing Project:
+In the clean Eclipse workspace, select *File->Import->Git->Projects from Git->Next->Clone URI->Next*, then enter the URL for you git repository (for example git@github.com:philcal/trackmotion.git).
+
+New Extension Project:
+_Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
+
+
+### Creating the Web Server project
+_Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
+
+
+
