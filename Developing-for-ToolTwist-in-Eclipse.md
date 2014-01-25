@@ -100,6 +100,12 @@ In Eclipse, right click on the project and select _Refresh_, then right click ag
 
 7. Also under the Libraries tab - check Apache Tomcat Runtime (use Add Library... if required to add it).
 
+8. Under _Deployment Assembly_ you should have:
+
+* /src/main/java -> /
+* /WebContent -> /META-INF/resources
+* A list of jar files for your dependencies. These may need to be added using _Add...->Java Build Path Entries_.
+
 
 
 
