@@ -84,7 +84,7 @@ Note we have switched to using Gradle instead of Maven.
 
 ## Topics for v8.3
 [[Release Notes for v8.3]]  
-[[Installing v8.3]]  
+[[Using ToolTwist in Eclipse]]  
 [[Upgrading to v8.3 from previous versions]]  
 
 
