@@ -12,7 +12,7 @@
 
         <coreConfigDir>/Users/philipcallender/Development/eclipse-kepler/webdesign/config</coreConfigDir>
         <customConfigDir>/Users/philipcallender/Development/eclipse-kepler/webdesign/config</customConfigDir>
-        <siteSpecificConfigDir>/Users/philipcallender/Development/eclipse-kepler/tooltwist/conf</siteSpecificConfigDir>
+        <siteSpecificConfigDir>/Users/philipcallender/Development/eclipse-kepler/site-conf/conf</siteSpecificConfigDir>
         <pluginConfigDir>/Users/philipcallender/Development/eclipse-kepler/config_plugin</pluginConfigDir>
         <develDir>/Users/philipcallender/Development/eclipse-kepler</develDir>
         <binDir>/tooltwist/tooltwist_osx_8.0-beta/bin</binDir>
