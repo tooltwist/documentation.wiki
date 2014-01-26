@@ -29,13 +29,13 @@
     //----------------------------------------------------------------------
     dependencies {
 	
-	/* Dependencies if you have ToolTwist source code installed.
-	compile project(':tooltwist')
-	compile project(':ttWbd')
-	compile project(':ttStd')
-	compile project(':xdata')
-	compile project(':filemap')
-	*/
+        /* Dependencies if you have ToolTwist source code installed.
+        compile project(':tooltwist')
+        compile project(':ttWbd')
+        compile project(':ttStd')
+        compile project(':xdata')
+        compile project(':filemap')
+        */
 
         /* ToolTwist Dependencies */
         compile 'com.tooltwist:tooltwist:8.3-SNAPSHOT'	
@@ -44,9 +44,9 @@
 	
         // Some example dependencies. Don't use these unless your project needs them.
         compile 'org.apache.httpcomponents:fluent-hc:4.2.5'	
-	compile 'com.restfb:restfb:1.6.12'
-	compile 'org.scribe:scribe:1.3.2'
-	compile 'com.google.code.gson:gson:2.2.4'
+        compile 'com.restfb:restfb:1.6.12'
+        compile 'org.scribe:scribe:1.3.2'
+        compile 'com.google.code.gson:gson:2.2.4'
 
         // This jar contains stubs used only while compiling. At runtime the
         // web server (e.g. Tomcat) provides the real implementation of the API.
@@ -61,34 +61,21 @@
     //	Copy extra resources into the jar file
     //
     processResources {
-	from('WebContent')
-	into 'build/resources/main/META-INF/resources'
     }
+    processResources.dependsOn("copyWebContent")
     processResources.dependsOn("copyConfig")
     processResources.dependsOn("copyWidgets")
-
+    task copyWebContent(type: Copy) {
+        from('WebContent')
+        into 'build/classes/main/META-INF/resources'
+    }
     task copyConfig(type: Copy) {
         from('config')
-        into 'build/resources/main/META-INF/guroopro_t/config'
+        into 'build/classes/main/META-INF/tooltwist/config'
     }
-
     task copyWidgets(type: Copy) {
         from('widgets')
-        into 'build/resources/main/META-INF/goroopro_t/widgets'
-    }
-
-    task jarsWithConfig << {
-	println 'jWC, yip yip yahoo'
-	tree = fileTree(dir: 'build', include: '**/*.jar')
-	tree.each {File file ->
-		println file
-		FileTree zip = zipTree(file).matching {
-			include 'META-INF/guroopro_t/config/**'
-		}
-		zip.each {File zfile ->
-			println '   ->' + zfile
-		}
-	}
+        into 'build/classes/main/META-INF/tooltwist/widgets'
     }
 
     //----------------------------------------------------------------------
