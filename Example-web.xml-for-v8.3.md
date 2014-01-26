@@ -1137,18 +1137,11 @@
     		<servlet-name>tooltwist.guroopro.servlets.SampleMarkers</servlet-name>
     		<url-pattern>/sampleMarkers</url-pattern>
     	</servlet-mapping>
-    
-    <!-- 
-    <env-entry> 
-       <env-entry-name>tooltwistConfig</env-entry-name> 
-       <env-entry-type>java.lang.String</env-entry-type> 
-       <env-entry-value>/tooltwist/tooltwist_osx_8.0-beta/devel/ttsvr/site-conf-ttsvr/tooltwist.conf</env-entry-value> 
-    </env-entry>
-     -->
+
     <env-entry> 
        <env-entry-name>TOOLTWIST_HOME</env-entry-name> 
        <env-entry-type>java.lang.String</env-entry-type> 
-       <env-entry-value>/tooltwist/tooltwist_osx_8.0-beta/tooltwist</env-entry-value> 
+       <env-entry-value>/Users/philipcallender/Development/Tooltwist-8.3.1/site-conf</env-entry-value> 
     </env-entry>
     
     </web-app>
