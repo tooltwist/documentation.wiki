@@ -7,16 +7,16 @@ Before starting, you'll need these technologies installed on your machine:
 
 #### Set up Gradle
 
-Create a location for you application specific repository. When you publish extension projects they will be added here.
+1. Create a location for you application specific repository. When you publish extension projects they will be added here.
 
     $ mkdir -p ~/Development/gradle-repo
 
-Unzip the tooltwist repository files into a directory on your own machine, or on a shared drive for use by all developers.
+1. Unzip the tooltwist repository files into a directory on your own machine, or on a shared drive for use by all developers.
 
     $ cd ~/Development
     $ unzip tooltwist-repo-8.3.1.zip
 
-Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
+1. Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
 
     localRepo=/Users/philipcallender/Development/gradle-repo
 
@@ -54,7 +54,7 @@ ZZZZ
 
 #### Create configuration files
 
-    $ export TOOLTWIST_HOME=$HOME/Development/Tooltwist-8.3.1/tooltwist
+    $ export TOOLTWIST_HOME=$HOME/Development/Tooltwist-8.3.1/site-conf
     $ mkdir -p $TOOLTWIST_HOME/conf
 
 You then need to create these config files:
@@ -62,6 +62,27 @@ You then need to create these config files:
 - $TOOLTWIST_HOME/conf/filemap.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-filemap.xml-for-v8.3))  
 - $TOOLTWIST_HOME/conf/logback.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-logback.xml-for-v8.3))  
 - $TOOLTWIST_HOME/conf/tooltwist.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-tooltwist.xml-for-v8.3))
+
+
+Extract config files from the tooltwist jars. (This may not be needed in the next release).
+
+    $ mkdir ~/Development/Tooltwist-8.3.1/tooltwist
+    $ cd ~/Development/Tooltwist-8.3.1/tooltwist
+    $ jar xvf ~/Development/gradle-repo/com/tooltwist/tooltwist/8.3/tooltwist-8.3.jar META-INF/tooltwist/
+    $ mv META-INF/tooltwist/* .
+    $ rm -r META-INF
+
+    $ mkdir ~/Development/Tooltwist-8.3.1/ttStd
+    $ cd ~/Development/Tooltwist-8.3.1/ttStd
+    $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttStd/8.3/ttStd-8.3.jar META-INF/tooltwist/
+    $ mv META-INF/tooltwist/* .
+    $ rm -r META-INF
+
+    $ mkdir ~/Development/Tooltwist-8.3.1/ttWbd
+    $ cd ~/Development/Tooltwist-8.3.1/ttWbd
+    $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttWbd/8.3/ttWbd-8.3.jar META-INF/tooltwist/
+    $ mv META-INF/tooltwist/* .
+    $ rm -r META-INF
 
 
 
@@ -74,40 +95,42 @@ You then need to create these config files:
 
 #### Extension Projects
 
-1. Install your projects
-Existing Project:  
-In the clean Eclipse workspace, select *File->Import->Git->Projects from Git->Next->Clone URI->Next*, then enter the URL for you git repository (for example git@github.com:philcal/trackmotion.git).
+1. Install your projects  
 
-When it asks for the location to clone the repository, make sure you use your workspace directory, not ~/git.
+  **Existing Project**:  
+  In the clean Eclipse workspace, select *File->Import->Git->Projects from Git->Next->Clone URI->Next*, then enter the URL for you git repository (for example git@github.com:philcal/trackmotion.git).
 
-New Extension Project:  
-_Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
+  When it asks for the location to clone the repository, make sure you use `~/Development/ToolTwist-8.3.1`, not `~/git`.
+
+  **New Extension Project**:  
+  Use _Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
 
 
-2. Create a build.gradle
+1. Create a _build.gradle_.
 
-In your extension project directory, create a file named ___build.gradle___. You can use [this example](https://github.com/tooltwist/documentation/wiki/Example-build.gradle-for-v8.3) as is, and simply update the project dependencies.
+  In your extension project directory, create a file named ___build.gradle___. You can use this [example build.gradle](https://github.com/tooltwist/documentation/wiki/Example-build.gradle-for-v8.3) and simply update the project dependencies.
 
-3. Compile your project using gradle (run in project directory).
+1. Compile your project using gradle (run in project directory) and check for errors.
 
     $ gradle compileJava
 
-4. Update the Eclipse classpath to match the dependencies
+1. Update the Eclipse classpath to match the dependencies
 
     $ gradle eclipse
 
-5. Update classpath in Eclipse
-In Eclipse, right click on the project and select _Refresh_, then right click again and select _Properties_.
+1. Update classpath in Eclipse
 
-6. In _Java Build Path->Libraries_ you should see a library for each project dependency. If you see _junit_ or _javaee-api_, delete it from the list.
+  In Eclipse, right click on the project and select _Refresh_, then right click again and select _Properties_.
 
-7. Also under the Libraries tab - check Apache Tomcat Runtime (use Add Library... if required to add it).
+  In _Java Build Path->Libraries_ you should see a library for each project dependency. If you see _junit_ or _javaee-api_, delete it from the list.
 
-8. Under _Deployment Assembly_ you should have:
+  Also under the Libraries tab, check there is an entry for _Apache Tomcat Runtime_. If it is missing, use _Add Library..._ to add it.
 
-* /src/main/java -> /
-* /WebContent -> /META-INF/resources
-* A list of jar files for your dependencies. These may need to be added using _Add...->Java Build Path Entries_.
+1. Under _Deployment Assembly_ you should have the following mappings:
+
+  * /src/main/java -> /
+  * /WebContent -> /META-INF/resources
+  * A list of jar files for your dependencies. These may need to be added using _Add...->Java Build Path Entries_.
 
 
 
