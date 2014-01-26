@@ -143,7 +143,7 @@ A few directories to keep legacy code happy.
     $ mkdir ttsvr/src/main/webapp
 
 
-## ToolTwist Source Code
+## Using ToolTwist Source Code
 If you wish to work with the ToolTwist source code follow these steps to allow development or debugging.
 
 1. Import the source into Eclipse. Make sure you load these repos into `~/Development/ToolTwist-8.3.1`, not `~/.git`.
@@ -171,6 +171,10 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
         compile project(':ttStd')
         compile project(':ttWbd')
         compile project(':ttsec-standaloneDesigner')
+
+4. Run `gradle eclipse` in each of the eclipse source directories, and adjust the _Java Build_ and _Deployment Assembly_ as discussed above.
+
+5. Add these projects to _ttsvr_.
 
 --
 
