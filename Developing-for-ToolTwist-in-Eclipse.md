@@ -141,3 +141,36 @@ A few directories to keep legacy code happy.
     $ mkdir webdesign/config
     $ mkdir config_plugin
     $ mkdir ttsvr/src/main/webapp
+
+
+## ToolTwist Source Code
+If you wish to work with the ToolTwist source code follow these steps to allow development or debugging.
+
+1. Import the source into Eclipse. Make sure you load these repos into `~/Development/ToolTwist-8.3.1`, not `~/.git`.
+
+ - ssh://git@github.com/twistresources/tooltwist.git
+ - git@github.com:twistresources/ttWbd.git
+ - ssh://git@github.com/twistresources/ttStd.git
+ - https://github.com/twistresources/ttsec-standaloneDesigner.git
+
+2. Create `~/Development/ToolTwist-8.3.1/setting.gradle`. These settings tell gradle that these projects are all related.  
+
+    //set parent as our root project
+    rootProject.name = 'ttsvr'
+    rootProject.projectDir = new File(settingsDir, 'ttsvr')
+ 
+    //include sub projects
+    includeFlat 'tooltwist'
+    includeFlat 'ttWbd'
+    includeFlat 'ttStd'
+    includeFlat 'myproject'
+
+3. In your project's `build.gradle` change your dependancy definitions to use projects:
+
+        compile project(':tooltwist')
+        compile project(':ttStd')
+        compile project(':ttWbd')
+        compile project(':ttsec-standaloneDesigner')
+
+--
+
