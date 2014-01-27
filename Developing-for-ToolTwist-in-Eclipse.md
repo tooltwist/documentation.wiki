@@ -174,7 +174,7 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
 
 4. Run `gradle eclipse` in each of the eclipse source directories, and adjust the _Java Build_ and _Deployment Assembly_ as discussed above.
 
-5. Add these projects to _ttsvr_.
+5. In Eclipse, refresh each of these projects, and add them to _ttsvr_.
 
 --
 
