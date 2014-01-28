@@ -40,17 +40,22 @@ Before starting, you'll need these technologies installed on your machine:
 
 
 
-#### Tomcat Web Server
+#### ttsvr project
 1. _Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
 
-2. Add a file ttsvr/src/main/webapp/WEB-INF/web.xml containing [something like this](https://github.com/tooltwist/documentation/wiki/Example-web.xml-for-v8.3). Note that the TOOLTWIST_HOME defined at the bottom of the file must be updated.
+1. Add a file ttsvr/src/main/webapp/WEB-INF/web.xml containing [something like this](https://github.com/tooltwist/documentation/wiki/Example-web.xml-for-v8.3). Note that the TOOLTWIST_HOME defined at the bottom of the file must be updated.
 
-3. In the properties for the project _Deployment Assembly_ should include
-  * /src/main/webapp -> /
+1. In the properties for the project _Deployment Assembly_ should include
 
-3. Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
+    /src/main/webapp -> /
+    /WebContent -> META-INF/resources
+    + your extension projects
 
-4. You might need to install a keystore file for Tomcat to provide https (get one from a previous install?). It needs to be placed in _Servers/Tomcat\ v7.0\ Server\ at\ localhost-config/keystore_.
+#### Tomcat Web Server
+
+1. Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
+
+1. You might need to install a keystore file for Tomcat to provide https (get one from a previous install?). It needs to be placed in _Servers/Tomcat\ v7.0\ Server\ at\ localhost-config/keystore_.
 
 
 #### Create configuration files
