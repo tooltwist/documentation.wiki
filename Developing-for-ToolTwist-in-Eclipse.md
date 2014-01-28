@@ -47,9 +47,9 @@ Before starting, you'll need these technologies installed on your machine:
 
 1. In the properties for the project _Deployment Assembly_ should include
 
-    /src/main/webapp -> /
-    /WebContent -> META-INF/resources
-    + your extension projects
+        /src/main/webapp -> /
+        /WebContent -> META-INF/resources
+        + your extension projects
 
 #### Tomcat Web Server
 
