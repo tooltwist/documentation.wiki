@@ -134,10 +134,9 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
 
 1. Under _Deployment Assembly_ you should have the following mappings:
 
-  * /src/main/java -> /
-  * /WebContent -> /META-INF/resources
-  * A list of jar files for your dependencies. These may need to be added using _Add...->Java Build Path Entries_.
-
+        /src/main/java -> /
+        /WebContent -> /META-INF/resources
+        + A list of jar files for your dependencies. These may need to be added using _Add...->Java Build Path Entries_.
 
 
 
@@ -149,17 +148,18 @@ A few directories to keep legacy code happy.
     $ mkdir ttsvr/src/main/webapp
 
 
+
 ## Using ToolTwist Source Code
 If you wish to work with the ToolTwist source code follow these steps to allow development or debugging.
 
 1. Import the source into Eclipse. Make sure you load these repos into `~/Development/ToolTwist-8.3.1`, not `~/.git`.
 
- - ssh://git@github.com/twistresources/tooltwist.git
- - git@github.com:twistresources/ttWbd.git
- - ssh://git@github.com/twistresources/ttStd.git
- - https://github.com/twistresources/ttsec-standaloneDesigner.git
+  - ssh://git@github.com/twistresources/tooltwist.git  
+  - git@github.com:twistresources/ttWbd.git  
+  - ssh://git@github.com/twistresources/ttStd.git  
+  - https://github.com/twistresources/ttsec-standaloneDesigner.git  
 
-2. Create `~/Development/ToolTwist-8.3.1/settings.gradle`. These settings tell gradle that these projects are all related.  
+1. Create `~/Development/ToolTwist-8.3.1/settings.gradle`. These settings tell gradle that these projects are all related.  
 
         //set parent as our root project  
         rootProject.name = 'ttsvr'  
@@ -171,15 +171,15 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
         includeFlat 'ttStd'  
         includeFlat 'myproject'  
 
-3. In your project's `build.gradle` change your dependancy definitions to use projects:
+1. In your project's `build.gradle` change your dependancy definitions to use projects:
 
         compile project(':tooltwist')
         compile project(':ttStd')
         compile project(':ttWbd')
         compile project(':ttsec-standaloneDesigner')
 
-4. Run `gradle eclipse` in each of the eclipse source directories, and adjust the _Java Build_ and _Deployment Assembly_ as discussed above.
+1. Run `gradle eclipse` in each of the eclipse source directories, and adjust the _Java Build_ and _Deployment Assembly_ as discussed above.
 
-5. In Eclipse, refresh each of these projects, and add them to _ttsvr_.
+1. In Eclipse, refresh each of these projects, and add them to _ttsvr_.
 
 --
