@@ -1,7 +1,8 @@
 # Welcome to the ToolTwist wiki!
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
 
-
+## Guides and Whitepapers
+[Multi-tenanted sites](https://docs.google.com/document/d/1TGQZ-N4vgMoodRaW9P5G4-_ssvOmluQIaZRTSHodm94/edit?usp=sharing)  
 
 ## Designing Pages / Designer
 [[Why the "Powered By Tooltwist" widget is important]]  
