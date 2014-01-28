@@ -35,7 +35,7 @@ Before starting, you'll need these technologies installed on your machine:
 (At the time of writing the wizard has not been updated to v8.3)
 
 1. _Help->Install New software_
-2. Use the this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
+2. Use this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
 
 
 
