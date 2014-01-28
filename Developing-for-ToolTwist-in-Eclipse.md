@@ -34,7 +34,8 @@ Before starting, you'll need these technologies installed on your machine:
 #### Install the ToolTwist wizard
 (At the time of writing the wizard has not been updated to v8.3)
 
-ZZZZ
+1. _Help->Install New software_
+2. Use the this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
 
 
 
@@ -177,4 +178,3 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
 5. In Eclipse, refresh each of these projects, and add them to _ttsvr_.
 
 --
-
