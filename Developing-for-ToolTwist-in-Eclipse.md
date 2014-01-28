@@ -159,17 +159,17 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
  - ssh://git@github.com/twistresources/ttStd.git
  - https://github.com/twistresources/ttsec-standaloneDesigner.git
 
-2. Create `~/Development/ToolTwist-8.3.1/setting.gradle`. These settings tell gradle that these projects are all related.  
+2. Create `~/Development/ToolTwist-8.3.1/settings.gradle`. These settings tell gradle that these projects are all related.  
 
-    //set parent as our root project
-    rootProject.name = 'ttsvr'
-    rootProject.projectDir = new File(settingsDir, 'ttsvr')
- 
-    //include sub projects
-    includeFlat 'tooltwist'
-    includeFlat 'ttWbd'
-    includeFlat 'ttStd'
-    includeFlat 'myproject'
+        //set parent as our root project  
+        rootProject.name = 'ttsvr'  
+        rootProject.projectDir = new File(settingsDir, 'ttsvr')  
+         
+        //include sub projects  
+        includeFlat 'tooltwist'  
+        includeFlat 'ttWbd'  
+        includeFlat 'ttStd'  
+        includeFlat 'myproject'  
 
 3. In your project's `build.gradle` change your dependancy definitions to use projects:
 
