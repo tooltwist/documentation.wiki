@@ -240,8 +240,25 @@ This error is caused by an incorrect classpath, where the dependencies defined i
 
 1. If you cannot determine which project uses the jar file, the `gradle dependencies` command may be useful.
 
+#### Cannot change Tomcat configuration
+If you can't change the Tomcat configuration because that section of the config screen is disabled...
+
+ ![Finding the JAR containing a Class](images/find-jar-for-class-80.png)
+
+... you'll need to
+
+1. shut down the server
+2. Go to the Modules page, unmap ttsvr and any other modules from the server, then save with Command-S.
+3. Go to the _Servers_ tab, select the _Publish_ icon.
 
 
+#### Error converting images
+
+2014-01-29 12:49:12,003 DEBUG t.i.ImageManipulation - /usr/local/bin/convert ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+0+0! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+40! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+70! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+100! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+130! ( +clone ) -append ) +append -crop 150x50+0+0! /Users/obpo/Development/workspace/ttsvr/generated/sprite/ttdemo.pages.product2_Security_Y.png 
+2014-01-29 12:49:12,017 DEBUG t.i.StreamGobbler - convert:ERROR >dyld: Symbol not found: __cg_jpeg_resync_to_restart
+2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR >  Referenced from: /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ImageIO.framework/Versions/A/ImageIO
+2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR >  Expected in: /usr/local/lib/libjpeg.8.dylib
+2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR > in /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ImageIO.framework/Versions/A/ImageIO
 
 
 
