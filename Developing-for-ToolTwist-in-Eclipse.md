@@ -146,9 +146,11 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
 #### Some Housekeeping
 A few directories to keep legacy code happy.
 
+    $ mkdir site-conf/bin
     $ mkdir webdesign/config
     $ mkdir config_plugin
-    $ mkdir -p ttsvr/src/main/webapp/ttsvr (Carlo 3)
+    $ mkdir -p ttsvr/src/main/webapp/ttsvr
+    $ mkdir ttsvr/generated_files
 
 
 
