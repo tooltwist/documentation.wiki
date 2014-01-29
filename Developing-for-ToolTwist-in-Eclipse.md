@@ -287,5 +287,8 @@ Try these steps:
         isWindows=N
         imageMagickHome=/usr/local
 
+#### Generated Images don't appear until server is restarted
+
+On the Tomcat server configuration page, check you have _Serve Modules without publishing_ selected.
 
 --
