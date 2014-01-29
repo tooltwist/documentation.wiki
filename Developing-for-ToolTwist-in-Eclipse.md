@@ -196,11 +196,13 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
 
 ## Common Problems  
 
-#### com.dinaa.xpc.XpcConfigException: Unknown user type: ...  
+#### Problem: Cannot log in to Designer
+
+        com.dinaa.xpc.XpcConfigException: Unknown user type: ...  
 
 This exception is displayed in the browser when attempting to use the Designer. It is caused because the file `standaloneDesigner.userType.xpc` is not being found. Check that all the required projects are defined in `site-conf/config/tooltwist.xml`, including `ttsec-standaloneDesigner`.  
 
-#### Cannot start ttsvr when Tomcat starts  
+#### Problem: Cannot start ttsvr when Tomcat starts  
 
 If the Tomcat log contains an error like this, it may be caused because web.xml is corrupt or cannot be found.
 
@@ -220,7 +222,7 @@ Check that you have web.xml at `ttsvr/src/main/wepapp/WEB-INF/web.xml`, and chec
         + projects (e.g. filemap, tooltwist, ttStd, ttWbd, ttsec-standaloneDesigner, xdata, myproject)
 
 
-#### Missing classes at runtime
+#### Problem: Missing classes at runtime
 These errors may occur at runtime, and may even prevent Tomcat from starting the ttsvr webapp.
 
         java.lang.ClassNotFoundException: ch.qos.logback.core.joran.spi.JoranException
@@ -244,7 +246,7 @@ This error is caused by an incorrect classpath, where the dependencies defined i
 
 1. If you cannot determine which project uses the jar file, the `gradle dependencies` command may be useful.
 
-#### Cannot change Tomcat configuration
+#### Problem: Cannot change Tomcat configuration
 If you can't change the Tomcat configuration because that section of the config screen is disabled...
 
  ![Finding the JAR containing a Class](images/cannot-change-tomcat-config-80.png)
@@ -256,7 +258,7 @@ If you can't change the Tomcat configuration because that section of the config 
 3. Go to the _Servers_ tab, select the _Publish_ icon.
 
 
-#### Error converting images
+#### Problem: Error converting images
 If generating images in the Designer creates error messages in the Tomcat log (for example, when using Misc->Generate Images), then you may have to adjust the ImageMagic configuration.
 
     2014-01-29 12:49:12,003 DEBUG t.i.ImageManipulation - /usr/local/bin/convert ...
@@ -282,7 +284,7 @@ Try these steps:
         isWindows=N
         imageMagickHome=/usr/local
 
-#### Generated Images don't appear until server is restarted
+#### Problem: Generated Images don't appear until server is restarted
 
 On the Tomcat server configuration page, check you have _Serve Modules without publishing_ selected.
 
