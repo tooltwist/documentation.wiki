@@ -150,7 +150,7 @@ A few directories to keep legacy code happy.
     $ mkdir webdesign/config
     $ mkdir config_plugin
     $ mkdir -p ttsvr/src/main/webapp/ttsvr
-    $ mkdir ttsvr/generated_files
+    $ mkdir ttsvr/generated
 
 
 
