@@ -10,16 +10,16 @@
         <unitTestSnippets>N</unitTestSnippets>
         <footprintDebugMessages>Y</footprintDebugMessages>
 
-        <coreConfigDir>/Users/philipcallender/Development/eclipse-kepler/webdesign/config</coreConfigDir>
-        <customConfigDir>/Users/philipcallender/Development/eclipse-kepler/webdesign/config</customConfigDir>
-        <siteSpecificConfigDir>/Users/philipcallender/Development/eclipse-kepler/site-conf/conf</siteSpecificConfigDir>
-        <pluginConfigDir>/Users/philipcallender/Development/eclipse-kepler/config_plugin</pluginConfigDir>
-        <develDir>/Users/philipcallender/Development/eclipse-kepler</develDir>
-        <binDir>/tooltwist/tooltwist_osx_8.0-beta/bin</binDir>
-        <webappsDir>/Users/philipcallender/Development/eclipse-kepler/ttsvr/src/main/webapp</webappsDir>
+        <coreConfigDir>/Users/philipcallender/Development/ToolTwist-8.3.1/webdesign/config</coreConfigDir>
+        <customConfigDir>/Users/philipcallender/Development/ToolTwist-8.3.1/webdesign/config</customConfigDir>
+        <siteSpecificConfigDir>/Users/philipcallender/Development/ToolTwist-8.3.1/site-conf/conf</siteSpecificConfigDir>
+        <pluginConfigDir>/Users/philipcallender/Development/ToolTwist-8.3.1/config_plugin</pluginConfigDir>
+        <develDir>/Users/philipcallender/Development/ToolTwist-8.3.1</develDir>
+        <binDir>/Users/philipcallender/Development/ToolTwist-8.3.1/site-conf/bin</binDir>
+        <webappsDir>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp</webappsDir>
         <webappPrefix>/ttsvr</webappPrefix>
-        <webdesignProjectsDir>/Users/philipcallender/Development/eclipse-kepler/webdesign</webdesignProjectsDir>
-        <extensionProjectsDir>/Users/philipcallender/Development/eclipse-kepler</extensionProjectsDir>
+        <webdesignProjectsDir>/Users/philipcallender/Development/ToolTwist-8.3.1/webdesign</webdesignProjectsDir>
+        <extensionProjectsDir>/Users/philipcallender/Development/ToolTwist-8.3.1</extensionProjectsDir>
         <currentWebapp>webdesign</currentWebapp>
 
         <project>
@@ -81,11 +81,12 @@
 
             <config>
                 <sitename>mySite</sitename>
-                <designPublishDir>/Users/philipcallender/Development/eclipse-kepler/ttsvr/src/main/webapp</designPublishDir>
-                <productionPublishDir>/Users/philipcallender/Development/eclipse-kepler/ttsvr/src/main/webapp</productionPublishDir>
-                <thumbnailsDir>/Users/philipcallender/Development/eclipse-kepler/ttsvr/src/main/webapp/thumbnails</thumbnailsDir>
+                <designPublishDir>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp</designPublishDir>
+                <productionPublishDir>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp</productionPublishDir>
+                <thumbnailsDir>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp/thumbnails</thumbnailsDir>
                 <infoNavpoints>infoblock</infoNavpoints>
-                <designerGenerateDirectory>/Users/philipcallender/Development/eclipse-kepler/ttsvr/src/main/webapp/ttsvr</designerGenerateDirectory>
+                <designerGenerateDirectory><designerGenerateDirectory>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/generated</designerGenerateDirectory>
+</designerGenerateDirectory>
                 <controllerHome>/ControllerV8</controllerHome>
             </config>
         </webapp>
@@ -96,5 +97,3 @@
             <privileges>aXTDFRMU</privileges>
         </user>
     </config>
-
-
