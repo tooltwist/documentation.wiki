@@ -145,7 +145,7 @@ A few directories to keep legacy code happy.
 
     $ mkdir webdesign/config
     $ mkdir config_plugin
-    $ mkdir ttsvr/src/main/webapp
+    $ mkdir -p ttsvr/src/main/webapp/ttsvr (Carlo 3)
 
 
 
@@ -206,6 +206,32 @@ Check that you have web.xml at `ttsvr/src/main/wepapp/WEB-INF/web.xml`, and chec
         /src/main/webapp -> /
         /WebContent -> META-INF/resources
         + projects (e.g. filemap, tooltwist, ttStd, ttWbd, ttsec-standaloneDesigner, xdata, myproject)
+
+
+#### Missing classes at runtime
+These errors may occur at runtime, and may even prevent Tomcat from starting the ttsvr webapp.
+
+        java.lang.ClassNotFoundException: ch.qos.logback.core.joran.spi.JoranException
+        	at org.apache.catalina.loader.WebappClassLoader.loadClass(WebappClassLoader.java:1702)
+        	at org.apache.catalina.loader.WebappClassLoader.loadClass(WebappClassLoader.java:1547)
+                ...
+
+This error is caused by an incorrect classpath, where the dependencies defined in the build.gradle files are not passing all the way through to the Tomcat deployment. Usually this is caused by an incorrect Deployment Assembly definition for one of the projects.
+
+1. Look through your projects and check they all have the jars defined in their deployment assembly. Running the `gradle eclipse` command sometimes resets the Deployment Assembly definition.
+
+1. If all the Deployment Assemblies appear correct, then check that the Deployment Assembly for ttsvr is correct. Review [this section](https://github.com/tooltwist/documentation/wiki/_preview#wiki-ttsvr-project) again. 
+
+1. If ttsvr is correctly configured, one must of the projects may be missing the jar file containing the class. To determine the jar file the class belongs in. In Eclipse type Command-Shift-T (or Ctrl-Shift-T on windows) and enter the name of the missing class. The bottom status message should show the name of the jar containing the class.
+
+1. Look at each of your build.gradle files and see which uses this jar file. For that project, check that the Java Build path for the project includes the jar file. If not, run `gradle eclipse` again for the project.
+
+1. Check that the Deployment Assembly for the project also contains the jar file.
+
+1. If you cannot determine which project uses the jar file, the `gradle dependencies` command may be useful.
+
+
+
 
 
 
