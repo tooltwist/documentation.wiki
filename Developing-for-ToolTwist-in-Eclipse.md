@@ -47,6 +47,8 @@ Before starting, you'll need these technologies installed on your machine:
 
 1. In the properties for the project _Deployment Assembly_ should include
 
+![Deployment Assembly for ttsvr](images/ttsvr-deployment-assembly.png)
+
         /src/main/webapp -> /
         /WebContent -> META-INF/resources
         + your extension projects
@@ -186,7 +188,7 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
 
 #### com.dinaa.xpc.XpcConfigException: Unknown user type: ...  
 
-This exception is displayed in the browser when attempting to use the Designer. It is caused because the file `standaloneDesigner.userType.xpc` is not being found. Check that all the required projects are defined in `site-conf/config/tooltwist.xml`.  
+This exception is displayed in the browser when attempting to use the Designer. It is caused because the file `standaloneDesigner.userType.xpc` is not being found. Check that all the required projects are defined in `site-conf/config/tooltwist.xml`, including `ttsec-standaloneDesigner`.  
 
 #### Cannot start ttsvr when Tomcat starts  
 
