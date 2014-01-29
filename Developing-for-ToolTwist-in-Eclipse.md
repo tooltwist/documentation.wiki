@@ -47,11 +47,7 @@ Before starting, you'll need these technologies installed on your machine:
 
 1. In the properties for the project _Deployment Assembly_ should include
 
-![Deployment Assembly for ttsvr](images/ttsvr-deployment-assembly.png)
-
-        /src/main/webapp -> /
-        /WebContent -> META-INF/resources
-        + your extension projects
+ ![Deployment Assembly for ttsvr](images/ttsvr-deployment-assembly-80.png)
 
 #### Tomcat Web Server
 
@@ -67,9 +63,14 @@ Before starting, you'll need these technologies installed on your machine:
 
 You then need to create these config files:
 
-- $TOOLTWIST_HOME/conf/filemap.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-filemap.xml-for-v8.3))  
-- $TOOLTWIST_HOME/conf/logback.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-logback.xml-for-v8.3))  
-- $TOOLTWIST_HOME/conf/tooltwist.xml  ([example](https://github.com/tooltwist/documentation/wiki/Example-tooltwist.xml-for-v8.3))
+- $TOOLTWIST_HOME/conf/filemap.xml  
+ [example filemap.xml](https://github.com/tooltwist/documentation/wiki/Example-filemap.xml-for-v8.3)  
+- $TOOLTWIST_HOME/conf/logback.xml  
+ [example logback.xml](https://github.com/tooltwist/documentation/wiki/Example-logback.xml-for-v8.3)  
+- $TOOLTWIST_HOME/conf/tooltwist.xml  
+ [example tooltwist.xml](https://github.com/tooltwist/documentation/wiki/Example-tooltwist.xml-for-v8.3) - don't forget to change 'myproject' to the name of your project.  
+- $TOOLTWIST_HOME/webdesign/config/wbd/wbd.conf  
+ [example wbd.conf](https://github.com/tooltwist/documentation/wiki/Example-wbd.conf-for-v8.3)  
 
 
 Extract config files from the tooltwist jars. (This may not be needed in the next release).
@@ -182,6 +183,9 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
 
 1. Run `gradle eclipse` in each of the eclipse source directories, and adjust the _Java Build_ and _Deployment Assembly_ as discussed above.
 
+ ![Deployment Assembly for tooltwist project](images/tooltwist-deployment-assembly-80.png)
+
+
 1. In Eclipse, refresh each of these projects, and add them to _ttsvr_.
 
 ## Common Problems  
@@ -225,6 +229,8 @@ This error is caused by an incorrect classpath, where the dependencies defined i
 1. If all the Deployment Assemblies appear correct, then check that the Deployment Assembly for ttsvr is correct. Review [this section](https://github.com/tooltwist/documentation/wiki/_preview#wiki-ttsvr-project) again. 
 
 1. If ttsvr is correctly configured, one must of the projects may be missing the jar file containing the class. To determine the jar file the class belongs in. In Eclipse type Command-Shift-T (or Ctrl-Shift-T on windows) and enter the name of the missing class. The bottom status message should show the name of the jar containing the class.
+
+ ![Finding the JAR containing a Class](images/find-jar-for-class-80.png)
 
 1. Look at each of your build.gradle files and see which uses this jar file. For that project, check that the Java Build path for the project includes the jar file. If not, run `gradle eclipse` again for the project.
 
