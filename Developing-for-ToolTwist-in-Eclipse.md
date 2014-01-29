@@ -64,8 +64,6 @@ Before starting, you'll need these technologies installed on your machine:
 
 #### Tomcat Web Server
 
-1. 
-
 1. Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
 
 1. On the Tomcat configuration tab, use `Use Custom location (does not modify Tomcat installation)`.
@@ -154,12 +152,9 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
 
   Also under the Libraries tab, check there is an entry for _Apache Tomcat Runtime_. If it is missing, use _Add Library..._ to add it.
 
-1. Under _Deployment Assembly_ you should have the following mappings:
+1. Under _Deployment Assembly_ you should have the following mappings, with a list of jar files for your dependencies. These may need to add them using _Add...->Java Build Path Entries_ (***don't forget this step!***).
 
-        /src/main/java -> /
-        /WebContent -> /META-INF/resources
-        + A list of jar files for your dependencies. These may need to be added using _Add...->Java Build Path Entries_.
-
+ ![Deployment Assembly for ttsvr](images/extension-deployment-assembly-80.png)
 
 
 
@@ -290,5 +285,8 @@ Try these steps:
 #### Generated Images don't appear until server is restarted
 
 On the Tomcat server configuration page, check you have _Serve Modules without publishing_ selected.
+
+  ![Server modules without publishing](images/serve-modules-without-publishing-80.png)
+
 
 --
