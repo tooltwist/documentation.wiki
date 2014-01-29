@@ -15,7 +15,7 @@
         <siteSpecificConfigDir>/Users/philipcallender/Development/ToolTwist-8.3.1/site-conf/conf</siteSpecificConfigDir>
         <pluginConfigDir>/Users/philipcallender/Development/ToolTwist-8.3.1/config_plugin</pluginConfigDir>
         <develDir>/Users/philipcallender/Development/ToolTwist-8.3.1</develDir>
-        <binDir>/tooltwist/tooltwist_osx_8.0-beta/bin</binDir>
+        <binDir>/Users/philipcallender/Development/ToolTwist-8.3.1/site-conf/bin</binDir>
         <webappsDir>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp</webappsDir>
         <webappPrefix>/ttsvr</webappPrefix>
         <webdesignProjectsDir>/Users/philipcallender/Development/ToolTwist-8.3.1/webdesign</webdesignProjectsDir>
@@ -96,4 +96,3 @@
             <privileges>aXTDFRMU</privileges>
         </user>
     </config>
-
