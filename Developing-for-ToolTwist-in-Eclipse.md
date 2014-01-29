@@ -182,8 +182,31 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
 
 1. In Eclipse, refresh each of these projects, and add them to _ttsvr_.
 
-## Common Problems
+## Common Problems  
 
-#### com.dinaa.xpc.XpcConfigException: Unknown user type: '...'
-This exception is displayed in the browser while attempting to use the Designer. It is caused because the file `standaloneDesigner.userType.xpc` is not being found. Check that all the required projects are defined in `site-conf/config/tooltwist.xml`.
+#### com.dinaa.xpc.XpcConfigException: Unknown user type: ...  
+
+This exception is displayed in the browser when attempting to use the Designer. It is caused because the file `standaloneDesigner.userType.xpc` is not being found. Check that all the required projects are defined in `site-conf/config/tooltwist.xml`.  
+
+#### Cannot start ttsvr when Tomcat starts  
+
+If the Tomcat log contains an error like this, it may be caused because web.xml is corrupt or cannot be found.
+
+        [29/01/14 10:06:53 AM] carlo.adona: SEVERE: A child container failed during start
+        java.util.concurrent.ExecutionException: org.apache.catalina.LifecycleException: Failed to start component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/ttsvr]]
+                ...
+        	at java.lang.Thread.run(Thread.java:722)
+        Caused by: org.apache.catalina.LifecycleException: Failed to start component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/ttsvr]]
+        	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:154)
+        	... 7 more
+        [29/01/14 10:06:58 AM] carlo.adona: could not start tomcat
+
+Check that you have web.xml at `ttsvr/src/main/wepapp/WEB-INF/web.xml`, and check that your Deployment Assembly for ttsvr contains these entries:
+
+        /src/main/webapp -> /
+        /WebContent -> META-INF/resources
+        + projects (e.g. filemap, tooltwist, ttStd, ttWbd, ttsec-standaloneDesigner, xdata, myproject)
+
+
+
 --
