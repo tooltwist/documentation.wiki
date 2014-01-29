@@ -85,7 +85,8 @@
                 <productionPublishDir>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp</productionPublishDir>
                 <thumbnailsDir>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp/thumbnails</thumbnailsDir>
                 <infoNavpoints>infoblock</infoNavpoints>
-                <designerGenerateDirectory>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/src/main/webapp/ttsvr</designerGenerateDirectory>
+                <designerGenerateDirectory><designerGenerateDirectory>/Users/philipcallender/Development/ToolTwist-8.3.1/ttsvr/generated_files</designerGenerateDirectory>
+</designerGenerateDirectory>
                 <controllerHome>/ControllerV8</controllerHome>
             </config>
         </webapp>
