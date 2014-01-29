@@ -38,6 +38,11 @@
             <path>ttWbd/config</path>
         </project>
         <project>
+            <name>ttsec-standaloneDesigner</name>
+            <type>directory</type>
+            <path>ttsec-standaloneDesigner/config</path>
+        </project>
+        <project>
             <name>myproject</name>
             <type>directory</type>
             <path>myproject/config</path>
@@ -68,7 +73,8 @@
             <projectLayer>ttStd</projectLayer>
             <projectLayer>ttWbd</projectLayer>
             <projectLayer>tooltwist</projectLayer>
-            <projectLayer>myproject</projectLayer>
+            <projectLayer>tooltwist</projectLayer>
+            <projectLayer>ttsec-standaloneDesigner</projectLayer>
             <projectLayer>webdesign</projectLayer>
             <defaultUserPreferences>
             </defaultUserPreferences>
@@ -90,6 +96,5 @@
             <privileges>aXTDFRMU</privileges>
         </user>
     </config>
-
 
 
