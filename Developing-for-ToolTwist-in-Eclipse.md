@@ -182,4 +182,8 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
 
 1. In Eclipse, refresh each of these projects, and add them to _ttsvr_.
 
+## Common Problems
+
+#### com.dinaa.xpc.XpcConfigException: Unknown user type: '...'
+This exception is displayed in the browser while attempting to use the Designer. It is caused because the file `standaloneDesigner.userType.xpc` is not being found. Check that all the required projects are defined in `site-conf/config/tooltwist.xml`.
 --
