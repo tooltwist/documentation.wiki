@@ -25,7 +25,7 @@
       xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
                           http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
       version="3.0"
-      metadata-complete="false">  
+      metadata-complete="true">  
     
       <display-name>Welcome to Tomcat</display-name>
       <description>
@@ -1141,7 +1141,7 @@
     <env-entry> 
        <env-entry-name>TOOLTWIST_HOME</env-entry-name> 
        <env-entry-type>java.lang.String</env-entry-type> 
-       <env-entry-value>/Users/philipcallender/Development/Tooltwist-8.3.1/site-conf</env-entry-value> 
+       <env-entry-value>/Users/philipcallender/Development/ToolTwist-8.3.1/site-conf</env-entry-value> 
     </env-entry>
     
     </web-app>
