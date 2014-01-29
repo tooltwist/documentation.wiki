@@ -35,8 +35,21 @@ Before starting, you'll need these technologies installed on your machine:
 (At the time of writing the wizard has not been updated to v8.3)
 
 1. _Help->Install New software_
-2. Use this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
 
+1. Use this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
+
+1. You may need to restart Eclipse to make the wizard take effect.
+
+
+#### Some Housekeeping
+
+    $ cd $HOME/Development/Tooltwist-8.3.1
+    $ mkdir site-conf/bin
+    $ mkdir webdesign/config
+    $ mkdir config_plugin
+    $ mkdir -p ttsvr/src/main/webapp/ttsvr
+    $ mkdir ttsvr/generated
+    $ mkdir deployed-server
 
 
 
@@ -51,7 +64,13 @@ Before starting, you'll need these technologies installed on your machine:
 
 #### Tomcat Web Server
 
+1. 
+
 1. Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
+
+1. On the Tomcat configuration tab, use `Use Custom location (does not modify Tomcat installation)`.
+
+1. For _Server Path_, click _Browse..._ and select the _deployed-server_ directory.
 
 1. You might need to install a keystore file for Tomcat to provide https (get one from a previous install?). It needs to be placed in _Servers/Tomcat\ v7.0\ Server\ at\ localhost-config/keystore_.
 
@@ -69,7 +88,7 @@ You then need to create these config files:
  [example logback.xml](https://github.com/tooltwist/documentation/wiki/Example-logback.xml-for-v8.3)  
 - $TOOLTWIST_HOME/conf/tooltwist.xml  
  [example tooltwist.xml](https://github.com/tooltwist/documentation/wiki/Example-tooltwist.xml-for-v8.3) - don't forget to change 'myproject' to the name of your project.  
-- $TOOLTWIST_HOME/webdesign/config/wbd/wbd.conf  
+- $HOME/Development/Tooltwist-8.3.1/webdesign/config/wbd/wbd.conf  
  [example wbd.conf](https://github.com/tooltwist/documentation/wiki/Example-wbd.conf-for-v8.3)  
 
 
@@ -141,16 +160,6 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
         /WebContent -> /META-INF/resources
         + A list of jar files for your dependencies. These may need to be added using _Add...->Java Build Path Entries_.
 
-
-
-#### Some Housekeeping
-A few directories to keep legacy code happy.
-
-    $ mkdir site-conf/bin
-    $ mkdir webdesign/config
-    $ mkdir config_plugin
-    $ mkdir -p ttsvr/src/main/webapp/ttsvr
-    $ mkdir ttsvr/generated
 
 
 
@@ -243,7 +252,7 @@ This error is caused by an incorrect classpath, where the dependencies defined i
 #### Cannot change Tomcat configuration
 If you can't change the Tomcat configuration because that section of the config screen is disabled...
 
- ![Finding the JAR containing a Class](images/find-jar-for-class-80.png)
+ ![Finding the JAR containing a Class](images/cannot-change-tomcat-config-80.png)
 
 ... you'll need to
 
@@ -253,13 +262,30 @@ If you can't change the Tomcat configuration because that section of the config 
 
 
 #### Error converting images
+If generating images in the Designer creates error messages in the Tomcat log (for example, when using Misc->Generate Images), then you may have to adjust the ImageMagic configuration.
 
-2014-01-29 12:49:12,003 DEBUG t.i.ImageManipulation - /usr/local/bin/convert ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+0+0! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+40! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+70! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+100! ( +clone ) -append ) ( /Users/obpo/Development/workspace/webdesign/ttdemo/widgets/ttdemo_frames/unframedButtons/0.1/rawImage.png -crop 30x30+70+130! ( +clone ) -append ) +append -crop 150x50+0+0! /Users/obpo/Development/workspace/ttsvr/generated/sprite/ttdemo.pages.product2_Security_Y.png 
-2014-01-29 12:49:12,017 DEBUG t.i.StreamGobbler - convert:ERROR >dyld: Symbol not found: __cg_jpeg_resync_to_restart
-2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR >  Referenced from: /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ImageIO.framework/Versions/A/ImageIO
-2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR >  Expected in: /usr/local/lib/libjpeg.8.dylib
-2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR > in /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ImageIO.framework/Versions/A/ImageIO
+    2014-01-29 12:49:12,003 DEBUG t.i.ImageManipulation - /usr/local/bin/convert ...
+    2014-01-29 12:49:12,017 DEBUG t.i.StreamGobbler - convert:ERROR >dyld: Symbol not found: __cg_jpeg_resync_to_restart
+    2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR >  Referenced from: /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ImageIO.framework/Versions/A/ImageIO
+    2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR >  Expected in: /usr/local/lib/libjpeg.8.dylib
+    2014-01-29 12:49:12,018 DEBUG t.i.StreamGobbler - convert:ERROR > in /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ImageIO.framework/Versions/A/ImageIO
+    ...
 
+Try these steps:
+
+1. Type `convert` on the command line and check that ImageMagick is installed.
+
+1. Use `which convert` to determine where it is installed.
+
+        $ which convert
+        /usr/local/bin/convert
+
+1. Update the entry in `webdesign/config/wbd/wbd.conf` to point to this directory, excluding the `/bin`.
+
+        # ImageMagick-related properties
+        # imageMagickHome not required for Windows
+        isWindows=N
+        imageMagickHome=/usr/local
 
 
 --
