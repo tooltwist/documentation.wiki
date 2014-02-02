@@ -1,5 +1,4 @@
-
-## Missing config files
+#### Missing config files
 In version 8.3 the config files need to get extracted from the ToolTwist jar files, unless you are building from source. If the config files are not extracted, an error will occur in the Designer.
  
         Servlet.service() for servlet jsp threw exception
