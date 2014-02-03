@@ -290,5 +290,7 @@ On the Tomcat server configuration page, check you have _Serve Modules without p
 
   ![Server modules without publishing](images/serve-modules-without-publishing-80.png)
 
+#### Problem: Eclipse hangs when changing validation preferences
+On Mac, Eclipse kepler will hang with a spinning beach ball if you click on a _settings_ button on the validation preferences page. The solution is to click on the row _before_  clicking the button, or to use the right mouse button.
 
 --
