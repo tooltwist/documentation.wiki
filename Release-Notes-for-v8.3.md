@@ -40,40 +40,40 @@ non-technical (non-programmers, non-web designers, non-faniliar with ToolTwist)
     5db87d4 Include zones in "List widgets by status" and "List widgets being edited"  
     34d0581 Fix #250, moving widgets  
     fd5ce20 Fix bug where navpoint referencing a widget is not shown in usage tab  
-7e962e4 Better error message when a widget class references a class in a missing jar file  
-8b73521 Fixes #247  
-da3a181 Don't allow strings to be edited if the pag is not editable  
-45390a8 Ignore case when sorting widgets (e.g. for the Designer's tree)  
-ba92326 Send HTML in the titles for the tree  
-e6efe61 Only allow editing Javascript and CSS tabs if the appropriate permission is available  
-f07a088 Handling of edit snippet tabs in different modes - some situations didn't allow user to edit snippets.  
-3fae78f Fixes for converting URLs  
-9326ff6 RichTextWidget now converts %%URL(...)%%  
-dc3f2ac Stack overflow dragging items onto basket.  
-3024447 Changes to OptimizerPlugin_convertUrls.java  
-ca335a8 Don't require comment for approval status change.  
-f7278ef Added menu option to flush (and hence reload) cache in the Designer  
-80c96c2 Added 'no-properties' constructor for ProductionHelperCodeInserter  
-4d2906a Added new method WbdCache.contextPath(), to replace WbdCache.webappPrefix()  
-0d2a9e6 Use default OSX Java  
-233e06b Corrected problem where String properties could not contain '  
-01fed4b Allow WbdStringProperties to be edited in the V8 property dialog  
-e32d109 Added escape handling functions to WbdRenderHelper  
-c6e3de4 Allow myrp Richtext areas to be edited, even though they respond to click events  
-44fd7df Stopped TinyMCE from changing URLs  
-dd2d838 Created ViewHelper class, that will eventually obsolete ProductionHelper.  
-67028d1 Changed location of pagedata files  
-6a5a21b Ability to pass properties to ProductionHelper (rather than SnippetParams)  
-630f5d1 Removed unneeded 'skip' parameter for 'replaceVariablesInJSPs' optimizer plugin.  
-f3e950a Only show canonical meta-tag if canonicalUrl has been defined.  
-24e5362 Added optimization plugin to replace variables in navpoint files.  
-5ed0b76 Re-added 'check page definition' menu item  
-d739993 Prevent cloning onto another user's scratch widget  
-e989e54 Added support for canonical URLs  
-0666b38 Remove converting case of SEO Booster  
-87726bd Shared zones  
-32fdaf4 updates for asset widget - aws s3 implementation  
-6eeab58 Designer tree was dying when navpoint label contained a quote  
+    7e962e4 Better error message when a widget class references a class in a missing jar file  
+    8b73521 Fixes #247  
+    da3a181 Don't allow strings to be edited if the pag is not editable  
+    45390a8 Ignore case when sorting widgets (e.g. for the Designer's tree)  
+    ba92326 Send HTML in the titles for the tree  
+    e6efe61 Only allow editing Javascript and CSS tabs if the appropriate permission is available  
+    f07a088 Handling of edit snippet tabs in different modes - some situations didn't allow user to edit snippets.  
+    3fae78f Fixes for converting URLs  
+    9326ff6 RichTextWidget now converts %%URL(...)%%  
+    dc3f2ac Stack overflow dragging items onto basket.  
+    3024447 Changes to OptimizerPlugin_convertUrls.java  
+    ca335a8 Don't require comment for approval status change.  
+    f7278ef Added menu option to flush (and hence reload) cache in the Designer  
+    80c96c2 Added 'no-properties' constructor for ProductionHelperCodeInserter  
+    4d2906a Added new method WbdCache.contextPath(), to replace WbdCache.webappPrefix()  
+    0d2a9e6 Use default OSX Java  
+    233e06b Corrected problem where String properties could not contain '  
+    01fed4b Allow WbdStringProperties to be edited in the V8 property dialog  
+    e32d109 Added escape handling functions to WbdRenderHelper  
+    c6e3de4 Allow myrp Richtext areas to be edited, even though they respond to click events  
+    44fd7df Stopped TinyMCE from changing URLs  
+    dd2d838 Created ViewHelper class, that will eventually obsolete ProductionHelper.  
+    67028d1 Changed location of pagedata files  
+    6a5a21b Ability to pass properties to ProductionHelper (rather than SnippetParams)  
+    630f5d1 Removed unneeded 'skip' parameter for 'replaceVariablesInJSPs' optimizer plugin.  
+    f3e950a Only show canonical meta-tag if canonicalUrl has been defined.  
+    24e5362 Added optimization plugin to replace variables in navpoint files.  
+    5ed0b76 Re-added 'check page definition' menu item  
+    d739993 Prevent cloning onto another user's scratch widget  
+    e989e54 Added support for canonical URLs  
+    0666b38 Remove converting case of SEO Booster  
+    87726bd Shared zones  
+    32fdaf4 updates for asset widget - aws s3 implementation  
+    6eeab58 Designer tree was dying when navpoint label contained a quote  
 
 
 --
