@@ -35,6 +35,19 @@ non-technical (non-programmers, non-web designers, non-faniliar with ToolTwist)
 
 ### Commit log
 
+    55f963b Restrict navpoint operations in Designer to current webdesign project  
+    c57951c Add "temporary simple mode"  
+    6aa8d84 Add extra "from" parameter to some Ajax calls, to simplify debugging.  
+    abb1f4d Changes to "simple mode" display on Designer screen.  
+    3929e88 Correct bug preventing property dialogs being displayed  
+    5a76274 Limit the replacement only on the specified navpoints  
+    3b39376 Fix rounded borders/background images in Doctype 5.0 but preserved compatibility with existing code  
+    e94c562 Added validation for non link navpoints (Group/No Page) and removed the left padding for breadcrumbs  
+    7909c90 Various Fixes - Added switch button in Standard mode (Simple/Standard) - Added progress notification upon saving - Added userpreferences for default designer mode in standard mode - Other minor  
+    e29853c Ensure the tinymce toolbar remains above the marching ants that show editable areas.  
+    0cf1437 If switching from non-simple to simple mode, don't display grid lines  
+    6659bc7 Fix bug adding navpoint in simple mode, where navpoint fields are not initialized  
+    043bfa0 Adding a navpoint in simple mode - include non-toolbox templates ending in "page_template"  
     e9da96a Add undo/redo buttons and change appearance of menu bar  
     ef14ab9 Fix bug that causes stylesheets to be published as an empty file.  
     5db87d4 Include zones in "List widgets by status" and "List widgets being edited"  
