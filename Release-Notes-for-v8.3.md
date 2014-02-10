@@ -1,10 +1,21 @@
-
 ### Simplified Designer
 The Simplified ToolTwist Designer (STD) allows untrained people to modify text on specially prepared ToolTwist pages.
 
 
 non-technical (non-programmers, non-web designers, non-faniliar with ToolTwist)
 
+
+### Changed API
+
+- `WbdCache.findNavPoint()` is now `WbdCache.findNavpointInAnyLoadedProject()`  
+
+- `WbdCache.findRootNavpoints()` is now `WbdCache.rootNavPointsInAllLoadedProjects()`  
+
+
+- Removed `WidgetHelper.getNavPointOnUr(url)` and `WidgetHelper.isValidRedirectUrl(url)`. Let Phil know if you need them back.
+
+
+- In your renderForDesigner and _renderForJSP_ functions, use `generator.getProject().findNavpoint()` rather than `WbdCache.findNavpoint()`.
 
 
 
@@ -66,4 +77,3 @@ e989e54 Added support for canonical URLs
 
 
 --
-
