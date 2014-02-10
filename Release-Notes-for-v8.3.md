@@ -35,11 +35,11 @@ non-technical (non-programmers, non-web designers, non-faniliar with ToolTwist)
 
 ### Commit log
 
-e9da96a Add undo/redo buttons and change appearance of menu bar  
-ef14ab9 Fix bug that causes stylesheets to be published as an empty file.  
-5db87d4 Include zones in "List widgets by status" and "List widgets being edited"  
-34d0581 Fix #250, moving widgets  
-fd5ce20 Fix bug where navpoint referencing a widget is not shown in usage tab  
+    e9da96a Add undo/redo buttons and change appearance of menu bar  
+    ef14ab9 Fix bug that causes stylesheets to be published as an empty file.  
+    5db87d4 Include zones in "List widgets by status" and "List widgets being edited"  
+    34d0581 Fix #250, moving widgets  
+    fd5ce20 Fix bug where navpoint referencing a widget is not shown in usage tab  
 7e962e4 Better error message when a widget class references a class in a missing jar file  
 8b73521 Fixes #247  
 da3a181 Don't allow strings to be edited if the pag is not editable  
