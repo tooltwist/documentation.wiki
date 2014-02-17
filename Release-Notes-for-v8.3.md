@@ -5,12 +5,40 @@ The Simplified ToolTwist Designer (STD) allows untrained people to modify text o
 non-technical (non-programmers, non-web designers, non-faniliar with ToolTwist)
 
 
+### Config file locations
+
+Configuration files are now placed in a directory named `site-conf/conf`, which should be located separate to the rest of the application so it won't be overwritten during installs. For example, on a deployed server the top level directory will typically look like this:
+
+        $HOME
+        |
+        +-- server
+        |    +-- tomcat
+        |    +-- extension-projects
+        |    +-- etc
+        |
+        +-- serverkit
+        |
+        +-- site-conf
+        |    +-- bin
+        |    +-- conf
+        |         +-- filemap.xml
+        |         +-- logback.xml
+        |         +-- tooltwist.conf
+        |         +-- wbd.conf
+        |
+
+Deployment occurs beneath the _server_ directory. With these files moved a level above the server directory they will not be effected by deploys.
+
+Note that `wbd.conf` has been moved into the new config directory as well.
+
+
 ### Changed API
 
 - `WbdCache.findNavPoint()` is now `WbdCache.findNavpointInAnyLoadedProject()`  
 
 - `WbdCache.findRootNavpoints()` is now `WbdCache.rootNavPointsInAllLoadedProjects()`  
 
+- `WbdCache.getWbdConfigFile()`, which returns the full path to wbd.conf, has been replaced by `getWbdConfigFilename()` which only returns the filename.
 
 - Removed `WidgetHelper.getNavPointOnUr(url)` and `WidgetHelper.isValidRedirectUrl(url)`. Let Phil know if you need them back.
 
@@ -23,14 +51,21 @@ non-technical (non-programmers, non-web designers, non-faniliar with ToolTwist)
 
 
 
-
-
 ### Security Plugins
 
 
 
 ### Build using Gradle
 
+
+### Controller
+FIP has been updated so that rules to ignore files on the source machine are observed also on the destination machine. For example, the following lines in /ControllerV8/config-files/rules._launchpad_.txt will prevent the non-application related files in the tomcat directory from being overwritten or deleted.
+
+        ignore tomcat/bin/.*
+        ignore tomcat/conf/.*
+        ignore tomcat/work/.*
+        ignore tomcat/logs/.*
+        ignore tomcat/temp/.*
 
 
 ### Commit log
