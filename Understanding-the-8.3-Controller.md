@@ -36,17 +36,20 @@ This is a transitional version, part old and part new, so the process flow is a 
   - copies jar files to image directory  
   - other user-defined processing, if `template.Gruntfile.js` is provided.
   
-8. The `tooltwist` command calls `${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> transfer` to install the files to the remote server using it's Ruby script ``. This script in turn calls `${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>` which uses the Java utility `tooltwist.controller.util.InstallerUtil <launchpad-name>`. If an error occurs an email is sent.
+8. The `tooltwist` command calls `${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> transfer` to install the files to the remote server using it's matching Ruby script. This script in turn calls `${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>` which uses the Java utility `java -cp ... tooltwist.controller.util.InstallerUtil <launchpad-name>`. If an error occurs an email is sent.
 
 
 ## v8.3 Controller Flow
 
       Hudson
         +-- tooltwist --controller <launchpad-name>
+             +-- Check prerequisites
+             +-- Create config files and directories
              |
 
         (BUILD PHASE)
 
+             |
              +-- Gradle
              |    +-- Download jar files
              |    +-- Build Tomcat server
