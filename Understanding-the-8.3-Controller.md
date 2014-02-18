@@ -18,9 +18,13 @@ This is a transitional version, part old and part new, so the process flow is a 
 
 3. Config files get created using Mustache templates. By default the templates in the directory `/usr/local/lib/node_modules/tooltwist/templates`. If you wish to override any of these templates, create a directory named `/ControllerV8/config_files/templates.<launchpad-name>` and place the modified template there, then run tooltwist with `--template-dir <template-directory>.
 
-4 The `tooltwist` command starts Gradle to build the tomcat server using JAR files downloaded from Gradle and Maven repositories. , and trigger the code generation process.
+4. The `tooltwist` command starts Gradle to build the tomcat server using JAR files downloaded from Gradle and Maven repositories. , and trigger the code generation process.
 
-5. Gradle calls `${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> generate` to generate the website. This is a stripped down version of the previous lauchpad.sh script. This uses a Ruby script to start multiple threads, which use curl to call `http://localhost:<port>/ttsvr/generator`. This script divides the workload according to the launchpad configuration, and after asking the tomcat server for a list of navpoints using `http://localhost:<port>/ttsvr/listNavpoints`. It does this by creating _filter_ definitions in `/ControllerV8/launchpad/<launchpad-name>/filters`.
+5. Gradle calls `${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> generate` to generate the website, using a similarly named Ruby script. This is a stripped down version of the previous script in v8.2. The workload is divided into threads according to the launchpad configuration, and depending upon how many navpoints there are.
+  - Calls `http://localhost:<port>/ttsvr/listNavpoints` to get the navpoints
+  - Creates filter definitions in `/ControllerV8/launchpad/<launchpad-name>/filters`
+  - Starts multiple threads, each calling curl to call `http://localhost:<port>/ttsvr/generator`.
+  - Sends an email if an error occurs.
 
 6. The `generator` servlet in the Tomcat server (still running within Gradle) runs the filter plugins defined in the filter files. This includes
 
@@ -35,4 +39,52 @@ This is a transitional version, part old and part new, so the process flow is a 
 8. The `tooltwist` command calls `${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> transfer` to install the files to the remote server using it's Ruby script ``. This script in turn calls `${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>` which uses the Java utility `tooltwist.controller.util.InstallerUtil <launchpad-name>`. If an error occurs an email is sent.
 
 
+## v8.3 Controller Flow
 
+      Hudson
+        +-- tooltwist --controller <launchpad-name>
+             |
+
+        (BUILD PHASE)
+
+             +-- Gradle
+             |    +-- Download jar files
+             |    +-- Build Tomcat server
+             |    +-- Explode WAR file into 'exploded'
+             |    +-- Extract config, widget and WebContent from extension project jar files
+             |    +-- Start Tomcat server
+             |    |
+
+        (GENERATE PHASE)
+
+             |    |
+             |    +-- ${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> generate
+             |    |    +-- ${TTC_CONFIG}/bin/launchpad-8.3.rb
+             |    |    |    +-- http://localhost:<port>/ttsvr/listNavpoints
+             |    |    |    +-- filters placed in /ControllerV8/launchpad/<launchpad-name>/filters
+             |    |    |    +-- http://localhost:<port>/ttsvr/generator
+             |    |    |         +-- install WebContent files
+             |    |    |         +-- widgets generate web assets (e.g cropImages and stylesheets)
+             |    |    |         +-- navpoints generate web assets (eg. frame sprites)
+             |    |    |         +-- converting URLS to a different webapp.
+             |    |    +-- send email if error
+             |    +-- Stop Tomcat server
+             |
+
+        (GRUNT PHASE)
+
+             |
+             +-- npm install, to check Grunt has modules it needs
+             |    +-- grunt
+             |         +-- copy jars from 'exploded' to image/tomcat/webapps/ttsvr/WEB-INF/lib
+             |
+
+        (TRANSFER PHASE)
+
+             |
+             +-- ${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> transfer
+             +-- ${TTC_CONFIG}/bin/launchpad-8.3.rb
+             |    +-- ${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>
+             |    |    +-- java tooltwist.controller.util.InstallerUtil <launchpad-name>
+             |    +-- send email if error
+           Finish
