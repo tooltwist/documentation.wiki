@@ -27,7 +27,6 @@ This is a transitional version, part old and part new, so the process flow is a 
   - Sends an email if an error occurs.
 
 6. The `generator` servlet in the Tomcat server (still running within Gradle) runs the filter plugins defined in the filter files. This includes
-  
   - installing WebContent files
   - widgets generating web assets
   - generating navpoints
@@ -35,6 +34,7 @@ This is a transitional version, part old and part new, so the process flow is a 
   
 7. The `tooltwist` command calls _npm install_ and then _grunt_ to do file processing.
   - copies jar files to image directory  
+  - other user-defined processing, if `template.Gruntfile.js` is provided.
   
 8. The `tooltwist` command calls `${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> transfer` to install the files to the remote server using it's Ruby script ``. This script in turn calls `${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>` which uses the Java utility `tooltwist.controller.util.InstallerUtil <launchpad-name>`. If an error occurs an email is sent.
 
