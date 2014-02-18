@@ -27,15 +27,15 @@ This is a transitional version, part old and part new, so the process flow is a 
   - Sends an email if an error occurs.
 
 6. The `generator` servlet in the Tomcat server (still running within Gradle) runs the filter plugins defined in the filter files. This includes
-
+  
   - installing WebContent files
   - widgets generating web assets
   - generating navpoints
-  - converting URLS to a different webapp.
-
+  - converting URLS to a different webapp.  
+  
 7. The `tooltwist` command calls _npm install_ and then _grunt_ to do file processing.
-  - copies jar files to image directory
-
+  - copies jar files to image directory  
+  
 8. The `tooltwist` command calls `${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> transfer` to install the files to the remote server using it's Ruby script ``. This script in turn calls `${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>` which uses the Java utility `tooltwist.controller.util.InstallerUtil <launchpad-name>`. If an error occurs an email is sent.
 
 
@@ -83,8 +83,20 @@ This is a transitional version, part old and part new, so the process flow is a 
 
              |
              +-- ${TTC_CONFIG}/bin/launchpad-8.3.sh <launchpad-name> transfer
-             +-- ${TTC_CONFIG}/bin/launchpad-8.3.rb
-             |    +-- ${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>
-             |    |    +-- java tooltwist.controller.util.InstallerUtil <launchpad-name>
+             +    +-- ${TTC_CONFIG}/bin/launchpad-8.3.rb
+             |    |   +-- ${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>
+             |    |        +-- java tooltwist.controller.util.InstallerUtil <launchpad-name>
              |    +-- send email if error
            Finish
+
+
+## Outstanding issues
+1. Extension projecs jar files contain web content files. These get extracted to `extension-projects/<project>/WebContent` and during the generate process have URLs converted and get copied to `image/tomcat/webapps/<webapp>`.
+
+ Currently each web content file gets deployed twice - once in the extension project jar, and once in exploded format. One has URLs converted while one does not. By default Tomcat will use the exploded (and converted) file. To be consistent however, one of the following should occur:
+
+  - Place the converted webcontent files back into the extension project jar, and don't deploy them in exploded form. This results in easier handling, with just jar files.
+
+  - Remove the web content files from the jar file. This results in more efficient incremental deployment.
+
+2. 
