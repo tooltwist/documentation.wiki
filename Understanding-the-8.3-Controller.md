@@ -87,6 +87,7 @@ This is a transitional version, part old and part new, so the process flow is a 
              |    |   +-- ${TTC_CONFIG}/bin/installLaunchpad <launchpad-name>
              |    |        +-- java tooltwist.controller.util.InstallerUtil <launchpad-name>
              |    +-- send email if error
+             |
            Finish
 
 
@@ -94,7 +95,6 @@ This is a transitional version, part old and part new, so the process flow is a 
 1. Extension projecs jar files contain web content files. These get extracted to `extension-projects/<project>/WebContent` and during the generate process have URLs converted and get copied to `image/tomcat/webapps/<webapp>`.
 
  Currently each web content file gets deployed twice - once in the extension project jar, and once in exploded format. One has URLs converted while one does not. By default Tomcat will use the exploded (and converted) file. To be consistent however, one of the following should occur:
-
   - Place the converted webcontent files back into the extension project jar, and don't deploy them in exploded form. This results in easier handling, with just jar files.
 
   - Remove the web content files from the jar file. This results in more efficient incremental deployment.
