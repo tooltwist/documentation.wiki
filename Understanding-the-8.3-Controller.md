@@ -106,6 +106,7 @@ Extension projecs jar files contain web content files. These get extracted to `e
 
 
 ## Changes to the Deployed System
+#### Configuration files
 Server-side configuration is now done on the production server. We no longer attempt to create deployed config files on the Controller.
 
 - Config files are now placed in `~/site-conf/conf`, including _filemap.xml_, _logback.xml_, _tooltwist.xml_, and _wbd.conf_.
@@ -115,5 +116,8 @@ Server-side configuration is now done on the production server. We no longer att
 These files must get set up by hand, and do not get changed when the controller transfers files to the remote machine.
 
 If you wish to protect other files being modified or removed you can change the transfer rules defined on the Controller at `/ControllerV8/config-files/rules.<launchpad-name>.txt`.
+
+#### Log files
+The Tomcat log file is now written to `~/site-conf/logs/tooltwist.log`. The log file is moved to a date-related filename and restarted every 24 hours.
 
 --
