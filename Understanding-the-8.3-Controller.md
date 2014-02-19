@@ -115,7 +115,10 @@ Server-side configuration is now done on the production server. We no longer att
 
 These files must get set up by hand, and do not get changed when the controller transfers files to the remote machine.
 
+#### Protecting files
 If you wish to protect other files being modified or removed you can change the transfer rules defined on the Controller at `/ControllerV8/config-files/rules.<launchpad-name>.txt`.
+
+An alternate way to prevent files being changed is to add an entry to `~/server/.fip-destination`.
 
 #### Log files
 The Tomcat log file is now written to `~/site-conf/logs/tooltwist.log`. The log file is moved to a date-related filename and restarted every 24 hours.
