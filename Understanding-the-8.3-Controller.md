@@ -105,4 +105,15 @@ Extension projecs jar files contain web content files. These get extracted to `e
 #### Other
 
 
+## Changes to the Deployed System
+Server-side configuration is now done on the production server. We no longer attempt to create deployed config files on the Controller.
+
+- Config files are now placed in `~/site-conf/conf`, including _filemap.xml_, _logback.xml_, _tooltwist.xml_, and _wbd.conf_.
+
+- The directories under `~/server/tomcat` do not get changed, except for under _webapps_. Of most importance, `~/server/tomcat/conf/*` do not get changed.
+
+These files must get set up by hand, and do not get changed when the controller transfers files to the remote machine.
+
+If you wish to protect other files being modified or removed you can change the transfer rules defined on the Controller at `/ControllerV8/config-files/rules.<launchpad-name>.txt`.
+
 --
