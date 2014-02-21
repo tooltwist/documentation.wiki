@@ -136,6 +136,8 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
 
   In your extension project directory, create a file named ___build.gradle___. You can use this [example build.gradle](https://github.com/tooltwist/documentation/wiki/Example-build.gradle-for-v8.3) and simply update the project dependencies.
 
+  **Note:** If you are using Tooltwist Source Code, make sure to update `settings.gradle` (Refer to Using ToolTwist Source Code - Step 2)
+
 1. Compile your project using gradle (run in project directory) and check for errors.
 
     $ gradle compileJava
@@ -161,12 +163,14 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
 ## Using ToolTwist Source Code
 If you wish to work with the ToolTwist source code follow these steps to allow development or debugging.
 
-1. Import the source into Eclipse. Make sure you load these repos into `~/Development/ToolTwist-8.3.1`, not `~/.git`.
 
-  - ssh://git@github.com/twistresources/tooltwist.git  
-  - git@github.com:twistresources/ttWbd.git  
-  - ssh://git@github.com/twistresources/ttStd.git  
-  - https://github.com/twistresources/ttsec-standaloneDesigner.git  
+1. Import the source into Eclipse. Make sure you load these repos into `~/Development/ToolTwist-8.3.1`, not `~/.git`.  
+
+        - ssh://git@github.com/twistresources/tooltwist.git  
+        - git@github.com:twistresources/ttWbd.git  
+        - ssh://git@github.com/twistresources/ttStd.git  
+        - https://github.com/twistresources/ttsec-standaloneDesigner.git  
+
 
 1. Create `~/Development/ToolTwist-8.3.1/settings.gradle`. These settings tell gradle that these projects are all related.  
 
