@@ -1,4 +1,3 @@
-
 This guide is used to configure ToolTwist's interceptor for multi-tenant websites. This interceptor provides generic functionality that will handle most multi-tenanting requirements, however a custom interceptor can also be written to handle more application-specific requirements. In any case, this document will provide a useful understanding of the concepts involved.
 
 ## What is “Multi-tenanting?”
@@ -6,6 +5,8 @@ This guide is used to configure ToolTwist's interceptor for multi-tenant website
 A multi-tenant website is where a single web server instance is supporting multiple websites. Multiple domains are all directed to the same web server, and the web server uses this domain name to determine what should be displayed.
 
 The most common use of multi-tenanting is for cloud based services. In order to keep cost and administration low, we don’t want to set up a hundred servers for a hundred customers if the server load is low for all those sites. Instead, a hundred sites can be placed on a single server.
+
+For additional information see [this whitepaper](https://docs.google.com/document/d/1TGQZ-N4vgMoodRaW9P5G4-_ssvOmluQIaZRTSHodm94/edit?usp=sharing).
 
 ## Separation of Sites
 In this environment, it is essential that the operation of one site does not influence the operation, or access the functionality of other sites. There must be absolute separation of the sites, their functionality and their data, such that they remain independent of each other.
