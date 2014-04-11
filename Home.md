@@ -31,6 +31,7 @@
 [[Performance testing using JMeter]]  
 [[Infrastructure tests]]  
 [[How To Setup : Selenium Web Driver]]
+[[Selenium ATU]]
 
 ## Server setup
 **[Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible)**  
