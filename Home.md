@@ -30,7 +30,7 @@
 [[Unit testing using Mocha]]  
 [[Performance testing using JMeter]]  
 [[Infrastructure tests]]  
-[[How To Setup : Selenium Web Driver]]
+[[How To Setup : Selenium Web Driver]]  
 [[Selenium ATU]]
 
 ## Server setup
