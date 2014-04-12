@@ -30,8 +30,9 @@
 [[Unit testing using Mocha]]  
 [[Performance testing using JMeter]]  
 [[Infrastructure tests]]  
-[[How To Setup : Selenium Web Driver]]  
-[[How To Setup Selenium Automation(ToolTwist)]]
+[[Setting up Selenium Web Driver]]  
+[[Setting up Selenium Automation(ToolTwist)]]  
+[Agile Testing Quadrants](https://github.com/tooltwist/documentation/wiki/Agile-Testing-Quadrants)
 
 ## Server setup
 **[Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible)**  
