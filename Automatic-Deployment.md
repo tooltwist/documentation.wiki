@@ -35,10 +35,10 @@
         $ ./fipserver -v 39393 &
 
 
-    NOTES: When doing the manual deployment, make sure to override the ".fip-destination" with the ".fip-destination-manual"  
+     NOTES: When doing the manual deployment, make sure to override the ".fip-destination" with the ".fip-destination-manual"  
         
-       $ cd ~/server
-       $ cp .fip-destination-auto .fip-destination
+         $ cd ~/server
+         $ cp .fip-destination-auto .fip-destination
 
    * From the Tooltwist Designer:
        1. Make sure to approved any changes you want to be included on the auto-deployment.
