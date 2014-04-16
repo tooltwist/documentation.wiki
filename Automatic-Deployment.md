@@ -42,7 +42,7 @@
        $ cp .fip-destination-auto .fip-destination
 
    * From the Tooltwist Designer:
-       1. Make sure to approved any changes you want to be included on the auto-deplyment.
+       1. Make sure to approved any changes you want to be included on the auto-deployment.
        2. Don't forget to Sync with repository.
 
 
