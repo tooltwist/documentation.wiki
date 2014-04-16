@@ -34,7 +34,6 @@
         $ cd ~/serverkit/fip/
         $ ./fipserver -v 39393 &
 
-
     NOTES: When doing the manual deployment, make sure to override the ".fip-destination" with the ".fip-destination-manual"  
         
          $ cd ~/server
