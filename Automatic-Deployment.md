@@ -23,7 +23,7 @@
          $ cp .fip-destination .fip-destination-manual
          $ cp .fip-destination .fip-destination-auto
 
-      2. Edit ".fip-destination-auto" and replace the value of protected to "protect=mysql/.*,tomcat/work/.*,tomcat/logs/.*,tomcat/lib/.*,tomcat/endorsed/.*,tomcat/bin/.*,tomcat/conf/.*,tomcat/webapps/elbhc/.*,tomcat/webapps/ttsvr/WEB-INF/.*,protected/.*". This is to add protected folders and files you don't want to overrides during autodeployment.
+      2. Edit ".fip-destination-auto" and replace the value of protected to "mysql/.*,tomcat/work/.*,tomcat/logs/.*,tomcat/lib/.*,tomcat/endorsed/.*,tomcat/bin/.*,tomcat/conf/.*,tomcat/webapps/elbhc/.*,tomcat/webapps/ttsvr/WEB-INF/.*,protected/.*". This is to add protected folders and files you don't want to overrides during autodeployment.
 
       3. Override the ".fip-destination" with the ".fip-destination-auto"
 
