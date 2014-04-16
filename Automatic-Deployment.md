@@ -1,11 +1,10 @@
 ### Introduction
-    Automatic deployment allows the users to schedule automatic deployment to remote servers(e.g. SIT, UAT, Production). It can be a full deployment(jars and jsp) or just CMS deployment(jsp only).
-    Full deployment can be used in testing(e.g. SIT) environment to get rid of "deployment after deployment" process as developers commits from time to time as they finished tasks within the sprint. On the other hand, CMS deployment is usually setup in Production environment to allow the clients to automatically rollout any adhoc CMS changes.
+    Automatic deployment allows the users to schedule automatic deployment to remote servers(e.g. SIT, UAT, Production). It usually setup in Production environment to allow the clients to automatically rollout any adhoc CMS changes.
 
 ### Pre-requisite
    * Tooltwist Controller has been setup with the corresponding launchpad for deployment.
    * Tooltwist Designer has been setup.
-   * Remote server(SIT, UAT, Production) has been setup.
+   * Remote server has been setup.
 
 ### How to Setup Auto-deployment
    * From the Tooltwist Controller:
