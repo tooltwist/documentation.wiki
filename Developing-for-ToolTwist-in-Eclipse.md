@@ -110,6 +110,12 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
     $ mv META-INF/tooltwist/* .
     $ rm -r META-INF
 
+    $ mkdir ~/Development/Tooltwist-8.3.1/ttsec-standaloneDesigner
+    $ cd ~/Development/Tooltwist-8.3.1/ttsec-standaloneDesigner
+    $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttsec-standaloneDesigner/8.3/ttsec-standaloneDesigner-8.3.jar META-INF/tooltwist/
+    $ mv META-INF/tooltwist/* .
+    $ rm -r META-INF
+
 
 
 #### Download the demo project
