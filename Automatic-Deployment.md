@@ -1,5 +1,6 @@
 ### Introduction
-    Automatic deployment allows the users to schedule automatic deployment to remote servers(e.g. SIT, UAT, Production). It usually setup in Production environment to allow the clients to automatically rollout any adhoc CMS changes.
+    
+Automatic deployment allows the users to schedule automatic deployment to remote servers(e.g. SIT, UAT, Production). It usually setup in Production environment to allow the clients to automatically rollout any adhoc CMS changes.
 
 ### Pre-requisite
    * Tooltwist Controller has been setup with the corresponding launchpad for deployment.
