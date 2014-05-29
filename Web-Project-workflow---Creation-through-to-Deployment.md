@@ -58,9 +58,18 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
     # tooltwist -r https://github.com/<repository-name>/myProject.git
 
 ## Create a Mustache page
+A Mustache page contains the headers and footers for a page.
+
+1. Create the new page using __New...__, then _Mustache Page Widget_.
+1. Select the pages library, and enter the name for the new page.
 
 
 ## Create a Mustache widget
+
+
+
+## Create a page template
+A template may be used by many pages, and if the template is changed, all the pages that use it will also change. For this reason, great care is needed while working on templates.
 
 
 ## Push changes to the repository
