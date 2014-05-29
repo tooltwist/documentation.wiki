@@ -42,6 +42,13 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
 1. First create the project in Github (`http://www.github.com`), without a README file.
 2. Next push the project to Github:
 
-    # cd /tmp/myProject
-    # git remote add origin https://github.com/<repository-name>/myProject.git
-    # git push -u origin master
+        # cd /tmp/myProject  
+        # git remote add origin https://github.com/<repository-name>/myProject.git  
+        # git push -u origin master  
+
+### Run the Designer
+
+    https://github.com/<repository-name>/myProject.git
+
+
+
