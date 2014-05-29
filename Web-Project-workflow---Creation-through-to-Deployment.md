@@ -27,8 +27,8 @@ These steps create a default web design project, then add it to a repository
 
 #### Check out the script
 
-    # mkdir /tmp/newproj
-    # cd /tmp/newproj
+    # mkdir /tmp
+    # cd /tmp
     # git clone git@github.com:tooltwist/new-webdesign-project.git
 
 #### Create the project
