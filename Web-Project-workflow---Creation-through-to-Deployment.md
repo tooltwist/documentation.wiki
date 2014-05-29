@@ -7,7 +7,7 @@ Here we describe the steps for a simple web design project, from creation throug
 - ImageMagick
 - Ruby
 
-### Get ToolTwist running
+### Check the Designer runs
 Install the Standalone Designer:
 
     # npm install -g tooltwist
@@ -20,6 +20,8 @@ Test it with the demo project:
 This will check the various projects out of github and repositories, then build and run the ToolTwist Designer. You can run the Designer in your browser at `http://localhost:8080/ttsvr/login`.
 
 First time you log in the images will be missing. They can be created using the menu option ___misc->Generate Images___. If this doesn't work then you probably don't have _Imagemagick_ installed on your machine properly.
+
+Once you finish, stop the Designer server using Ctrl-C.
 
 
 ## Creating a new Web Design project
@@ -55,4 +57,18 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
 
     # cd /tmp
     # tooltwist -r https://github.com/<repository-name>/myProject.git
+
+## Create a Mustache page
+
+
+## Create a Mustache widget
+
+
+## Push changes to the repository
+
+
+## Deploy using Controller v8.3
+
+
+## Set up a Staging Server
 
