@@ -8,6 +8,8 @@ Here we describe the steps for a simple web design project, from creation throug
 - Ruby
 
 ### Check the Designer runs
+_If you've already run the Standalone Designer on your machine you can skip this step._
+
 Install the Standalone Designer:
 
     # npm install -g tooltwist
