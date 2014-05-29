@@ -47,9 +47,7 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
 2. Next push the project to Github:
 
         # cd /tmp/myProject
-        # git init
-        # git add .
-        # git commit -m "first commit"
+        # git init; git add .; git commit -m "first commit"
         # git remote add origin https://github.com/<repository-name>/myProject.git
         # git push -u origin master
 
