@@ -34,7 +34,9 @@ These steps create a default web design project, then add it to a repository
 #### Create the project
 The following examples create a new project named _myProject_, but replace this with you own project name.
 
-    # node new-webdesign-project.js templates/demo-site /tmp/myProject myProject
+    # cd /tmp/new-webdesign-project
+    # npm update
+    # node new-webdesign-project.js templates/demo-site /tmp myProject
 
 #### Push to Github
 The new project needs to be pushed to Github, so it can be pulled out using the Standalone Designer.
@@ -49,6 +51,5 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
 ### Run the Designer
 
     https://github.com/<repository-name>/myProject.git
-
 
 
