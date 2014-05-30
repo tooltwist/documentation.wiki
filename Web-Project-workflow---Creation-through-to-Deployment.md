@@ -57,6 +57,10 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
     # cd /tmp
     # tooltwist -r https://github.com/<repository-name>/myProject.git
 
+- Click on _Navpoints_ on the left, and then on the Navpoint tab click _Generate Hierarchy_. This will generate every navpoint. Close the window once it's run.
+
+- Click on _Home_ and then the _Test_ tab. The home page should be displayed, and you should be able to navigate through all the pages of the site.
+
 Once you've checked it looks correct, shutdown the server using _Ctrl-C_.
 
 ## Create a Page Template
