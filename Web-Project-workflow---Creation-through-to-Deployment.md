@@ -57,6 +57,7 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
     # cd /tmp
     # tooltwist -r https://github.com/<repository-name>/myProject.git
 
+Once you've checked it looks correct, shutdown the server using _Ctrl-C_.
 
 ## Create a Page Template
 Page templates provide the options provided on the ___File->New...___ dialog. They should be created sparingly. The best starting point is to copy an existing page template. In this case we'll copy the default Mustache page template.
@@ -65,6 +66,7 @@ There are two widgets that must be copied. The first is the entry that provides 
 
 1. Copy an existing page widget
 
+        # cd /tmp
         # cp -R tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1
 
 2. Create the entry for _File->New..._
