@@ -61,33 +61,32 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
 
 - Click on _Home_ and then the _Test_ tab. The home page should be displayed, and you should be able to navigate through all the pages of the site.
 
-Once you've checked it looks correct, shutdown the server using _Ctrl-C_.
-
 ## Create a Page Template
 Page templates provide the options provided on the ___File->New...___ dialog. They should be created sparingly. The best starting point is to copy an existing page template. In this case we'll copy the default Mustache page template.
 
 There are two widgets that must be copied. The first is the entry that provides the layout, snippets, etc. The second is the entry that adds it to the menu.
 
 1. Copy an existing page widget
+Start a new Terminal session.
 
         # cd /tmp
         # cp -R tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1
 
 2. Create the entry for _File->New..._
 
-- Copy the template for the existing page widget
+        - Copy the template for the existing page widget
 
         # cp -R tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage_template tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template
 
 3. Update the template
 
-        # vi tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template/0.1/conf.xml
+        # vi tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template/*/conf.xml
 
-- Change the entry for `<linkedWidget>` to refer to your new widget `<linkedWidget>myProject_pages.pageLayout1</linkedWidget>`.
+    - Change the entry for `<linkedWidget>` to refer to your new widget `<linkedWidget>myProject_pages.pageLayout1</linkedWidget>`.
 
-- Update label and description, according to how you would like it to appear in the _File->New..._ dialog.
+    - Update label and description, according to how you would like it to appear in the _File->New..._ dialog.
 
-4. Replace the icon shown in the _File->New..._ dialog (if required), by changing `tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template/0.1/THUMBNAIL.png`.
+4. (Optional) Replace the icon shown in the _File->New..._ dialog (if required), by changing `tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template/0.1/THUMBNAIL.png`.
 
 5. In the Designer, reload the cache, using _Misc->Reload Cache`.
 
@@ -126,8 +125,38 @@ You can now experiment with changing the page, and also changing the template. T
 
 ## Push changes to the repository
 
+**IGNORE THIS**
+First we need to set the git username and password to be used to sync back to git.
+
+    # mkdir tooltwist.templates
+    # cp tooltwist/site-conf/conf/wbd.conf tooltwist.templates/template.wbd.conf
+    # vi tooltwist.templates/template.wbd.conf
+
+Check the following are set (probably near the end of the file).
+
+    \# Set these values to allow syncing to git from the Designer
+    gitUsername=XXX
+    gitPassword=XXX
+**DOWN TO HERE**
+
+
+In the Designer, select ___Repository->Sync With Repository...___. This should display a list of widget and navpoint changes. Select the changes you wish to accept and press _Submit_.
+
+_Note: If an error dialog is displayed, click on the details link. If the error message mentions "undefined method 'each'" then you might need to upgrade to Ruby version 1.9 or higher._
 
 ## Deploy using Controller v8.3
 
 
 ## Set up a Staging Server
+
+
+
+
+---
+todo
+
+- push ttWbd
+- check which repo is used
+- move git password to a separate file in site-conf (maybe a DB?)
+- don't save password to Github!!!!
+- check ruby version in tooltwist-cli
