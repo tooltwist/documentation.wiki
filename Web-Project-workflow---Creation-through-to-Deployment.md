@@ -160,3 +160,4 @@ todo
 - move git password to a separate file in site-conf (maybe a DB?)
 - don't save password to Github!!!!
 - check ruby version in tooltwist-cli
+- get files from artifactory (on tooltwist server?)
