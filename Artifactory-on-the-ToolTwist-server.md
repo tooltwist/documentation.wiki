@@ -29,4 +29,20 @@ Installation involves simply downloading a zip file from the Artifactory site an
     # cd ~/artifactory/bin
     # ./artifactory.sh
 
+When it starts correctly, a large logo is displayed.
 
+         /\        | | (_)/ _|         | |                    / __ \ / ____/ ____|
+        /  \   _ __| |_ _| |_ __ _  ___| |_ ___  _ __ _   _  | |  | | (___| (___
+       / /\ \ | '__| __| |  _/ _` |/ __| __/ _ \| '__| | | | | |  | |\___ \\___ \
+      / ____ \| |  | |_| | || (_| | (__| || (_) | |  | |_| | | |__| |____) |___) |
+     /_/    \_\_|   \__|_|_| \__,_|\___|\__\___/|_|   \__, |  \____/|_____/_____/
+     Version:  3.2.0                                   __/ |
+     Revision: 30088                                  |___/
+
+The Amazon ELB (Electronic Loab Balancer) will route all requests to repo.tooltwist.com port 80, to port 7777 on the server. Once the server comes up, it sometimes takes a short while for the ELB to recognize the server is running. It does this by pinging the web application at port 7777.
+
+#### Using Artifactory
+
+In your browser, go to http://repo.tooltwist.com/artifactory.
+
+For a good tutorial, see https://www.youtube.com/watch?v=zhhCD5qtocg.
