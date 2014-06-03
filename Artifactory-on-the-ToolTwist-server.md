@@ -1,6 +1,5 @@
 ___Note:  
-This is a Twist Resources internal page about How to set up Artifactory on our own servers.  
-For details on how to use artifactory in your ToolTwist builds, see the [[Using-Artifactory]] wiki page.___
+This is a Twist Resources internal page about How to set up Artifactory on our own servers. For details on how to use artifactory in your ToolTwist builds, see the [[Using-Artifactory]] wiki page.___
 
 
 Artifactory is installed as user _artifactory_ on the ToolTwist server, which runs on an AWS server in Singapore. Ask Arv for details on how to log in to this server.
@@ -12,11 +11,11 @@ Artifactory requires Java 1.7+.
 OpenJDK was already installed, but is 1.6, so I decided to install Oracle JDK8, which I installed following the instructions [here](https://gist.github.com/tankchintan/1335220) using `jdk-8u5-linux-x64.rpm` downloaded from [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). I had to download from the Oracle site using my browser, in order to accept the license, then uploaded to the AWS server.
 
     (on my desktop)
-    # scp -P 2023 jdk-8u5-linux-x64.rpm ec2-user@46.137.244.72:/tmp
+    # scp -P 2023 jdk-8u5-linux-x64.rpm ec2-user@...:/tmp
 
 
     (log on to server)
-    # ssh ec2-user@46.137.244.72 -p 2023
+    # ssh ec2-user@...
     # yum update
     # sudo rpm -i jdk-8u5-linux-x64.rpm
     # java -version
