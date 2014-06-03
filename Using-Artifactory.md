@@ -9,7 +9,7 @@ Artifactory is a place to store the JAR files for a project, for ToolTwist, and 
 Artifactory has an administration web interface, used by an administrator to add and remove repositories for each of our projects (probably Ryan or Phil). Each developer is given an account allowing them to access Artifactory and the repositories it hosts. See http://repo.tooltwist.com/artifactory.
 
 
-#### Our Artifactory Servers
+## Our Artifactory Servers
 ToolTwist jars can be accessed from http://repo.tooltwist.com/artifactory/tooltwist-all-in-one. This is a server hosted on AWS, external to the office.
 
 To provide faster builds in the Twist Resources office, we will be setting up another Artifactory server on the LAN which will cache jars from the main repository above. _Note: this isn't available yet (Phil 2014-06-01)_
@@ -39,6 +39,7 @@ Next we define the repositories for any specific projects. It's a good idea to l
     #    WARNING!!! Do not share these around!!!!
     #
     TRACKMOTION_PUBLISH_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
+    TRACKMOTION_PUBLISH_RESOLVE_REPO=trackmotion
     TRACKMOTION_PUBLISH_SNAPSHOT_REPO=trackmotion-snapshot-local
     TRACKMOTION_PUBLISH_RELEASE_REPO=trackmotion-release-local
     TRACKMOTION_PUBLISH_ARTIFACTORY_USER=...
@@ -143,8 +144,8 @@ The person looking after Artifactory can provide you with the names of the repos
 
 
 
-#### Simplistic build script
-In this simple build script, we want to build our project using jars stored in our Artifactory repository.
+## A Simplistic build script
+The artifactory plugin described above is useful mostly when you wish to publish jars and other artifacts. For a simple project it might not be needed. In this simple build script, we resolve our dependencies using jars stored in our Artifactory repository, but we do no publishing.
 
     apply plugin: 'java'
     apply plugin: 'maven'
@@ -170,7 +171,4 @@ A few things to note:
 - The repository is in _Maven_ format. We do not use the Ivy or Gradle formats available in Artifactory.
 - This project does not publish anything to the repository.
 
-
-
-
----
+--
