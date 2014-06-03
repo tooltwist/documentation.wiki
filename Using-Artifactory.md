@@ -34,16 +34,16 @@ Next we define the repositories for any specific projects. It's a good idea to l
 
 
     # PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE
-    # Credentials to publish TrackMotion artifacts
+    # Credentials to publish Acme jars and artifacts
     #
     #    WARNING!!! Do not share these around!!!!
     #
-    TRACKMOTION_PUBLISH_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
-    TRACKMOTION_PUBLISH_RESOLVE_REPO=trackmotion
-    TRACKMOTION_PUBLISH_SNAPSHOT_REPO=trackmotion-snapshot-local
-    TRACKMOTION_PUBLISH_RELEASE_REPO=trackmotion-release-local
-    TRACKMOTION_PUBLISH_ARTIFACTORY_USER=...
-    TRACKMOTION_PUBLISH_ARTIFACTORY_PASSWORD=...
+    ACME_PUBLISH_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
+    ACME_PUBLISH_RESOLVE_REPO=acme
+    ACME_PUBLISH_SNAPSHOT_REPO=acme-snapshot-local
+    ACME_PUBLISH_RELEASE_REPO=acme-release-local
+    ACME_PUBLISH_ARTIFACTORY_USER=...
+    ACME_PUBLISH_ARTIFACTORY_PASSWORD=...
     # PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE
 
 These are examples only. Ask the artifactory administrator for a user name. To get the encrypted password, log into artifactory and click on your name next to _Logged in as_. Enter your password and press the _Unlock_ button. You encrypted password will be displayed.
