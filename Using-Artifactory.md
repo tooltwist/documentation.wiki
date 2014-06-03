@@ -1,70 +1,72 @@
-Artifactory is an open source repository manager, that stores the JAR files used by Gradle or Maven.
+## What is Artifactory?
+Artifactory is a place to store the JAR files for a project. It provides several roles:
 
-Artifactory provides several roles:
-
-- a repository where we can publish the jars of ToolTwist and our projects.
-- a cache for jar files that can be placed on the local network, removing the need for everyone to download the same jars from slow remote repositories.
-- to simplify build configurations by provide a single 'virtual' repository, that actually refers to multiple remote repositories.
-- providing access to control, to limit access to the JARs of private projects.
+- access to the jars of ToolTwist and other projects.
+- caching jar files, for faster builds.
+- simplify build script by using a single virtual repository, instead of searching multiple remote repositories.
+- restricting access to the jars of private projects.
 
 Artifactory has an administration web interface.
 
 
-#### Our configuration
+#### Our Artifactory Servers
 ToolTwist jars can be accessed from http://repo.tooltwist.com/artifactory/tooltwist-all-in-one. This is a server hosted on AWS, external to the office.
 
-To provide faster builds in the office, we will be setting up another Artifactory server within the office, which will cache the jars from the main repository above.
+To provide faster builds in the Twist Resources office, we will be setting up another Artifactory server on the LAN which will cache jars from the main repository above. _Note: this isn't available yet (Phil 2014-06-01)_
 
-_Note: this isn't available yet (Phil 2014-06-01)_
+## Setting up for Gradle and Artifactory
+First, you need Gradle installed on your machine.
 
-#### Simplistic build script
-In this simple build script, we want to build our project using jars stored in our Artifactory repository.
+#### User Properties file
+Repository definitions, user names and passwords ___must not be stored in the build.gradle file___ or any other files that get checked into Github. __This is super important!!!__.
 
-    apply plugin: 'java'
-    apply plugin: 'maven'
-                    
-    group 'com.phil.stuff'
-    version "1.0"
-    
-    dependencies {
-            compile(group: 'commons-lang', name: 'commons-lang', version: '2.6')
-            compile(group: 'org.apache.lucene', name: 'lucene-core', version: '2.2+')
-            compile(group: 'com.phil.junk', name: 'a', version: '1.0')
-            compile(group: 'com.tooltwist', name: 'xdata', version: '8.3+')
-    }
-    
-    repositories {
-            maven {
-                    url "http://repo.tooltwist.com/artifactory/tooltwist-all-in-one"
-            }
-    }   
+Instead, we define them in the user-specific gradle properties file `~/.gradle/gradle.properties`.
 
-A few things to note:
-- This single repository can be use to access ToolTwist jars and also most other jars. This is possible because it is a 'virtual' repository, and actually maps onto multiple external repositories.
-- The repository is in _Maven_ format. We do not use the Ivy or Gradle formats available in Artifactory.
-- This project does not publish anything to the repository.
+First we define how to access ToolTwist and other common jars.
+
+    # Credentials to resolve ToolTwist artifacts
+    TOOLTWIST_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
+    TOOLTWIST_ARTIFACTORY_REPO=tooltwist-all-in-one
+    TOOLTWIST_ARTIFACTORY_USER=...
+    TOOLTWIST_ARTIFACTORY_PASSWORD=...
+
+Next we define the repositories for any specific projects. It's a good idea to leave a warning message in place, like this:
 
 
-
-
-#### Developer configuration
-
-1. Install gradle on your machine.
-
-1. Create ~/.gradle/gradle.properties
-
-      artifactory_user=deployer
-      artifactory_password={DESede}NHQy0vlg4pUDMRBUsJ96nA==
-      artifactory_repo=http\://repo.tooltwist.com/artifactory
+    # PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE
+    # Credentials to publish TrackMotion artifacts
+    #
+    #    WARNING!!! Do not share these around!!!!
+    #
+    TRACKMOTION_PUBLISH_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
+    TRACKMOTION_PUBLISH_SNAPSHOT_REPO=trackmotion-snapshot-local
+    TRACKMOTION_PUBLISH_RELEASE_REPO=trackmotion-release-local
+    TRACKMOTION_PUBLISH_ARTIFACTORY_USER=...
+    TRACKMOTION_PUBLISH_ARTIFACTORY_PASSWORD=...
+    # PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE
 
 These are examples only. Ask the artifactory administrator for a user name. To get the encrypted password, log into artifactory and click on your name next to _Logged in as_. Enter your password and press the _Unlock_ button. You encrypted password will be displayed.
 
-1. Copy the configuration of an existing gradle project. Note that the lines 
 
-### Passwords, etc
+#### Project properties file
+You will also need to set build properties related to your project. These can be placed in `properties.gradle` in the directory of your project.
 
 
-#### Including the Artifactory plugin
+    PROJECT_SOURCE_COMPATIBILITY=1.7
+    PROJECT_GROUP=com.tooltwist
+    #PROJECT_VERSION=8.3.2-SNAPSHOT
+    PROJECT_VERSION=8.3.2
+
+By changing the commented out version property, you can publishing to the snapshot repository during development, and then to the release repository when you have a stable version.
+
+Note that in future we'll use Continuous Integration and Judson to build all snapshot jars.
+
+
+## The build script (build.gradle)
+This wiki page won't try to explain how to write gradle build scripts. In most cases you can simply copy the build script from a different ToolTwist project and make changes. The following section shows how to add the artifactory sections to an existing build.gradle file.
+
+
+#### Including the Artifactory plugin in your build script
 Add the following to the top of your _build.gradle_.
 
     apply plugin: 'artifactory'
@@ -85,9 +87,10 @@ This plugin will need java classes to work, and these can be pulled down from th
         dependencies {
             classpath(group: 'org.jfrog.buildinfo', name: 'build-info-extractor-gradle', version: '2.0.9')
         }
-}
+    }
 
 #### Defining the repositories
+This section replaces the normal _repositories_ section in a `build.gradle` file.
 
     version = ...
     
@@ -137,5 +140,37 @@ If the version number is specified as a snapshot, such as _3.1-SNAPSHOT_, then t
 Snapshots are used in development, where the code is updating constantly and we need to build or test against the latest version. In all other cases, a release version should be used. ___Note that it is essential that snapshots are not used in production___. We place the snapshot and release versions of jar files in different repositories to prevent them getting confused.
 
 The person looking after Artifactory can provide you with the names of the repositories for your project.
+
+
+
+#### Simplistic build script
+In this simple build script, we want to build our project using jars stored in our Artifactory repository.
+
+    apply plugin: 'java'
+    apply plugin: 'maven'
+                    
+    group 'com.phil.stuff'
+    version "1.0"
+    
+    dependencies {
+            compile(group: 'commons-lang', name: 'commons-lang', version: '2.6')
+            compile(group: 'org.apache.lucene', name: 'lucene-core', version: '2.2+')
+            compile(group: 'com.phil.junk', name: 'a', version: '1.0')
+            compile(group: 'com.tooltwist', name: 'xdata', version: '8.3+')
+    }
+    
+    repositories {
+            maven {
+                    url "http://repo.tooltwist.com/artifactory/tooltwist-all-in-one"
+            }
+    }   
+
+A few things to note:
+- This single repository can be use to access ToolTwist jars and also most other jars. This is possible because it is a 'virtual' repository, and actually maps onto multiple external repositories.
+- The repository is in _Maven_ format. We do not use the Ivy or Gradle formats available in Artifactory.
+- This project does not publish anything to the repository.
+
+
+
 
 ---
