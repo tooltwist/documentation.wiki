@@ -1,10 +1,10 @@
-___Note: This page is about How to set up Artifactory on the server.  
-For details on how to use artifactory in your builds, see [[Using-Artifactory]].___
+___Note:  
+This is a Twist Resources internal page about How to set up Artifactory on our own servers.  
+For details on how to use artifactory in your ToolTwist builds, see the [[Using-Artifactory]] wiki page.___
 
 
-Artifactory is installed as user _artifactory_ on the ToolTwist server, which runs on an AWS server in Singapore.
+Artifactory is installed as user _artifactory_ on the ToolTwist server, which runs on an AWS server in Singapore. Ask Arv for details on how to log in to this server.
 
-    # ssh artifactory@46.137.244.72 -p 2023
 
 ### Java
 Artifactory requires Java 1.7+.
@@ -29,7 +29,7 @@ Installation involves simply downloading a zip file from the Artifactory site an
 
 #### Running
 
-    # ssh artifactory@46.137.244.72 -p 2023
+    # ssh artifactory@...  (ask Arv)
     # cd ~/artifactory/bin
     # ./artifactory.sh
 
