@@ -52,29 +52,27 @@ In your browser, go to http://repo.tooltwist.com/artifactory.
 For a good tutorial, see https://www.youtube.com/watch?v=zhhCD5qtocg.
 
 
-## How our Repos are set up
+### How our Repos are set up
 
-Maven, not Ivy
+We use the Open Source version of Artifactory. In the Pro (paid) version you can mix and match different types of repositories - Maven, Ivy, Gradle, and others - and it resolves the naming conventions automatically. Since we aren't using this version (yet) we need to use a consistent repository format. Most (or all?) of the 3rd party jars we use in our projects are in Maven format, so we've decided to use Maven throughout.
 
-Three repos - snapshot, release, virtual
-
-
-### Typical repositories within Artifactory
+### Project repositories within Artifactory
 
 Artifactory has three types of repositories. _Local_ where artifacts are stored on the artifactory server. _Remote_ where the jars live on other servers (e.g. Maven Central). And _virtual_ servers, that provide a single repository that transparently provides access to multiple local and remote repositories.
 
 Here typical repository names for a Twist Resources project.
 
-- twistresources-snapshot-local. A repository for publishing snapshot jars that will be stored locally on the Artifactory server.
+- **acme-snapshot-local** - A repository for publishing snapshot jars that will be stored locally on the Artifactory server.
 
-- twistresources-release-local. A repository for publishing release jars.
+- **acme-release-local** - A repository for publishing release jars.
 
-- twistresources-snapshot. A virtual repository to resolve dependencies on snapshot jars from ToolTwist, twistresources-snapshot-local and from common Java repositories.
+- **acme-snapshot** - A virtual repository to resolve dependencies on snapshot jars from ToolTwist, twistresources-snapshot-local and from common Java repositories.
 
-- twistresources-release. A virtual repository that provides jars from acme-release-local and also remote servers.
+- **acme-release** - A virtual repository that provides jars from acme-release-local and also remote servers.
 
+Talk to Phil for details on how to set these up. (We are still experimenting)
 
 ### Access to Repositories
-The Twist Resources repositories must not be accessed from outside the company, as they 
-_twistresources-snapshot_, etc.
+Project specific repositories must not be accessed from outside the company, as they contain information proprietary to our customers. Accordingly we need to restrict access via user accounts.
 
+--
