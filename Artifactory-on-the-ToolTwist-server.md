@@ -50,3 +50,31 @@ The Amazon ELB (Electronic Loab Balancer) will route all requests to repo.tooltw
 In your browser, go to http://repo.tooltwist.com/artifactory.
 
 For a good tutorial, see https://www.youtube.com/watch?v=zhhCD5qtocg.
+
+
+## How our Repos are set up
+
+Maven, not Ivy
+
+Three repos - snapshot, release, virtual
+
+
+### Typical repositories within Artifactory
+
+Artifactory has three types of repositories. _Local_ where artifacts are stored on the artifactory server. _Remote_ where the jars live on other servers (e.g. Maven Central). And _virtual_ servers, that provide a single repository that transparently provides access to multiple local and remote repositories.
+
+Here typical repository names for a Twist Resources project.
+
+- twistresources-snapshot-local. A repository for publishing snapshot jars that will be stored locally on the Artifactory server.
+
+- twistresources-release-local. A repository for publishing release jars.
+
+- twistresources-snapshot. A virtual repository to resolve dependencies on snapshot jars from ToolTwist, twistresources-snapshot-local and from common Java repositories.
+
+- twistresources-release. A virtual repository that provides jars from acme-release-local and also remote servers.
+
+
+### Access to Repositories
+The Twist Resources repositories must not be accessed from outside the company, as they 
+_twistresources-snapshot_, etc.
+
