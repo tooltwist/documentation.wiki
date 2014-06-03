@@ -72,6 +72,8 @@ Here typical repository names for a Twist Resources project.
 Talk to Phil for details on how to set these up. (We are still experimenting)
 
 ### Access to Repositories
-Project specific repositories must not be accessed from outside the company, as they contain information proprietary to our customers. Accordingly we need to restrict access via user accounts.
+Project specific repositories must not be accessed from outside the company, as they contain information proprietary to our customers. Accordingly we need to restrict access to repositories.
+
+Until such time as we upgrade to Artifactory Pro, it is important that we only create repositories for customers on the Artifactory server in the office.
 
 --
