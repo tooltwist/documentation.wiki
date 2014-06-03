@@ -1,3 +1,7 @@
+___Note: This page is about How to set up Artifactory on the server.  
+For details on how to use artifactory in your builds, see [[Using-Artifactory]].___
+
+
 Artifactory is installed as user _artifactory_ on the ToolTwist server, which runs on an AWS server in Singapore.
 
     # ssh artifactory@46.137.244.72 -p 2023
