@@ -1,12 +1,12 @@
 ## What is Artifactory?
-Artifactory is a place to store the JAR files for a project. It provides several roles:
+Artifactory is a place to store the JAR files for a project, for ToolTwist, and for the many open source libraries we use. It provides several roles:
 
-- access to the jars of ToolTwist and other projects.
-- caching jar files, for faster builds.
-- simplify build script by using a single virtual repository, instead of searching multiple remote repositories.
-- restricting access to the jars of private projects.
+- allows everyone to access the jars.
+- caches the jar files, allowing faster builds.
+- restricts access to the jars of our customer's private projects.
+- simplifies build scripts by using a single virtual repository, instead of multiple remote repositories.
 
-Artifactory has an administration web interface.
+Artifactory has an administration web interface, used by an administrator to add and remove repositories for each of our projects (probably Ryan or Phil). Each developer is given an account allowing them to access Artifactory and the repositories it hosts. See http://repo.tooltwist.com/artifactory.
 
 
 #### Our Artifactory Servers
