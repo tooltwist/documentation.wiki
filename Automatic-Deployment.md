@@ -11,7 +11,7 @@ Automatic deployment allows the users to schedule automatic deployment to remote
    * From the Tooltwist Controller:
       1. Select the specific Launchpad where to setup the auto-deployment.
       2. Click "View Build Log" from the sub-menu.
-      3. Click the launchpad name] from the Jenkins tab.
+      3. Click the launchpad name along the top. e.g. Jenkins > launchpad-auto-deploy
       4. Select "Configure" from the drop-down menu list.
       5. Tick "Build periodically" check box.
       6. Set the schedule of auto-deployment.
