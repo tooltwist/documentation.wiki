@@ -93,6 +93,7 @@ Note we have switched to using Gradle instead of Maven.
 [[Release Notes for v8.3]]  
 [[Developing for ToolTwist in Eclipse]]  
 [[Upgrading to v8.3 from previous versions]]  
+[[Deploying with the v8.3 Controller]]  
 [[Understanding the 8.3 Controller]]  
 [[Using Artifactory]]  
 
