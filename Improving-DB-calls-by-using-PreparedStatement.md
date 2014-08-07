@@ -119,8 +119,10 @@ Then refactor the `getSomethingFromDB` method to:
 				con = JdbcUtil.getConnection();
 				con.create
 				stm = con.prepareStatement(sql);
-				stm.setString(0, param2.toUpperCase());
-				stm.setString(1, param1);
+				if(!StringUtil.isEmpty(param1)){
+					stm.setString(0, param2);
+					stm.setString(1, param1);
+				}
 				rst = stm.executeQuery();
 				while (rst.next()) {
 					returnObj.setProp1(rst.getString("column1") == null ? StringUtil.EMPTY : rst.getString("column1"));
