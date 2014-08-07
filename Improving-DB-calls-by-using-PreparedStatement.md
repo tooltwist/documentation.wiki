@@ -9,8 +9,7 @@ One of the easiest attacks that could be done to a web application is to exploit
 			String conditions = "";
 			String postConditions = "";
 			if (!StringUtil.isEmpty(param1)) {
-				conditions = "WHERE UPPER(column1) IN (SELECT column_name FROM table_name WHERE column_name2 <> '" +  
-								param2.toUpperCase()   +  
+				conditions = "WHERE column1 IN (SELECT column_name FROM table_name WHERE column_name2 <> '" +  param2   +  
 								"'  AND column_name1 = " + param1 + ") ";
 				postConditions = "GROUP BY column1, column2 ORDER BY COUNT(*) DESC LIMIT 4";
 			}		
@@ -71,7 +70,7 @@ If not the query becomes:
 
 	SELECT column1, column2, COUNT(*) 
 	FROM TABLE 
-	WHERE UPPER(column1) IN (
+	WHERE column1 IN (
 		SELECT column_name 
 		FROM table_name 
 		WHERE column_name2 <> PARAM2 
@@ -86,7 +85,7 @@ So looking at this context, there are actually just two queries that this method
 	
 	public static final String SELECT_FROM_TABLE_WITH_CONDITION = "SELECT column1, column2, COUNT(*) " + 
 			"FROM TABLE " + 
-			"WHERE UPPER(column1) IN " + 
+			"WHERE column1 IN " + 
 			"(SELECT column_name " + 
 			"FROM table_name WHERE column_name2 <> ? AND column_name1 = ? ) " + 
 			"GROUP BY column1, column2 ORDER BY COUNT(*) DESC LIMIT 4";
@@ -101,7 +100,7 @@ So now let's see how the method looks like when it is refactored:
 			public static final String SELECT_FROM_TABLE = "SELECT column1, column2, COUNT(*) FROM TABLE";
 			public static final String SELECT_FROM_TABLE_WITH_CONDITION = "SELECT column1, column2, COUNT(*) " + 
 						"FROM TABLE " + 
-						"WHERE UPPER(column1) IN " + 
+						"WHERE column1 IN " + 
 						"(SELECT column_name " + 
 						"FROM table_name WHERE column_name2 <> ? AND column_name1 = ? ) " + 
 						"GROUP BY column1, column2 ORDER BY COUNT(*) DESC LIMIT 4";
