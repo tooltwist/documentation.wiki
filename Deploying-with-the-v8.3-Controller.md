@@ -93,7 +93,7 @@ Phil 5th August 2014 - This page is work in progress.
         compile group: 'log4j', name: 'log4j', version: '1.2.15'
         compile group: 'wsdl4j', name: 'wsdl4j', version: '1.6.3'
 
-        [add from build.gradle]
+        [add to build.gradle]
         compile group: 'ch.qos.logback', name: 'logback-core', version: '0.9.30'
         compile group: 'ch.qos.logback', name: 'logback-classic', version: '0.9.30'
         compile group: 'org.slf4j', name: 'slf4j-api', version: '1.6.2'
@@ -102,7 +102,7 @@ Phil 5th August 2014 - This page is work in progress.
 
         $ gradlew eclipse
 
-  Update your source files in Eclipse. If you know your Eclipse short cuts this doesn't take long.
+  Update your source files in Eclipse, based upon the compile errors shown in the _Problems_ tab. If you know your Eclipse short cuts this doesn't take long.
 
         [in your source files]
         import org.slf4j.Logger;
