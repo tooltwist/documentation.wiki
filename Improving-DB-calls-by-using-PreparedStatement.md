@@ -49,7 +49,7 @@ The example is a bit involved so here is a brief summary of what it does.
 
 1. The method accepts two parameters `param1` and `param2` and returns an result of type `ReturnObject`.
 2. Two variables conditions and postConditions are initialized and are dynamically given additional `WHERE` and `GROUP BY` clauses using string concatenation if param1 is not empty.
-3. A connection is made to the database and the SQL statement is completed by concatenating the `SELECT` along with the table name to the conditions and postConditions.
+3. A connection is made to the database and the SQL statement is completed by concatenating the `SELECT` along with the table name to the `conditions` and `postConditions`.
 4. The result is parsed and the `ReturnObject`'s properties are set before it is returned.
 
 The reason this poses a possible threat is because the parameters could potentially be used to add arbitrary sql statements that can be used to attack the database.  
