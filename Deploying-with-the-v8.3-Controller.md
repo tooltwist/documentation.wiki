@@ -1,20 +1,38 @@
 Phil 5th August 2014 - This page is work in progress.
 
-1. Get the extension projects all working in Eclipse.
+#### Step 1 - Get the extension projects all working in Eclipse.
 
-1. Create a build.gradle with dependencies, that still allows building in Eclipse.
+#### Step 2 - Create a build.gradle with dependencies, that still allows building in Eclipse.
 
-1. Building from the command line with Gradle.
-  - use gradlew
+#### Step 3 - Building from the command line with Gradle.
+1. Create a gradle wrapper:
 
-        task wrapper(type: Wrapper) {
-          gradleVersion = '1.12'
-        }
+  _Gradle Wrapper_ is a set of scripts that simplify sharing Gradle build scripts across machines. When you ask Gradle to create the wrapper it creates `gradlew` for Unix and `gradlew.bat` for windows. When you run a standard gradle build command using the wrapper script instead of the normal gradle command (e.g. `./gradlew compile`), the script checks that the required version of Gradle is installed and downloads it if required.
 
-        $ gradle wrapper
+  To create the wrapper, first add the following to build.gradle:
 
+        task wrapper(type: Wrapper) {  
+          gradleVersion = '1.12'  
+        }  
 
-  - need either **./init.gradle** or **~/.gradle/init.gradle**
+  You then create the wrapper files with this command:
+
+        $ gradle wrapper  
+        ...
+        $ ls -l
+        total 120
+        ...
+        -rw-r--r--   1 ryandcangcoii  staff  8590  8 Aug 02:32 build.gradle
+        ...
+        -rwxr-xr-x   1 ryandcangcoii  staff  5080  7 Aug 20:12 gradlew
+        -rw-r--r--   1 ryandcangcoii  staff  2404  7 Aug 20:12 gradlew.bat
+        ...
+
+  You can then build using the wrapper:
+
+        ./gradlew jar
+
+1. Create either **./init.gradle** or **~/.gradle/init.gradle**:
 
         gradle.projectsLoaded {
             rootProject.allprojects {
@@ -32,30 +50,56 @@ Phil 5th August 2014 - This page is work in progress.
             }
         }
 
-  - need ~/.gradle/gradle.properties
+1. Create ~/.gradle/gradle.properties:
+
+        # Credentials to resolve ToolTwist artifacts
+        TOOLTWIST_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
+        TOOLTWIST_ARTIFACTORY_REPO=tooltwist-all-in-one
+        TOOLTWIST_ARTIFACTORY_USER=deployer
+        TOOLTWIST_ARTIFACTORY_PASSWORD={DESede}xxxxxxxxxxxxxxxxx==
+        
+        # PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE
+        # Credentials to publish Myproject artifacts
+        #
+        #    WARNING!!! Do not share these around!!!!
+        #   
+        MYPROJECT_PUBLISH_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
+        MYPROJECT_PUBLISH_SNAPSHOT_REPO=myProject-snapshot-local
+        MYPROJECT_PUBLISH_RELEASE_REPO=myProject-release-local
+        MYPROJECT_PUBLISH_ARTIFACTORY_USER=myProject
+        MYPROJECT_PUBLISH_ARTIFACTORY_PASSWORD={DESede}xxxxxxxxxxxxxxxxx==
+        # PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE
 
 
-  - Switch from jog4j to slf4j
+1. Switch from jog4j to slf4j
+  The best way to do this is to change the build.gradle, import into Eclipse, and then rectify the compile errors from the Logger class is no longer being defined.
 
-        [remove]
+        [remove to build.gradle]
         compile group: 'log4j', name: 'log4j', version: '1.2.15'
         compile group: 'wsdl4j', name: 'wsdl4j', version: '1.6.3'
 
-        [add]
+        [add from build.gradle]
         compile group: 'ch.qos.logback', name: 'logback-core', version: '0.9.30'
         compile group: 'ch.qos.logback', name: 'logback-classic', version: '0.9.30'
         compile group: 'org.slf4j', name: 'slf4j-api', version: '1.6.2'
 
+  Import the dependencies into Eclipse (without log4j):
 
+        $ gradlew eclipse
+
+  Update your source files in Eclipse. If you know your Eclipse short cuts this doesn't take long.
+
+        [in your source files]
         import org.slf4j.Logger;
         import org.slf4j.LoggerFactory;
         ...
         private static final Logger logger = LoggerFactory.getLogger(BlogAdminBlogDetailsProductionHelper.class);
 
-1. Pushing to repo.tooltwist.com.
+#### Step 4 - Pushing to repo.tooltwist.com.
 
-1. Running in standalone designer.
+#### Step 5 - Running in standalone designer.
 
-1. Deploying with standalone controller (skip this for now).
+#### Step 6 - Deploying with standalone controller (skip this for now).
 
-1. Deploying with full Controller.
+#### Step 7 - Deploying with full Controller.
+
