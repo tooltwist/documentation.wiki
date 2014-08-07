@@ -2,7 +2,21 @@ Phil 5th August 2014 - This page is work in progress.
 
 #### Step 1 - Get the extension projects all working in Eclipse.
 
-#### Step 2 - Create a build.gradle with dependencies, that still allows building in Eclipse.
+#### Step 2 - Define Eclipse dependencies using build.gradle.
+
+1. Create **build.gradle**
+
+1. Define dependencies.
+
+1. Upload dependencies to Eclipse.
+
+        $ gradle eclipseClean
+
+1. Check the _Java Build Path_ in Eclipse.
+
+1. Update _Deployment Assembly_ in Eclipse.
+
+
 
 #### Step 3 - Building from the command line with Gradle.
 1. Create a gradle wrapper:
@@ -50,7 +64,7 @@ Phil 5th August 2014 - This page is work in progress.
             }
         }
 
-1. Create ~/.gradle/gradle.properties:
+1. Create **~/.gradle/gradle.properties**:
 
         # Credentials to resolve ToolTwist artifacts
         TOOLTWIST_ARTIFACTORY_CONTEXTURL=http\://repo.tooltwist.com/artifactory/
@@ -71,7 +85,8 @@ Phil 5th August 2014 - This page is work in progress.
         # PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE PRIVATE
 
 
-1. Switch from jog4j to slf4j
+1. Switch from jog4j to **slf4j**
+
   The best way to do this is to change the build.gradle, import into Eclipse, and then rectify the compile errors from the Logger class is no longer being defined.
 
         [remove to build.gradle]
@@ -93,7 +108,7 @@ Phil 5th August 2014 - This page is work in progress.
         import org.slf4j.Logger;
         import org.slf4j.LoggerFactory;
         ...
-        private static final Logger logger = LoggerFactory.getLogger(BlogAdminBlogDetailsProductionHelper.class);
+        private static final Logger logger = LoggerFactory.getLogger(MyThing.class);
 
 #### Step 4 - Pushing to repo.tooltwist.com.
 
