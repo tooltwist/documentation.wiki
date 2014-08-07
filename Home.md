@@ -22,7 +22,7 @@
 [[Mustache Containers]]  
 [[Mustache Pages]]  
 [[Standard Directories]] (July 2013)    
-
+[Improving DB calls by using PreparedStatement](https://github.com/tooltwist/documentation/wiki/Improving-DB-calls-by-using-PreparedStatement)
 
 ## Testing
 [[Testing Overview]]  
