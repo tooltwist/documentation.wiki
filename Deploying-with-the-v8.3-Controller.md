@@ -6,6 +6,8 @@ Phil 5th August 2014 - This page is work in progress.
 
 1. Create **build.gradle**
 
+  [[Example build.gradle]]  
+
 1. Define dependencies.
 
 1. Upload dependencies to Eclipse.
