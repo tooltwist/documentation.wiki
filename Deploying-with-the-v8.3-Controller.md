@@ -4,8 +4,24 @@ Phil 5th August 2014 - This page is work in progress.
 
 #### Step 2 - Check the extension projects
 
-1. Must NOT define a web.xml, but usually should define a web-fragment.xml.
-ZZZZ
+1. Must NOT define a web.xml, but usually should define a **web-fragment.xml**.
+
+        <?xml version="1.0" encoding="UTF-8"?>
+        <web-fragment id="WebFragment_ID" version="3.0" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-fragment_3_0.xsd">
+        <display-name>skyportal</display-name>
+         <name>skyportal</name>
+
+
+                <servlet>
+                        <servlet-name>tooltwist.skypepi.servlet.CourseNavigatorServlet</servlet-name>
+                        <servlet-class>tooltwist.skypepi.servlet.CourseNavigatorServlet</servlet-class>
+                </servlet>
+                <servlet-mapping>
+                        <servlet-name>tooltwist.skypepi.servlet.CourseNavigatorServlet</servlet-name>
+                        <url-pattern>/servlet/tooltwist.skypepi.servlet.CourseNavigatorServlet</url-pattern>
+                </servlet-mapping>
+        </web-fragment>
+
 
 1. Check for interceptors that may stop the Designer from working.
 ZZZZZ
@@ -127,4 +143,3 @@ ZZZZZ
 #### Step 6 - Deploying with standalone controller (skip this for now).
 
 #### Step 7 - Deploying with full Controller.
-
