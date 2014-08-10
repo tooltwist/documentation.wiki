@@ -25,6 +25,12 @@ Phil 5th August 2014 - This page is work in progress.
 
 
 1. Check for interceptors that may stop the Designer from working.
+
+        <interceptor>
+                <class>tooltwist.skypepi.interceptor.LoginInterceptor</class>
+                <enabled>false</enabled>
+        </interceptor>
+
 ZZZZZ
 
 #### Step 2 - Define Eclipse dependencies using build.gradle.
