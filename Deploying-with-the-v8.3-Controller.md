@@ -6,7 +6,7 @@ Phil 5th August 2014 - This page is work in progress.
 
 1. Must NOT define a web.xml, but usually should define a **web-fragment.xml**.
 
-_src/META-INF/web-fragment.xml_:
+  _src/META-INF/web-fragment.xml_:
 
         <?xml version="1.0" encoding="UTF-8"?>
         <web-fragment id="WebFragment_ID" version="3.0" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-fragment_3_0.xsd">
@@ -25,6 +25,18 @@ _src/META-INF/web-fragment.xml_:
         
         </web-fragment>
 
+  Your build.xml must contain this code to tell the JAR plugin to include the META-INF directory in the jar.
+
+        sourceSets {
+            main.compileClasspath += configurations.provided
+            test.compileClasspath += configurations.provided
+            test.runtimeClasspath += configurations.provided
+            main {
+                resources {
+                    srcDir 'src'
+                }
+            }
+        }
 
 1. Check for interceptors that may stop the Designer from working.
 
