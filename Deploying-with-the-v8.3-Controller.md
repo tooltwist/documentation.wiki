@@ -56,7 +56,7 @@ Phil 5th August 2014 - This page is work in progress.
                     repositories {
         			maven{
         			//url "http://repo.jfrog.org/artifactory/gradle"
-        			url "http://repo.tooltwist.com/artifactory/gradle"
+        			url "http://repo.tooltwist.com/artifactory/tooltwist-all-in-one"
         			}
         		    dependencies {
         			classpath(group: 'org.jfrog.buildinfo', name: 'build-info-extractor-gradle', version: '2.0.12')
