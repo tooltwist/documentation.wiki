@@ -2,6 +2,14 @@ Phil 5th August 2014 - This page is work in progress.
 
 #### Step 1 - Get the extension projects all working in Eclipse.
 
+#### Step 2 - Check the extension projects
+
+1. Must NOT define a web.xml, but usually should define a web-fragment.xml.
+ZZZZ
+
+1. Check for interceptors that may stop the Designer from working.
+ZZZZZ
+
 #### Step 2 - Define Eclipse dependencies using build.gradle.
 
 1. Create **build.gradle**
