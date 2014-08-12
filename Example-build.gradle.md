@@ -59,7 +59,7 @@
 
         // Logging using slf4j  
         compile group: 'ch.qos.logback', name: 'logback-core', version: '0.9.30'  
-        compile group: 'ch.qos.logback', name: 'logback-classic', version: '0.9.30'  
+        compile group: 'ch.qos.logback', name: 'logback-classic', version:'0.9.30'  
         compile group: 'org.slf4j', name: 'slf4j-api', version: '1.6.2'       
       
     	// This jar contains stubs used only while compiling. At runtime the  
@@ -71,19 +71,15 @@
     }  
       
       
-    /**************************************************************************************************  
+    /***************************************************************************  
      *  
      *	NOTE: Standard code from here on down.  
      *  
-     *	Values defined in ../gradle.properties:  
-     *		PUNDIT_GROUP, PUNDIT_SOURCE_COMPATIBILITY, PUNDIT_VERSION, PUNDIT_REPO  
-     *  
-     *	Values defined in ~/.gradle/gradle.properties:  
-     *		artifactory_user, artifactory_password, artifactory_repo  
+     *	(Properties are defined in ~/.gradle/gradle.properties)
      */  
-    group = PUNDIT_GROUP  
-    version = PUNDIT_VERSION  
-    sourceCompatibility = PUNDIT_SOURCE_COMPATIBILITY  
+    group = MYPROJECT_GROUP  
+    version = MYPROJECT_VERSION  
+    sourceCompatibility = MYPROJECT_SOURCE_COMPATIBILITY  
       
       
       
@@ -177,7 +173,7 @@
         }  
     }  
       
-    /****************************************************************************  
+    /***************************************************************************  
      *  
      *      Copy various resources into the jar file or into separate zip files.  
      */  
