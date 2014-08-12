@@ -10,7 +10,7 @@ If the scripts are missing, ask the owner of the extension project to run `gradl
 #### Artifactory
 We normally use Github to store the source code for our projects. However we don't always want to build from source, and we don't always want to make source available, so we store JAR files and other resources in an Artifactory repository (usually repo.tooltwist.com). This enabled faster builds and simplified release management.
 
-To access Artifactory you will need a user account, and this account will allow you to log in to http://repo.tooltwist.com. Accounts can only be added by an administrator.
+To access Artifactory you will need a user account, and this account will allow you to log in to http://repo.tooltwist.com/artifactory. Accounts can only be added by an administrator.
 
 Administrators can also create new repositories. There are two types of repositories you need to know about:
 
@@ -60,4 +60,6 @@ The VERSION number above is worth a mention. A snapshot version is used when you
 
 Production systems can only be built using _release_ (non-snapshot) versions. These have a fixed version number, such as 1.2.3.
 
+The PASSWORD value is not the actual password you use to log into Artifactory, but rather a encrypted password. To get this encrypted password, log in to Artifactory then click on you name at the top right, and your user profile will be displayed. Enter your login password in the _Current Password_ field and press _Unlock_ and the Ecrypted Password will be displayed.
 
+--
