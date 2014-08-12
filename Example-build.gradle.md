@@ -108,8 +108,8 @@
                     username = "${TOOLTWIST_ARTIFACTORY_USER}"  
                     password = "${TOOLTWIST_ARTIFACTORY_PASSWORD}"  
                 }  
-    	}  
-    	mavenCentral()  
+            }  
+            mavenCentral()  
         }  
         dependencies {  
             classpath(group: 'org.jfrog.buildinfo', name: 'build-info-extractor-gradle', version: '2.0.9')  
@@ -119,34 +119,34 @@
       
       
     /*    
-     *	Tell the artifactory plugin where to find jars when building, and where to  
-     *	publish them.    
+     *	Tell the artifactory plugin where to find jars when building, and  
+     *	where to publish them.    
      *  
-     *	See https://www.jfrog.com/confluence/display/RTF/Gradle+Artifactory+Plugin    
+     *	https://www.jfrog.com/confluence/display/RTF/Gradle+Artifactory+Plugin  
      */    
     project.ext.isSnapshot = version.endsWith("-SNAPSHOT")  
     artifactory {  
         publish {  
             repository {  
-    	    contextUrl = "${PUNDIT_PUBLISH_ARTIFACTORY_CONTEXTURL}"  
-    	    repoKey = isSnapshot ? "${PUNDIT_PUBLISH_SNAPSHOT_REPO}" : "${PUNDIT_PUBLISH_RELEASE_REPO}"  
-                username = "${PUNDIT_PUBLISH_USER}"  
-                password = "${PUNDIT_PUBLISH_PASSWORD}"  
-                maven = true  
-    	    ivy {   
-    	      ivyLayout = '[organization]/[module]/ivy-[revision].xml'   
-    	      artifactLayout = '[organization]/[module]/[revision]/[module]-[revision](-[classifier]).[ext]'   
-    	      mavenCompatible = true  
-    	    }   
+    	        contextUrl = "${PUNDIT_PUBLISH_ARTIFACTORY_CONTEXTURL}"  
+    	        repoKey = isSnapshot ? "${PUNDIT_PUBLISH_SNAPSHOT_REPO}" : "${PUNDIT_PUBLISH_RELEASE_REPO}"  
+    	        username = "${PUNDIT_PUBLISH_USER}"  
+    	        password = "${PUNDIT_PUBLISH_PASSWORD}"  
+    	        maven = true  
+    	        ivy {   
+    	          ivyLayout = '[organization]/[module]/ivy-[revision].xml'   
+    	          artifactLayout = '[organization]/[module]/[revision]/[module]-[revision](-[classifier]).[ext]'   
+    	          mavenCompatible = true  
+    	        }   
             }  
-    	defaults {  
-    	    publishConfigs('archives', 'published')  
-    	    properties = ['build.status': "$it.project.status".toString()]  
-    	}  
+    	    defaults {  
+    	        publishConfigs('archives', 'published')  
+    	        properties = ['build.status': "$it.project.status".toString()]  
+    	    }  
         }  
         resolve {  
             repository {  
-    	    contextUrl = "${RESOLVE_ARTIFACTORY_CONTEXTURL}"  
+    	        contextUrl = "${RESOLVE_ARTIFACTORY_CONTEXTURL}"  
                 repoKey = "${RESOLVE_ARTIFACTORY_REPO}"  
                 username = "${RESOLVE_ARTIFACTORY_USER}"  
                 password = "${RESOLVE_ARTIFACTORY_PASSWORD}"  
@@ -160,12 +160,12 @@
     }  
       
     /*  
-     *      If we're reconfiguring Eclipse, take the opportunity to fix the  
+     *  If we're reconfiguring Eclipse, take the opportunity to fix the  
      *	occasional problem where 'Deployment Assembly' is missing from the  
      *	properties dialog, preventing dependency jars from being added to  
      *	the War and Tomcat classpath.  
      *  
-     *      http://forums.gradle.org/gradle/topics/my_war_in_eclipse_doesnt_see_jars_in_other_projects  
+     *  http://forums.gradle.org/gradle/topics/my_war_in_eclipse_doesnt_see_jars_in_other_projects  
      */  
     eclipse {  
         project {  
