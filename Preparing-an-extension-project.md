@@ -1,18 +1,49 @@
-
 Extension projects should be converted one at a time, in order of their dependencies. If A depends upon B, then B should be converted first.
 
 If possible, make sure that the extension project compiles properly in Eclipse before starting.
+
+Make sure you have all changes committed to git, and create a new branch for the conversion.
+
+        $ git checkout -b v8.3-convert
 
 #### Build.gradle
 Create ___build.gradle___ in the root directory of you extension project.
 
 [[Example build.gradle]]  
 
-This file is almost identical for all extension projects.
+This file is almost identical for all extension projects. In mist cases only the dependencies need to be changed.
+
+#### Gradle Wrapper
+If the project does not already have `gradlew` and `gradlew.bat` scripts in it's root directory, create them with these commands and save them to git.
+
+        $ gradle wrapper
+        $ git add gradle gradlew gradlew.bat
+        $ git commit -m "[CONFIG] Add Gradle wrapper"
+
+#### Dependencies
+In Eclipse take note of the 3rd party jars used by the project. We won't be using a 3rdPartyJars project or WEB-INF/lib from this point on. Rather these dependencies should be defined in build.gradle, and will be loaded back up into Eclipse.
+
+It's a good idea to take a screen shot of the Build Path libraries in Eclipse, for later reference.
+
+Update the dependencies section of build.gradle, then load the dependencies into Eclipse:
+
+        $ gw eC eclipse              (gradlew eclipseClean eclipse)
+
+In Eclipse:
+
+1. refresh the project
+1. In the project properties dialog, check the Source tab for dependencies, or overlap between src and src/main/java.
+1. Remove any projects from the _Projects_ tab.
+1. Check the Libraries tab contains a valid libraries for JRE System and Apache Tomcat.
+1. Clean the project (Project->Clean).
+1. If you have too many JSP errors, disable JSP Syntax Validation for the project. This can be done from the project Properties dialog, on the Validations pane. There was a bug here that caused Eclipse to hang. To prevent it, click on the _JSP Syntax Validator_ line first, before un-selecting the checkboxes.
 
 
 
 
+
+
+---
 #### Step 2 - Check the extension projects
 
 1. Must NOT define a web.xml, but usually should define a **web-fragment.xml**.
