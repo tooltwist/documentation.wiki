@@ -98,9 +98,12 @@ Once your project compiles without errors in Eclipse and also from the command l
 
         $ gw aP                    (gradlew artifactoryPublish)
 
+
+
+
 ## Other Considerations 
 
-#### web.xml
+#### Create web-fragment.xml
 An extension project MUST NOT define a web.xml, but usually should define a **web-fragment.xml**.
 
 This file can contain the servlet definitions specific to this extension project, but not the standard ToolTwist servlets, etc which will be defined elsewhere. The definitions of all the extension projects are merged at the time the server is started.
@@ -139,7 +142,9 @@ Below is an example web-fragment.xml:
             }
         }
 
-#### Interceptors
+
+
+#### Disabling Interceptors
 Check for interceptors that may stop the Designer from working (_config/interceptors/interceptor.*.xml_). If you find any, you can temporarily disable them with the _enabled_ tag:
 
         <interceptor>
@@ -149,9 +154,9 @@ Check for interceptors that may stop the Designer from working (_config/intercep
 
 Don't forget to change them back once you work out what the problem is.
 
-#### Step 2 - Define Eclipse dependencies using build.gradle.
 
-#### init.gradle
+
+#### Create init.gradle
 ___Not sure if this is required___ (Phil August 2014)
 
 Create either **./init.gradle** or **~/.gradle/init.gradle**:
@@ -174,7 +179,7 @@ Create either **./init.gradle** or **~/.gradle/init.gradle**:
 
 
 
-#### Log4j
+#### Switching to slf4j
 Part of the migration to ToolTwist v8.3 involves switching from log4j to **slf4j**.
 
 If this hasn't been done already, the best way to do this is to change the build.gradle, import into Eclipse, and then rectify the compile errors from the Logger class is no longer being defined.
@@ -195,5 +200,30 @@ If this hasn't been done already, the best way to do this is to change the build
         import org.slf4j.LoggerFactory;
         ...
         private static final Logger logger = LoggerFactory.getLogger(MyThing.class);
+
+#### API changes
+One change in the migration to v8.3... the following is no longer defined:
+
+        Navpoint np = WbdCache.findNavPoint(linkNavpoint, false);
+
+This should now be replaced with:
+
+        Navpoint np = generator.getProject().findNavPoint(linkNavpoint, false);
+
+or
+
+        Navpoint np = WbdCache.findNavPointInAnyLoadedProject(linkNavpoint, false);
+
+The second of these should normally be avoided, as it can find navpoints external to the current webdesign project.
+
+
+## Useful Commands
+
+        g clean             (flush all build artifacts, forcing the next build to start from scratch)  
+        g jar
+	g cleanEclipse (g cE)
+	g eclipse
+	g artifactoryPublish (g aP)
+
 
 --
