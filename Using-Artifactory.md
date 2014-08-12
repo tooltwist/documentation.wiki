@@ -1,3 +1,6 @@
+**NOTE: This page is now obsolete. See [[Deploying with the v8.3 Controller]] and related pages.**
+
+
 ## What is Artifactory?
 Artifactory is a place to store the JAR files for a project, for ToolTwist, and for the many open source libraries we use. It provides several roles:
 
