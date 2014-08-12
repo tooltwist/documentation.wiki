@@ -30,41 +30,32 @@
      *	This section contains you project dependencies.  
      */  
     dependencies {  
-    	/* Dependencies if you have ToolTwist source code installed.  
-    	compile project(':xdata')  
-    	*/  
-    	/* ToolTwist Dependencies  
-    	*/  
+    	// ToolTwist Dependencies  
     	compile 'com.tooltwist:ttWbd:8.3.3-SNAPSHOT'    
-      
+
     	// Hack - extras, to ensure they end up in ttsvr  
     	compile 'com.tooltwist:ttStd:8.3.2'    
     	compile 'com.tooltwist:ttsec-standaloneDesigner:8.3.2'    
-      
-    /*  
-    	//Dependencies  
-    	compile group: 'org.xhtmlrenderer', name: 'core-renderer', version: 'R8pre2'  
-    	compile group: 'net.sf.ehcache', name: 'ehcache-core', version: '2.6.0'  
-    	  
-    	compile group: 'javax.xml', name: 'jaxrpc', version: '1.1'  
+
+
+    	/* Dependency on another project of mine */
+    	compile 'com.tooltwist:myOtherProject:1.2.3-SNAPSHOT'    
+
+    	/* Dependency if you have source code installed.  
+    	compile project(':myOtherProject')  
+    	*/  
+
+        /*  
+         *  Insert your dependencies here.  
+         */  
+    	// Equivalent definitions (examples only - replace these with your own)  
+    	compile 'org.apache.axis2:axis2:1.5.4'  
     	compile group: 'org.apache.axis2', name: 'axis2', version: '1.5.4'  
-    	compile group: 'commons-discovery', name: 'commons-discovery', version: '0.2'  
-    	compile group: 'com.sun.xml.ws', name: 'webservices-rt', version: '2.1-b16'  
-    	compile group: 'com.sun.jersey', name: 'jersey-core', version: '1.18.1'  
-    	compile group: 'com.sun.jersey', name: 'jersey-server', version: '1.4'   
-      
-    	// json (ugly stuff)  
-    	compile 'net.sf.json-lib:json-lib:2.4:jdk15'  
-    	compile group: 'org.json', name: 'json', version: '20140107'  
-    	compile group: 'com.googlecode.json-simple', name: 'json-simple', version: '1.1.1'  
-    	  
-    	compile group: 'org.antlr', name: 'stringtemplate', version: '3.2'  
-    	compile group: 'net.sourceforge.htmlcleaner', name: 'htmlcleaner', version: '2.8'  
-    	compile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.2'  
-    	compile group: 'net.sf.ezmorph', name: 'ezmorph', version: '1.0.6'  
-    	compile group: 'org.jsoup', name: 'jsoup', version: '1.7.3'  
-    	compile group: 'log4j', name: 'log4j', version: '1.2.16'  
-    */  
+
+        // Logging using slf4j  
+        compile group: 'ch.qos.logback', name: 'logback-core', version: '0.9.30'  
+        compile group: 'ch.qos.logback', name: 'logback-classic', version: '0.9.30'  
+        compile group: 'org.slf4j', name: 'slf4j-api', version: '1.6.2'       
       
     	// This jar contains stubs used only while compiling. At runtime the  
     	// web server (e.g. Tomcat) provides the real implementation of the API.  
