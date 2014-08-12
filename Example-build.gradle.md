@@ -45,12 +45,17 @@
     	compile project(':myOtherProject')  
     	*/  
 
-        /*  
+        /*
          *  Insert your dependencies here.  
-         */  
+         *                |
+         *                |
+         *                V
+         */
+        //vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv  
     	// Equivalent definitions (examples only - replace these with your own)  
     	compile 'org.apache.axis2:axis2:1.5.4'  
     	compile group: 'org.apache.axis2', name: 'axis2', version: '1.5.4'  
+        //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
         // Logging using slf4j  
         compile group: 'ch.qos.logback', name: 'logback-core', version: '0.9.30'  
