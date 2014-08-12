@@ -219,11 +219,11 @@ The second of these should normally be avoided, as it can find navpoints externa
 
 ## Useful Commands
 
-        g clean             (flush all build artifacts, forcing the next build to start from scratch)  
+        g clean
         g jar
-	g cleanEclipse (g cE)
-	g eclipse
-	g artifactoryPublish (g aP)
+        g cleanEclipse (g cE)
+        g eclipse
+        g artifactoryPublish (g aP)
 
 
 --
