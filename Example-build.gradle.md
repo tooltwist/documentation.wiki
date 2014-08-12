@@ -12,7 +12,7 @@
      *	used for compiling but is not carried forward as a dependency  
      *	through into production.    
      *  
-     *	http://blog.codeaholics.org/2012/emulating-mavens-provided-scope-in-gradle    
+     *	http://blog.codeaholics.org/2012/emulating-mavens-provided-scope-in-gradle  
      */    
     configurations {  
     	provided  
