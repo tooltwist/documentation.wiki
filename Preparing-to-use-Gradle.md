@@ -7,6 +7,14 @@ The scripts are named `gradlew` for Unix systems, and `gradlew.bat` for Windows.
 
 If the scripts are missing, ask the owner of the extension project to run `gradle wrapper` in the root directory of the project, and to check the new script files into Github.
 
+#### Shortcuts
+If you haven't already done so, create a file named ~/._yourname_\_rc:
+
+        function g { gradle "$@" ; }
+        function gw { ./gradlew "$@" ; }
+
+These functions will allow you to run simple commands like `gw aP`, which is equivalent to `gradlew artifactoryPublish`. Note that gradle allows task names with camel-case to be abbreviated. For example, if you had tasks named eatChocolate and iLikeIcecream, they could be abbreviated to eC and iLI.
+
 #### Artifactory
 We normally use Github to store the source code for our projects. However we don't always want to build from source, and we don't always want to make source available, so we store JAR files and other resources in an Artifactory repository (usually repo.tooltwist.com). This enabled faster builds and simplified release management.
 
