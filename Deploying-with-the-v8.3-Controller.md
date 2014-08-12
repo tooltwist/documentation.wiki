@@ -2,6 +2,19 @@ Phil 5th August 2014 - This page is work in progress.
 
 #### Step 1 - Get the extension projects all working in Eclipse.
 
+[[Preparing to use Gradle]]  
+
+[[Preparing an extension project]]  
+
+[[Preparing a web design project]]  
+
+[[Running the Standalone Designer]]  
+
+[[Running the Standalone Controller]]  
+
+[[Using the full Controller]]  
+
+
 #### Step 2 - Check the extension projects
 
 1. Must NOT define a web.xml, but usually should define a **web-fragment.xml**.
