@@ -24,7 +24,7 @@ ___TIP: Sometimes it's easier to ignore this step, and then make these changes i
 
         {
                 "tooltwist": "com.tooltwist:tooltwist:8.3.3-SNAPSHOT",
-        	"ttWbd": "com.tooltwist:ttWbd:8.3.3-SNAPSHOT",
+                "ttWbd": "com.tooltwist:ttWbd:8.3.3-SNAPSHOT",
                 "ttStd": {
         			"type": "extension",
         			"location": "repo",
