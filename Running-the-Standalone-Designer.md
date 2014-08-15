@@ -5,25 +5,44 @@ The standalone Designer can be run from any location, with minimal setup.
 Before starting, you should have Java, Nodejs, Ruby 2.0 and ImageMagick installed on your machine.
 
 #### Installing Tooltwist-cli
-ZZZZ
+
+        sudo npm install -g tooltwist
 
 #### Running the demo project
 To start, go to a convenient directory (e.g. ~/Development) and initialize tooltwist. This will create a project named _myProject_ to contain all the files related to the Designer. By default it will run the Designer to edit the _ttdemo_ demonstration project.
 
-        $ tooltwist init myProject
+        $ mkdir someDirectory
+        $ cd someDirectory
+        $ tooltwist init
         ...
         $ cd myProject
         $ tooltwist
         ...
-        Started Tomcat Server
+        --------------------------------------------------------------------------
+              MODE: designer
+        REPOSITORY: https://github.com/twistresources/pundit-webdesign.git
+            BRANCH: development
+        --------------------------------------------------------------------------
+        ...
+          >>>>>>>>>>>>>>>>>> Tooltwist Startup Commencing <<<<<<<<<<<<<<<<<<
+          >>>>>>   ...
+          >>>>>>>>>>>>>>>>>> Tooltwist Startup Finished <<<<<<<<<<<<<<<<<<<<<
+          Started Tomcat Server
           The Server is running at http://localhost:8080/ttsvr
-          
-          Default log file is /private/tmp/pundit-3/tooltwist/tooltwist.log
+          (Server can be stopped with Control-C)
         
         
         
-        			 THE SERVER IS NOW RUNNING.
+        		     THE SERVER IS NOW RUNNING.
         
+        		  http://localhost:8080/ttsvr/login
+        
+        
+        
+          Default log file is /private/tmp/,9/.tooltwist/tooltwist.log
+
+
+
 
 You can now open your browser at _http://localhost:8080/ttsvr/login_ to edit your web design.
 
