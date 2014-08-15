@@ -53,7 +53,7 @@ To edit your own web design project in the standalone Designer, edit tooltwist.j
         	"mode" : "designer",
         	"webdesign" : {
         		"name" : "ttdemo",
-        		"repo" : "git://www.github.com/tooltwist/ttdemo.git",   <--- Change this
+        		"repo" : "git://www.github.com/tooltwist/ttdemo.git",   <---
         		"branch" : "master"
         	},
         	...
