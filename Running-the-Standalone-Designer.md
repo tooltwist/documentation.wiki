@@ -89,11 +89,4 @@ If you encounter problems with Gradle (for example missing dependencies) you can
 
 A few tips for debugging Gradle builds can be found [here](Preparing-an-extension-project#build-from-the-command-line).
 
-#### Overriding config files
-The tooltwist` command uses templates to generate the application and server config files. The default templates can be overridden by placing them in a directory named _tooltwist.templates_.
-
-For example _tooltwist.templates/template.build.gradle_.
-
-For a list of templates, and a copy of the default templates, contact Phil Callender.
-
 --
