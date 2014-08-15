@@ -44,9 +44,7 @@ To start, go to a convenient directory (e.g. ~/Development) and initialize toolt
 
 
 
-You can now open your browser at _http://localhost:8080/ttsvr/login_ to edit your web design.
-
-The first time you enter the Designer you will need to generate images, using _Misc->Generate Images_.
+You can now open your browser at _http://localhost:8080/ttsvr/login_ to edit your web design. The first time you enter the Designer you will need to generate images, using _Misc->Generate Images_.
 
 #### Running the Designer on your own project
 To edit your own web design project in the standalone Designer, edit tooltwist.js and replace the webdesign repo:
@@ -64,6 +62,14 @@ To edit your own web design project in the standalone Designer, edit tooltwist.j
 Note, August 2014: The branch field is not currently used. See the workaround below.
 
 Run the `tooltwist` command again, wait for the server to start and log in. Your project should be accessible by clicking on the project name.
+
+
+#### Changing config files
+The config files are all generated from templates, which may be overridden. To do so, first run this command:
+
+        $ tooltwist example-templates
+
+This will create a directory named _tooltwist.templates_ containing example templates. To override a template, remove the ".example" suffix from a file and make any changes you require. The relevant config file will be updated next time you run `tooltwist`.
 
 
 #### Problems in the Webdesign project
