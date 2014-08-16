@@ -1,5 +1,8 @@
 In v8.3 of ToolTwist, to Controller functionality has a major change.
 
+
+Phil August 2014: This needs updating
+
 Previously the Controller pulled source from git and compiled it from scratch using Ant scripts.
 
 In v8.3 the Controller uses [Gradle](http://www.gradle.org/) to build and run the server, and then [Grunt](http://gruntjs.com/) to post-process the website files before transferring them to the remote server. This is all initiated using the `tooltwist` command line tool.
