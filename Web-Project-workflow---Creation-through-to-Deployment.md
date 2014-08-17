@@ -17,11 +17,12 @@ Install the Standalone Designer:
 Test it with the demo project:
 
     # cd /tmp
-    # tooltwist -r https://github.com/tooltwist/ttdemo.git
+    # tooltwist init
+    # tooltwist
 
-This will check the various projects out of github and repositories, then build and run the ToolTwist Designer. You can run the Designer in your browser at `http://localhost:8080/ttsvr/login`.
+This will check the webdesign project for ttdemo out of Github, then build and run the ToolTwist Designer. You can run the Designer in your browser at `http://localhost:8080/ttsvr/login`.
 
-First time you log in the images will be missing. They can be created using the menu option ___misc->Generate Images___. If this doesn't work then you probably don't have _Imagemagick_ installed on your machine properly.
+First time you log in the images will be missing. They can be created using the menu option ___misc->Generate Images___.
 
 Once you finish, stop the Designer server using Ctrl-C.
 
