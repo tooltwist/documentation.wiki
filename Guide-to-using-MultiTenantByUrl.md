@@ -1,4 +1,3 @@
-
 This page explains how to use URLs to define multi-tenants on a website. To do multi-tenanting based on the website domain, or to get a background of the concepts used on this page, see [[Guide to using MultiTenantInterceptor]].
 
 ### Example URLS
@@ -27,7 +26,7 @@ After the incoming filter (MultiTenantByUrlIncomingFilter) the URL will be
 At the same time, the filter will save "china" as the _selector_ in a request attribute, for later use.
 (The URL above is passed to the `forward` method within the servlet engine, so it does not require the webapp prefix.
 
-If the URL refers to a navpoint, the interceptor will be called. Based on the selector saved by the filter, it will redirect to the appropriate navpoint within the application. See ZZZ for details on the configuration.
+If the URL refers to a navpoint, the interceptor will be called. Based on the selector saved by the filter, it will redirect to the appropriate navpoint within the application. See the [[Guide to using MultiTenantInterceptor]] page for details on the configuration.
 
 When a response is returned by the server, the outgoing filter (MultiTenantByUrlOutgoingFilter) will replace every instance of /ttsvr/ with the string in the original URL. For example, /ttsvr/china/portal/.
 
@@ -129,9 +128,10 @@ The sites are defined in _site-conf/conf/multiTenantByUrl.xml_.  This file is id
                 </site>
         </config>
 
+#### Availability
+This functionality is available from ttWbd:8.3.3-SNAPSHOT onwards.
 
 --
-
 
 
 
