@@ -1,5 +1,7 @@
 This guide is used to configure ToolTwist's interceptor for multi-tenant websites. This interceptor provides generic functionality that will handle most multi-tenanting requirements, however a custom interceptor can also be written to handle more application-specific requirements. In any case, this document will provide a useful understanding of the concepts involved.
 
+Note: This interceptor provides multi-tenantin where the domain name defined the tenant. For example http://phil.tooltwist.com/... If you wish to use the URL to switch between tenants, such as http://.../phil/portal/x, then see [[Guide to using MultiTenantByUrl]].
+
 ## What is “Multi-tenanting?”
 
 A multi-tenant website is where a single web server instance is supporting multiple websites. Multiple domains are all directed to the same web server, and the web server uses this domain name to determine what should be displayed.
