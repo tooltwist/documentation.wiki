@@ -12,6 +12,10 @@ Step 6 - [[Using the full Controller]]
 
 --
 
+## Setting up the remote server
+
 [[Preparing a Server]]  
+
+[[Automatically instantiating Server Instances]]  
 
 --
