@@ -10,6 +10,8 @@ This is as simple as moving to the launchpad directory and running:
 
         $ tooltwist init controller
 
+Edit the generated _tooltwist.js_ as required.
+
 A job for Hudson can be created in the traditional manner, but before running it change the command to change to the launchpad directory and simply run the command `tooltwist`.
 
 --
