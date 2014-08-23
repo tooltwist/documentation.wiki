@@ -12,4 +12,6 @@ Step 6 - [[Using the full Controller]]
 
 --
 
-[[Preparing a server]]  
+[[Preparing a Server]]  
+
+--
