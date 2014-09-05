@@ -13,7 +13,7 @@ In most cases the problem will involve an incorrect FIP configuration.
 
 1. The _.fip-source_ in the directory you are deploying from, and the _.fip-destination_ file must have corresponding entries. The best way to set these up is using `tooltwist init deploy`. If you aren't using the ToolTwist command line to do the deployment you'll need to set these up by hand. The _fip_ directory on the server or in [serverkit](https://github.com/tooltwist/serverkit/tree/v8.3) explains how to set up these files.
 
-***Please note: DO NOT cut and paste from 
+***Please note: DO NOT cut and paste the contents of .fip-source or .fip-destination from other machines. These files uniquely identify each machine, and using the same settings on multiple machines makes a hacker's life easy.***
 
 
 #### Configuration Errors
@@ -28,39 +28,39 @@ In most cases the problem will involve an incorrect FIP configuration.
 
   If all is well you will see an HTTP status code of ___200 OK___:
 
-    * About to connect() to 127.0.0.1 port 39393 (#0)
-    *   Trying 127.0.0.1...
-    ...
-    < HTTP/1.1 200 OK
-    ...
+        * About to connect() to 127.0.0.1 port 39393 (#0)
+        *   Trying 127.0.0.1...
+        ...
+        < HTTP/1.1 200 OK
+        ...
 
 
   An incorrect deployment directory will return a ___404 Not Found___ error:
 
-    $ curl -v 127.0.0.1:39393/status?root=/Users/slot1/WRONG_PATH
-    * About to connect() to 127.0.0.1 port 39393 (#0)
-    *   Trying 127.0.0.1...
-    ...
-    > 
-    < HTTP/1.1 404 Not Found
-    ...
+        $ curl -v 127.0.0.1:39393/status?root=/Users/slot1/WRONG_PATH
+        * About to connect() to 127.0.0.1 port 39393 (#0)
+        *   Trying 127.0.0.1...
+        ...
+        > 
+        < HTTP/1.1 404 Not Found
+        ...
 
   If the port is wrong the error should be like this:
 
-    $ curl 127.0.0.1:99999/status?root=/Users/slot1/servers
-    * About to connect() to 127.0.0.1 port 39398 (#0)
-    *   Trying 127.0.0.1...
-    ...
-    curl: (7) Failed connect to 127.0.0.1:39398; Connection refused
+        $ curl 127.0.0.1:99999/status?root=/Users/slot1/servers
+        * About to connect() to 127.0.0.1 port 39398 (#0)
+        *   Trying 127.0.0.1...
+        ...
+        curl: (7) Failed connect to 127.0.0.1:39398; Connection refused
 
 #### Connection Errors
 
 If the curl command from the previous section works when run on the remote server, but the matching command on your deploying machine fails, then something is blocking the port:
 
 
-    $ curl -v myNewServer.com:39398/status?root=/Users/slot1/server
-    ...
-    curl: (7) Failed connect to 127.0.0.1:39398; Connection refused
+        $ curl -v myNewServer.com:39398/status?root=/Users/slot1/server
+        ...
+        curl: (7) Failed connect to 127.0.0.1:39398; Connection refused
 
 There are several places this may occur, and it's not always easy to determine where.
 
@@ -83,6 +83,6 @@ On a terminal session on the deploying machine, start the port forwarding:
 
 This will open a port 9001 on the local machine that you can communicate with, as if you were connecting to port 39393 on the remote server. In tooltwist.js, set your host to `localhost` and fipPort to `9001`, and then try deploying again.
 
-If you still have problems, the -v, -vv, and -vvv options to `ssh` provide progressively more debug information.
+If you still have problems, the `-v`, `-vv`, and `-vvv` options to `ssh` provide progressively more debug information.
 
 --
