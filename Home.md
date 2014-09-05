@@ -38,6 +38,7 @@
 [[Agile Testing Quadrants]]
 
 ## Server setup
+[[Server Levels]]  
 **[Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible)**  
 [[Installing a reverse proxy using Apache]]  
 [[Installing GIT from source]]  
