@@ -46,6 +46,7 @@
 [[Automatic Deployment]]  
 [[Changing Timezones]]  
 [[Minimal Centos on VMWare]]  
+[[Debugging FIP]]  
 
 ## Designer Configuration
 [[Default Search Page]]  
