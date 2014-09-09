@@ -103,3 +103,5 @@ So, what do all these IP addresses mean?
     E - 172.17.0.2       - internal Docker  
 
 Result: cannot access the eth0 port from within the DO cloud, nor from outside. The IP addresses returned by Fleet are not usable, so we'll have to try /etcd and have each cadvisor register itself.
+
+Update: The discovery URL can provide the private IP addresses of the machines.
