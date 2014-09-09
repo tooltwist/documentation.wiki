@@ -76,7 +76,7 @@ _Note we have switched to using Gradle instead of Maven.  _
 [[Common gradle problems]]  
 
 ## Future Deployment Architecture
-This section is WIP (work in progress)
+This section is WIP (work in progress)  
 [[Overview]]  
 [[Artifactory]]  
 [[Continuous Integration]]  
@@ -85,6 +85,7 @@ This section is WIP (work in progress)
 [[CoreOS]]  
 [[Protractor]]  
 
+[[CoreOS Experimentation and Notes]]  
 
 ## Topics for v8.0
 [[Displaying snippet tabs]]  
