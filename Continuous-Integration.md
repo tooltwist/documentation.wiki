@@ -1,6 +1,6 @@
-We recently switched to using [CircleCI](http://www.circleci.com) for doing Continuous Integration.
+We recently switched to using [CircleCI](http://www.circleci.com) for doing Continuous Integration. We may change across to using [Shippable](https://www.shippable.com/) but haven't yet evaluated this service.
 
-This cloud-based service integrates closely with Github (and BitBucket?) and takes only a couple of minutes to set up. When you sign up to CircleCI you use your Github account, and this allows CircleCI to access your Github repositories.
+CircleCI is a cloud-based service that integrates closely with Github (and BitBucket?) and takes only a couple of minutes to set up. When you sign up you use your Github account, and this allows CircleCI to access your Github repositories.
 
 Once you add a repository to CircleCI, every time the repository is updated (via a Git push) the code will get pulled out into CircleCI, which will build it, run tests, and email developers of any problems.
 
@@ -29,13 +29,13 @@ ToolTwist v8.3+ extension projects can be quickly added to CircleCI:
   And also:
 
 
-        // Note that tests only get run when the code changes
-        test {
-            testLogging {
-                // Show that tests are run in the command-line output
-                events "passed", "skipped", "failed"
-            }
-        }
+      // Note that tests only get run when the code changes
+      test {
+          testLogging {
+              // Show that tests are run in the command-line output
+              events "passed", "skipped", "failed"
+          }
+      }
 
 #### Credentials
 All credentials for accessing Artifactory, except for username and password, should be defined in a `gradle.properties` file in the project directory. These other variables should be defined in `~/.gradle/gradle.properties`. This separation prevents the credentials from becoming visible in the public Github repository.
