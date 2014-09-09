@@ -4,7 +4,7 @@ This cloud-based service integrates closely with Github (and BitBucket?) and tak
 
 Once you add a repository to CircleCI, every time the repository is updated (via a Git push) the code will get pulled out into CircleCI, which will build it, run tests, and email developers of any problems.
 
-Projects/Repositories can be added to CircleCI by selecting the ___Add Project__ menu option on the left.
+Projects/Repositories can be added to CircleCI by selecting the ___Add Project___ menu option on the left.
 
 ## Deploying extension projects
 ToolTwist v8.3+ extension projects can be quickly added to CircleCI:
@@ -16,23 +16,26 @@ ToolTwist v8.3+ extension projects can be quickly added to CircleCI:
 
 1. Some examples for build.gradle in this wiki might need to be corrected. Check you have the following definitions:
 
-    buildscript {
-        repositories {
-            maven { url 'http://jcenter.bintray.com' }
-        }
-        dependencies {
-            classpath(group: 'org.jfrog.buildinfo', name: 'build-info-extractor-gradle', version: '2.0.9')
-        }
-    }
+        buildscript {
+            repositories {
+                maven { url 'http://jcenter.bintray.com' }
+            }
+            dependencies {
+                classpath(group: 'org.jfrog.buildinfo', name: 'build-info-extractor-gradle', version: '2.0.9')
+            }
+        }  
 
 
-    // Note that tests only get run when the code changes
-    test {
-        testLogging {
-            // Show that tests are run in the command-line output
-            events "passed", "skipped", "failed"
+  And also:
+
+
+        // Note that tests only get run when the code changes
+        test {
+            testLogging {
+                // Show that tests are run in the command-line output
+                events "passed", "skipped", "failed"
+            }
         }
-    }
 
 #### Credentials
 All credentials for accessing Artifactory, except for username and password, should be defined in a `gradle.properties` file in the project directory. These other variables should be defined in `~/.gradle/gradle.properties`. This separation prevents the credentials from becoming visible in the public Github repository.
