@@ -72,9 +72,22 @@ Any time anyone pushes changes to Github, the project will build.
 
 Emails will be sent to users when the build fails, and the results of JUnit tests can be viewed under the _Build Artifacts_ section of the build report.
 
+If the build succeeds, the extension project will be published as a snapshot to Artifactory, where it can be included in all developer's projects.
+
+
+#### Debugging Builds
 If the build does not work correctly, it can be debugged by pressing `& enable SSH` at the top right. This will start the build and pause before shutting down the session. It will display a command that can be used to SSH into the server and run the build manually.
 
+## Building Webdesign Projects
+This is still work in progress:
+- user pushes to github
+- CircleCI runs ToolTwist CLI to build the application into a Docker container.
+- Protractor/Selenium is used to test the application.
+- If tests pass the Docker container is pushed to Dockerhub.
 
-#### Links
 
-Maybe this helps: http://eugenedvorkin.com/continuous-delivery-pipeline-with-jenkins-gradle-and-artifactory-part-1-commit-stage/  
+
+## Links
+
+Maybe not relevant...  
+http://eugenedvorkin.com/continuous-delivery-pipeline-with-jenkins-gradle-and-artifactory-part-1-commit-stage/  
