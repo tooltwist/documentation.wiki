@@ -1,6 +1,5 @@
 
 
-
 #### cAdvisor
 This tool is great for monitoring the performance (CPU, memory, network) of Docker containers.
 
@@ -33,7 +32,13 @@ This is enabled by setting extra parameters to the CoreOS config (fleet.socket).
         - name: fleet.service
           command: start
 
-This allows fleet to be accessed via http://<hosturl>:7070/ZZZZZ
+This allows fleet to be accessed via http://<hosturl>:7070/v1-alpha/machines
+
+        {"machines":[
+            {"id":"0277bc7109c84589be8bdf3ce58ba01d","primaryIP":"169.254.30.228"},
+            {"id":"dc7d6423c97843d29b704911f187d18c","primaryIP":"169.254.156.94"},
+            {"id":"f3f94fdeb45040cbb0c513d1fe694301","primaryIP":"169.254.13.134"}
+        ]}
 
 Strangely, this command returned details about all the servers in the coreOS cluster, with IP addresses unrelated to the private or public IP addresses of the DigitalOcean servers on which they were running.
 
