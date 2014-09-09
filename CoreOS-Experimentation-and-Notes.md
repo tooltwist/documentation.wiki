@@ -86,19 +86,20 @@ Within a Docker Container:
 Ping tests from with CoreOS:
 
 
-Who can ping these addresses?
-A - 169.254.156.94   - same CoreOS - Docker container - Destination Host Unreachable - 
-B - 128.199.190.70   - same CoreOS - Docker container - other CoreOS
-C - 10.130.207.238   - same CoreOS - Docker container - other CoreOS
-D - 172.17.42.1      - same CoreOS - Docker container - other CoreOS
-E - 172.17.0.2       - not CoreOS - Destination Host Unreachable - not other CoreOS
+Who can ping these addresses?  
 
+    A - 169.254.156.94   - same CoreOS - Docker container - Destination Host Unreachable - 
+    B - 128.199.190.70   - same CoreOS - Docker container - other CoreOS  
+    C - 10.130.207.238   - same CoreOS - Docker container - other CoreOS  
+    D - 172.17.42.1      - same CoreOS - Docker container - other CoreOS  
+    E - 172.17.0.2       - not CoreOS - Destination Host Unreachable - not other CoreOS  
+      
+So, what do all these IP addresses mean?  
 
-So, what do all these IP addresses mean?
-A - 169.254.156.94   - [eth0] some other IP, perhaps mapped via DO's load balancer to the public IP
-B - 128.199.190.70   - official DO public IP
-C - 10.130.207.238   - [eth1] official DO private IP
-D - 172.17.42.1      - internal Docker
-E - 172.17.0.2       - internal Docker
+    A - 169.254.156.94   - [eth0] some other IP, perhaps mapped via DO's load balancer to the public IP  
+    B - 128.199.190.70   - official DO public IP  
+    C - 10.130.207.238   - [eth1] official DO private IP  
+    D - 172.17.42.1      - internal Docker  
+    E - 172.17.0.2       - internal Docker  
 
 Result: cannot access the eth0 port from within the DO cloud, nor from outside. The IP addresses returned by Fleet are not usable, so we'll have to try /etcd and have each cadvisor register itself.
