@@ -68,8 +68,8 @@
 [[Character Encoding Issues]]  
 
 ## Maven / Gradle
-_Note we have switched to using Gradle instead of Maven.  _
-[[Adding a project to Maven Central]] (short version)    
+_Note we have switched to using Gradle instead of Maven._  
+[[Adding a project to Maven Central]] (short version)  
 [[Submitting a project to Maven Central]] (from XData project)  
 [[Setting up a private remote Maven repository]]  
 [[Building a project with Eclipse / Gradle]]  
@@ -84,7 +84,7 @@ This section is WIP (work in progress)
 [[Docker]]  
 [[CoreOS]]  
 [[Protractor]]  
-[Temporary Databases](https://github.com/twistresources/docker-mysql-phpmyadmin)  
+[Easy use of MySQL on OSX machines](https://github.com/twistresources/docker-mysql-phpmyadmin)  
 
 [[CoreOS Experimentation and Notes]]  
 
