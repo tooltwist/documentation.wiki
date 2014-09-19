@@ -1,4 +1,4 @@
-We recently switched to using [CircleCI](http://www.circleci.com) for doing Continuous Integration. We may change across to using [Shippable](https://www.shippable.com/) but haven't yet evaluated this service.
+We recently switched to using [CircleCI](http://www.circleci.com) for doing Continuous Integration. We may change over to [Shippable](https://www.shippable.com/) but haven't yet evaluated this service.
 
 CircleCI is a cloud-based service that integrates closely with Github (and BitBucket?) and takes only a couple of minutes to set up. When you sign up you use your Github account, and this allows CircleCI to access your Github repositories.
 
@@ -57,11 +57,13 @@ The second part instructs CircleCI to make JUnit test reports viewable over the 
 
 
 #### Environment variables
-The username and password properties defined as Gradle properties will not be store in Github, so need top be provided by CircleCI. Gradle has the ability to use environment variables to define properties, simply by putting a `ORG_GRADLE_PROJECT_` prefix on the name of the property. For example, a property named `TOOLTWIST_PUBLISH_ARTIFACTORY_USER` can be provided by an environment variable named `ORG_GRADLE_PROJECT_TOOLTWIST_PUBLISH_ARTIFACTORY_USER`.
+The username and password properties defined as Gradle properties will not be store in Github, so need top be provided by CircleCI. Gradle has the ability to use environment variables to define properties, simply by putting a `ORG_GRADLE_PROJECT_` prefix on the name of the property. For example, a property named `ARTIFACTORY_USER` can be provided by an environment variable named `ORG_GRADLE_PROJECT_ARTIFACTORY_USER`, similarly for `ORG_GRADLE_PROJECT_ARTIFACTORY_PASSWORD.
 
 It's unwieldy, but it works. To set properties, select a project then click on the gear icon on the top right, then select the _Environment Variable_ menu option.
 
 When Gradle runs, it rewrites a progress message after each line of output. This allow the output to scroll, with the line under the cursor always showing the current task being run. This works fine on an interactive terminal, but when the output is redirected to file it becomes unreadable because the build output becomes hidden within the progress messages repeated a hundred times.
+
+        0/1 projects > root project > 4 KB/167 KB downloaded7 KB/167 KB downloaded11 KB/167 KB downloaded5 KB/167 KB downloaded6 KB/167 KB downloaded20 KB/167 KB downloaded4 KB/167 KB downloaded8 KB/167 KB downloaded32 KB/167 KB downloaded3 KB/167 KB downloaded7 KB/167 KB downloaded41 KB/167 KB downloaded5 KB/167 KB downloaded7 KB/167 KB...
 
 To prevent this, set the following environment variable:
 
