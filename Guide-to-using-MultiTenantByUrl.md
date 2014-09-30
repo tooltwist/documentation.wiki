@@ -3,7 +3,7 @@ This page explains how to use URLs to define multi-tenants on a website. To do m
 ### Example URLS
 
 https://english-courses.britishcouncil.org/kr/portal/  
-https://english-courses.britishcouncil.org/id/portal/
+https://english-courses.britishcouncil.org/id/portal/  
 https://english-courses.britishcouncil.org/kw/portal/
 
 ### Architectural Overview
