@@ -2,9 +2,9 @@ This page explains how to use URLs to define multi-tenants on a website. To do m
 
 ### Example URLS
 
-http://mysite.com/china/portal  
-http://mysite.com/korea/portal  
-http://mysite.com/australia/portal  
+https://english-courses.britishcouncil.org/kr/portal/  
+https://english-courses.britishcouncil.org/id/portal/
+https://english-courses.britishcouncil.org/kw/portal/
 
 ### Architectural Overview
 This architecture depends upon two Servlet filters - one for the incoming request, and one for the outgoing response, and also a ToolTwist interceptor. If you wish to use URLs without /ttsvr/, then you will also need URLRewriteFilter.
