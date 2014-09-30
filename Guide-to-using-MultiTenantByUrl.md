@@ -1,7 +1,7 @@
 This page explains how to use URLs to define multi-tenants on a website. To do multi-tenanting based on the website domain, or to get a background of the concepts used on this page, see [[Guide to using MultiTenantInterceptor]].
 
 ### Example URLS
-[tes](test)
+
 https://english-courses.britishcouncil.org/kr/portal/  
 https://english-courses.britishcouncil.org/id/portal/  
 https://english-courses.britishcouncil.org/kw/portal/
