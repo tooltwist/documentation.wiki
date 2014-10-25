@@ -18,5 +18,48 @@ The following steps were used to create pages using AngularJS for the TrackMotio
           <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular.min.js"></script>
           <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular-route.min.js"></script>
 
+  - the following is a typical template:
+
+          [[^PAGE:DESIGNER_MODE]]  
+          [[PAGE:importCode]]  
+          <%  
+              //String jspName = "angularPage";  
+              //JspHelper jh = JspHelper.getJspHelper(pageContext, jspName);  
+          [[&PAGE:preFetchCode]]  
+          %>  
+                
+          <html ng-app>  
+            <head>  
+              <meta charset="utf-8">  
+              <title>[[PAGE:pageTitle]]</title>  
+              <meta name="description" content="[[PAGE:descriptionMetatag]]">  
+              <meta name="keywords" content="[[PAGE:keywordMetatag]]">  
+              <meta name="generator" content="ToolTwist" />  
+          	  
+              <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular.min.js"></script>  
+              <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular-route.min.js"></script>  
+          [[#PAGE:canonicalUrl]]  
+          	<link rel="canonical" href="[[PAGE:canonicalUrl]]">  
+          [[/PAGE:canonicalUrl]]  
+            
+          [[&PAGE:headerCode]]  
+            </head>  
+            <body>  
+          [[&PAGE:topCode]]  
+          [[/PAGE:DESIGNER_MODE]]  
+      
+              <h1>Angular Test</h1>  
+              Name:<input ng-model="name" type="text" placeholder="Enter a name"/>  
+              <br/><br/>  
+              Hello {{name}}  
+        
+          [[&PAGE:GENERATED_HTML_FOR_CHILDZ]]  
+          
+          [[^PAGE:DESIGNER_MODE]]  
+            </body>  
+          [[&PAGE:bottomCode]]  
+          </html>  
+          [[/PAGE:DESIGNER_MODE]]  
+
 
 (NOT FINISHED)
