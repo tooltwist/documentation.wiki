@@ -1,7 +1,7 @@
 (Work In Progress)
 The following steps were used to create pages using AngularJS for the TrackMotion project.
 
-#### Step 1 - Create the Page
+#### Step 1 - Create the Page Template
 1. in Eclipse, copy the `mustachePage` and `mustachePageTemplate` widgets from ttWbd and rename them `angularPage` and `angularPageWidget`.
 
 1. In `angularPage_template/0.1/conf.xml` update the label and description. Also change `linkedWidget` from _toolbox.mustachePage_ to point to your new _angularPage_ widget (e.g. guroopro_widgets.angularPage).
@@ -75,8 +75,24 @@ There are several things to note about this template:
 
 1. On the test tab, a text field should be displayed. As you enter a name the "Hello" message should have the name appended.
 
-#### Step 3 - Create a widget
+#### Step 3 - Create a Widget
 
+For this widget we'll use the Angular code from the test page.
+
+1. Create a new Mustache widget using _File->New...->Mustache Widget_. Call it `angularTest`.
+
+1. Click on the `template.mustache` tab and enter the following:
+
+        {{=<< >>=}}
+            <h1>Angular Test</h1>
+            Name:<input ng-model="name" type="text" placeholder="Enter a name"/>
+            <br/><br/>
+            Hello {{name}}
+        <<={{ }}=>>
+
+  The first and last lines are required to change the default delimiters, as {{ and }} are used by Mustache server-side. We want our delimiters to pass through to the browser.
+
+1. Place the widget on the test page created above one or more times. On the test tab, entering the name on any name field should update all the others and also all the Hello messages.
 
 
 
