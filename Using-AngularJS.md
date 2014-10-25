@@ -35,15 +35,12 @@ The following steps were used to create pages using AngularJS for the TrackMotio
               <meta name="description" content="[[PAGE:descriptionMetatag]]">  
               <meta name="keywords" content="[[PAGE:keywordMetatag]]">  
               <meta name="generator" content="ToolTwist" />  
-          	  
-              <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular.min.js"></script>  
-              <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular-route.min.js"></script>  
           [[#PAGE:canonicalUrl]]  
           	<link rel="canonical" href="[[PAGE:canonicalUrl]]">  
-          [[/PAGE:canonicalUrl]]  
-            
+          [[/PAGE:canonicalUrl]]              
           [[&PAGE:headerCode]]  
             </head>  
+            
             <body>  
           [[&PAGE:topCode]]  
           [[/PAGE:DESIGNER_MODE]]  
@@ -57,7 +54,9 @@ The following steps were used to create pages using AngularJS for the TrackMotio
           
           [[^PAGE:DESIGNER_MODE]]  
             </body>  
-          [[&PAGE:bottomCode]]  
+          [[&PAGE:bottomCode]]            	  
+            <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular.min.js"></script>  
+            <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular-route.min.js"></script>  
           </html>  
           [[/PAGE:DESIGNER_MODE]]  
 
