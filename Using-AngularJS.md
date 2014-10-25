@@ -75,7 +75,7 @@ There are several things to note about this template:
 
 1. On the test tab, a text field should be displayed. As you enter a name the "Hello" message should have the name appended.
 
-#### Step 3 - Create a Widget
+#### Step 3 - Create a Test Widget
 
 For this widget we'll use the Angular code from the test page.
 
@@ -94,6 +94,80 @@ For this widget we'll use the Angular code from the test page.
 
 1. Place the widget on the test page created above one or more times. On the test tab, entering the name on any name field should update all the others and also all the Hello messages.
 
+#### Step 4 - Create a Weather widget
+This widget will display the forecast for San Francisco.
 
+1. Create a new widget named _sfWeather_ using _File->New...->Mustache widget_.
 
-(NOT FINISHED)
+1. Enter the following for `template.mustache`:
+
+        {{=<< >>=}}
+        <div ng-app="myapp" ng-controller="WeatherCtrl" ng-cloak>
+            <h2>Weather in San Francisco</h2>
+            <weather-icon cloudiness="{{ weather.clouds }}"></weather-icon>
+            <h3>Current: {{ weather.temp.current | temp:2 }}</h3>
+            min: {{ weather.temp.min | temp }}, max: {{ weather.temp.max | temp }}
+        </div>
+        <<={{ }}=>>
+
+1. Enter the following for `jsHeader.js`:
+
+        var myapp = angular.module('myapp', []);
+        
+        myapp.factory('weatherService', function($http) {
+            return { 
+              getWeather: function() {
+                var weather = { temp: {}, clouds: null };
+                $http.jsonp('http://api.openweathermap.org/data/2.5/weather?q=san francisco,CA&units=metric&callback=JSON_CALLBACK').success(function(data) {
+                    if (data) {
+                        if (data.main) {
+                            weather.temp.current = data.main.temp;
+                            weather.temp.min = data.main.temp_min;
+                            weather.temp.max = data.main.temp_max;
+                        }
+                        weather.clouds = data.clouds ? data.clouds.all : undefined;
+                    }
+                });
+        
+                return weather;
+              }
+            }; 
+        });
+        
+        myapp.filter('temp', function($filter) {
+            return function(input, precision) {
+                if (!precision) {
+                    precision = 1;
+                }
+                var numberFilter = $filter('number');
+                return numberFilter(input, precision) + '\u00B0C';
+            };
+        });
+        
+        myapp.controller('WeatherCtrl', function ($scope, weatherService) {
+            $scope.weather = weatherService.getWeather();
+        });
+        
+        myapp.directive('weatherIcon', function() {
+            return {
+                restrict: 'E', replace: true,
+                scope: {
+                    cloudiness: '@'
+                },
+                controller: function($scope) {
+                    $scope.imgurl = function() {
+                        var baseUrl = 'https://ssl.gstatic.com/onebox/weather/128/';
+                        if ($scope.cloudiness < 20) {
+                            return baseUrl + 'sunny.png';
+                        } else if ($scope.cloudiness < 90) {
+                           return baseUrl + 'partly_cloudy.png';
+                        } else {
+                            return baseUrl + 'cloudy.png';
+                        }
+                    };
+                },
+                template: '<div style="float:left"><img ng-src="{{ imgurl() }}"></div>'
+            };
+        });
+
+Place the widget on a page and it should display the latest forecast.
