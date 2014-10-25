@@ -18,7 +18,7 @@ The following steps were used to create pages using AngularJS for the TrackMotio
           <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular.min.js"></script>
           <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular-route.min.js"></script>
 
-  - the following is a typical template:
+The following is a typical template:
 
           [[^PAGE:DESIGNER_MODE]]  
           [[PAGE:importCode]]  
@@ -59,6 +59,25 @@ The following steps were used to create pages using AngularJS for the TrackMotio
             <script src="//cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.10/angular-route.min.js"></script>  
           </html>  
           [[/PAGE:DESIGNER_MODE]]  
+
+There are several things to note about this template:
+
+- The header and footer parts of the page are excluded in Designer mode by using the `PAGE:DESIGNER_MODE` tag. This prevents Angular and other code from interfering with the operation of the Designer. On the _Test_ tab and in production code the header and footer are included.
+
+- The JspHelper variable set in the header needs to uncommented if you wish to use production helpers and some of the standard widgets.
+
+- The middle 'Angular Test' section will be used just until we confirm the page working.
+
+#### Step 2 - Create a Page
+1. Create a new page using _File->New..._, using your new _angularPage_ page.
+
+1. Create a navpoint (e.g. AngularTest) lined to the new page.
+
+1. On the test tab, a text field should be displayed. As you enter a name the "Hello" message should have the name appended.
+
+#### Step 3 - Create a widget
+
+
 
 
 (NOT FINISHED)
