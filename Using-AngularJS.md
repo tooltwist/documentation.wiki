@@ -171,3 +171,11 @@ This widget will display the forecast for San Francisco.
         });
 
 Place the widget on a page and it should display the latest forecast.
+
+#### Step 5 - Move the widgets to an extension project
+The widgets created above are all created in your web design project. To make them usable by other projects, or to define request handlers for the widgets you will want to move them to an extension project. For example:
+
+    cd ~/Development/ToolTwist-8.3.1
+    mv webdesign/trackmotion/widgets/guroopro_zones/angularWeather guroopro_t/widgets/guroopro_widgets/angularWeather
+
+---
