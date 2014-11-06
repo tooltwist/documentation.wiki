@@ -16,7 +16,7 @@ To start, go to a convenient directory (e.g. ~/Development) and initialize toolt
         $ tooltwist init
         ...
         $ cd myProject
-        $ tooltwist
+        $ tooltwist designer
         ...
         --------------------------------------------------------------------------
               MODE: designer
