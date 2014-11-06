@@ -1,5 +1,8 @@
 [Back](Deploying-with-the-v8.3-Controller)  
 
+***Update November 2014: The ToolTwist CLI is still being fine tuned, so documentation might vary slightly from the version downloaded from npm***
+
+
 The standalone Designer can be run from any location, with minimal setup.
 
 Before starting, you should have Java, Nodejs, Ruby 2.0 and ImageMagick installed on your machine.
