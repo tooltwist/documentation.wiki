@@ -4,7 +4,7 @@ Deploying applications in ToolTwist v8.3 has many improvements, and uses a funda
 
 * The build process for an application is now performed using a command line utility. This utility, named simply `tooltwist`, can run in several modes:
 
-      - build and run a designer for a web design project (including all the required extension projects).
+      - build and run a designer for a web design project (including all the required extension projects). See <https://github.com/tooltwist/documentation/wiki/Running-the-Standalone-Designer>.
 
       - build and deploy to a remote server, using a configuration file.
 
@@ -17,9 +17,13 @@ Deploying applications in ToolTwist v8.3 has many improvements, and uses a funda
 
 * Unlike with the previous Controller applications are no longer built from raw source code. Even extension projects now get downloaded as jar files from repos. Before building an application, the jar files for extension projects must be published to repos.
 
-* We use Artifactory as our default private repository. [http://repo.tooltwist.com] is used to resolve the ToolTwist artifacts (ttWbd, ttStd, and tooltwist jars). For private projects you can set up your own Artifactory instance, or we can add a new repo to ours.
+* We use Artifactory as our default private repository. <http://repo.tooltwist.com> is used to resolve the ToolTwist artifacts (ttWbd, ttStd, and tooltwist jars). For private projects you can set up your own Artifactory instance, or we can add a new repo to ours.
 
 * To publish a jar for your extension project into Artifactory, Gradle is also used (the first step mentioned below). This can be done from the command line, or a continuous integration tool such as [CircleCi](http://circleci.com) can be used, triggered automatically whenever you push source code to Github.
+
+
+## Before starting
+The following tutorial may not be complete, but provides familiarity with the `tooltwist` CLI (command line interface): <https://github.com/tooltwist/documentation/wiki/Web-Project-workflow---Creation-through-to-Deployment>.
 
 ## Steps to convert existing Projects
 
