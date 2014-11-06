@@ -4,7 +4,7 @@ Deploying applications in ToolTwist v8.3 has many improvements, and uses a funda
 
 * The build process for an application is now performed using a command line utility. This utility, named simply `tooltwist`, can run in several modes:
 
-      - build and run a designer for a web design project (including all the required extension projects). See <https://github.com/tooltwist/documentation/wiki/Running-the-Standalone-Designer>.
+      - build and run a designer for a web design project (including all the required extension projects). [This tutorial](https://github.com/tooltwist/documentation/wiki/Running-the-Standalone-Designer) explains how to install and run the utility.
 
       - build and deploy to a remote server, using a configuration file.
 
