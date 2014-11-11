@@ -7,7 +7,19 @@ If possible, make sure that the extension project compiles properly in Eclipse b
 
 Make sure you have all changes committed to git, and create a new branch for the conversion.
 
-        $ git checkout -b v8.3-convert
+    $ git checkout -b v8.3-convert
+
+
+#### Source code location
+For Gradle, java source must be placed beneath `src/main/java`, rather than just under the traditional `src` directory. To keep your commit history, make sure you use git to do the move. For example:
+
+    $ cd src
+    $ mkdir -p main/java
+    $ git mv com main/java
+    $ git mv META-INF main/java
+    ...
+
+Continue till you have moved all the source code into the new location.
 
 #### Build.gradle
 Create ___build.gradle___ in the root directory of you extension project.
@@ -19,9 +31,9 @@ This file is almost identical for all extension projects. In mist cases only the
 #### Gradle Wrapper
 If the project does not already have `gradlew` and `gradlew.bat` scripts in it's root directory, create them with these commands and save them to git.
 
-        $ gradle wrapper
-        $ git add gradle gradlew gradlew.bat
-        $ git commit -m "[CONFIG] Add Gradle wrapper"
+    $ gradle wrapper
+    $ git add gradle gradlew gradlew.bat
+    $ git commit -m "[CONFIG] Add Gradle wrapper"
 
 #### Building in Eclipse
 In Eclipse take note of the 3rd party jars used by the project. We won't be using a 3rdPartyJars project or WEB-INF/lib from this point on. Rather these dependencies should be defined in build.gradle, and will be loaded back up into Eclipse.
@@ -30,7 +42,7 @@ It's a good idea to take a screen shot of the Build Path libraries in Eclipse, f
 
 Update the dependencies section of build.gradle, then load the dependencies into Eclipse:
 
-        $ gw eC eclipse              (gradlew eclipseClean eclipse)
+    $ gw eC eclipse              (gradlew eclipseClean eclipse)
 
 In Eclipse:
 
@@ -48,7 +60,7 @@ If you have dependency errors, you might need to proceed to the next section to 
 #### Build from the Command Line
 Before trying to publish the project to Artifactory, we'll first just build the jar file.
 
-        $ g jar
+    $ g jar
 
 If you have compile errors, fix them in Eclipse (it's easier).
 
