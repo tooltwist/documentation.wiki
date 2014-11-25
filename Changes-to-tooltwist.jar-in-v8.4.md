@@ -37,15 +37,15 @@ xml-apis-1.3.04 - no change
 
 mail-1.4.6
 Moved to tooltwist-legacy  
-	tooltwist.messaging  
+*	tooltwist.messaging  
 
 
 org.eclipse.jgit-2.2.0.201212191850-r  
 Moved to ttWbd  
-	tooltwist.misc.GitRepository  
-	tooltwist.misc.GitSynchronization  
+*	tooltwist.misc.GitRepository  
+*	tooltwist.misc.GitSynchronization  
 
-jxl-2.6  
+*jxl-2.6*  
 XL Spreadsheet libraries  
 
 Moved tooltwist.transform package to tooltwist-extra  
@@ -55,23 +55,19 @@ Moved entire tooltwist.workbench package to tooltwist-extra (FSA)
 Removed tooltwist.repository.PhilsTestServlet  
 
 Moved to tooltwist-legacy  
-	tooltwist.workflow  
-	tooltwist.workflowPlugins  
-	tooltwist.footprint-queue  
-	tooltwist.security (old admin menus)  
-	tooltwist.misc.GenericTableEditUIM  
-	tooltwist.misc.SimpleReportUIM  
-	tooltwist.repository.UiModuleClassDetails  
-	tooltwist.basic.ContinueAfterErrorServlet  
-	tooltwist.basic.LoginRedirectorPlugin  
-	tooltwist.basic.LoginServlet  
-	tooltwist.basic.MainMenuUIM  
-	tooltwist.basic.MenuModule  
-	tooltwist.basic.MenuStartServlet  
-
-
-
+*	tooltwist.workflow  
+*	tooltwist.workflowPlugins  
+*	tooltwist.footprint-queue  
+*	tooltwist.security (old admin menus)  
+*	tooltwist.misc.GenericTableEditUIM  
+*	tooltwist.misc.SimpleReportUIM  
+*	tooltwist.repository.UiModuleClassDetails  
+*	tooltwist.basic.ContinueAfterErrorServlet  
+*	tooltwist.basic.LoginRedirectorPlugin  
+*	tooltwist.basic.LoginServlet  
+*	tooltwist.basic.MainMenuUIM  
+*	tooltwist.basic.MenuModule  
+*	tooltwist.basic.MenuStartServlet  
 
 lucene-core-2.2.0  
 Effected tooltwist.search - moved to tooltwist-extra  
-
