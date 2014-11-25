@@ -113,8 +113,8 @@ This section is WIP (work in progress)
 [[Using Artifactory]]  
 
 
-## Topics for 8.4  
+## Topics for v8.4  
 (Work in progress)  
-[[New jar files]]  
+[[New jar files in v8.4]]  
 
 --
