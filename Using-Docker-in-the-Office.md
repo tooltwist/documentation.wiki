@@ -19,8 +19,14 @@ We need to define a startup parameter to Docker so it will not complain about se
         $ boot2docker up
         $ boot2docker ssh
         $ echo 'EXTRA_ARGS="--insecure-registry office-repo.local"' | sudo tee -a /var/lib/boot2docker/profile
-        $ sudo /etc/init.d/docker restart
         $ exit
+
+We'll then need to restart boot2docker, and confirm it is working ok:
+
+        $ boot2docker stop; sleep 10; boot2docker up
+        $ docker ps
+
+If the `docker ps` command shows heading and no errors, all is well.
 
 #### 4. Update your credentials to access Artifactory
 In terminal, run this command, with `username` and `password` replaced with your Artifactory credentials.
