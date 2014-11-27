@@ -81,16 +81,8 @@ Notice that log files are at `/usr/local/logs`. e.g.
 #### Step 3 - Install certificates on the server
 Install self-signed certificates on the server. See https://github.com/Varying-Vagrant-Vagrants/VVV/wiki/Site-specific-self-signed-SSL-certificates, but ignore Step 2 where nginx.conf is updated. Use `officerepo.local` instead of `example.com`. Place the generated files in `/usr/local/conf/ssl/officerepo.local.key` and `/usr/local/conf/ssl/officerepo.local.crt`, owned by user `artifactory`.
 
-
-#### Step 4 - Set up Docker (inside Boot2docker)
-Update boot2docker if necessary, to make sure you have Docker 1.3.1 or later (See https://docs.docker.com/installation/mac/#upgrading).
-
-We need to define a startup parameter to Docker so it will not complain about self-signed certificates on the nginx server.
-
-        $ boot2docker up
-        $ boot2docker ssh
-        $ echo 'EXTRA_ARGS="--insecure-registry office-repo.local"' >> /var/lib/boot2docker/profile
-        $ sudo /etc/init.d/docker restart
+#### Step 4
+If you haven't already, set up Docker on your desktop according to [[Using Docker in the Office]].
 
 
 
@@ -103,4 +95,3 @@ Artifactory/Docker: http://www.jfrog.com/confluence/display/RTF/Docker+Repositor
 Boot2docker and insecure repos (like ours): Insecure login: https://github.com/boot2docker/boot2docker#insecure-registry  
 
 To debug the docker daemon, log on to the boot2docker VM using `boot2docker ssh`, shut down the daemon using `kill -15 <pid>`, and start the daemon in the foreground with `sudo docker -D -d --insecure-registry officerepo.local`.
-
