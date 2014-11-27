@@ -1,7 +1,7 @@
 
 We use Artifactory as a local repository and cache for Jar files and Docker images.
 
-This pages describes the configuration. For details on how to use the repository see [[Using Artifactory in the Office]].
+This pages describes the installation and configuration of Artifactory. For details on how to _use_ the repository see [[Using Docker in the Office]] and [[Using Artifactory in the Office]].
 
 
 ## Artifactory
