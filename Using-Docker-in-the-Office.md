@@ -28,10 +28,19 @@ We'll then need to restart boot2docker, and confirm it is working ok:
 
 If the `docker ps` command shows heading and no errors, all is well.
 
-#### 4. Update your credentials to access Artifactory
+#### 4. Check you can access the repo server
+Check you are on the correct network in the office:
+
+        $ ping officerepo.local
+
+If you are using wifi, you will probably need to be on "Twistresources Main" wifi. If you are accessing the office via VPN then you may need to add this entry to your `/etc/hosts` file:
+
+        10.0.1.4	officerepo.local
+
+#### 5. Update your credentials to access Artifactory
 In terminal, run this command, with `username` and `password` replaced with your Artifactory credentials.
 
-       $ curl -k -uusername:password "https://officerepo.local/v1/auth"
+        $ curl -k -uusername:password "https://officerepo.local/v1/auth"
 
 The output will be something like this:
 
