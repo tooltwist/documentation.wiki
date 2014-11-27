@@ -53,7 +53,7 @@ The output will be something like this:
 
 Copy this output into `~/.dockercfg`.
 
-#### 5. Test the configuration
+#### 6. Test your setup
 
         $ docker pull officerep.local/ubuntu
 
