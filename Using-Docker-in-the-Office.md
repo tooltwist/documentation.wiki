@@ -11,7 +11,7 @@ When you start boot2docker it lists environment variables used to access it. Som
         export DOCKER_CERT_PATH=/Users/philipcallender/.boot2docker/certs/boot2docker-vm
         export DOCKER_TLS_VERIFY=1
 
-Copy this code and paste it into `~/.profile`.
+Copy this code and paste it into `~/.profile`, then log off and back in.
 
 #### 3. Update the boot2docker startup options
 We need to define a startup parameter to Docker so it will not complain about self-signed certificates on officerepo.local.
