@@ -1,0 +1,36 @@
+
+#### Install Boot2Docker
+If you wish to run Docker containers on a Mac (or Windows machine), you need to run boot2docker. Docker is a Linux-technology, and Boot2Docker is an easy way to run a Linux virtual machine on your Mac. Once boot2docker is running on your machine, all the docker commands will run on your Mac command line as if Docker was running directly on the Mac (rather than inside Boot2docker).
+
+Anyway... install boot2docker (see http://boot2docker.io/). If you already have it installed check the version of Docker it is running using `docker -v` and update boot2docker if necessary, to make sure you have Docker 1.3.1 or later (See https://docs.docker.com/installation/mac/#upgrading).
+
+#### Update the boot2docker startup options
+We need to define a startup parameter to Docker so it will not complain about self-signed certificates on officerepo.local.
+
+        $ boot2docker up
+        $ boot2docker ssh
+        $ echo 'EXTRA_ARGS="--insecure-registry office-repo.local"' >> /var/lib/boot2docker/profile
+        $ sudo /etc/init.d/docker restart
+        $ exit
+
+#### Update your credentials to access Artifactory
+In terminal, run this command, with `username` and `password` replaced with your Artifactory credentials.
+
+       $ curl -k -uusername:password "https://officerepo.local/v1/auth"
+
+The output will be something like this:
+
+        {
+          "https://officerepo.local" : {
+            "auth" : "cGhpbGlwLmNwbGxlbmRlcjpBUERMZDdnVVd1VzVDZAhMMXRmM1JVS3Z3elA=",
+            "email" : "philip.callender@tooltwist.com"
+          }
+        }
+
+Copy this output into `~/.dockercfg`.
+
+#### Test the configuration
+
+        $ docker pull officerep.local/ubuntu
+
+---
