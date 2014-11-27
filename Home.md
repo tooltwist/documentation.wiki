@@ -1,6 +1,9 @@
 # Welcome to the ToolTwist wiki!
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
 
+
+[Infrastructure] - setting up servers, Docker, Artifactory, FIP, Controller, etc  
+
 ## Guides and Whitepapers
 [Multi-tenanted sites](https://docs.google.com/document/d/1TGQZ-N4vgMoodRaW9P5G4-_ssvOmluQIaZRTSHodm94/edit?usp=sharing)  
 [[Guide to using MultiTenantInterceptor]]  
@@ -38,16 +41,6 @@
 [Setting up Selenium Automation(ToolTwist)](https://github.com/tooltwist/documentation/wiki/How-To-Setup-Selenium-Automation(ToolTwist))  
 [[Agile Testing Quadrants]]
 
-## Server setup
-[[Server Levels]]  
-**[Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible)**  
-[[Installing a reverse proxy using Apache]]  
-[[Installing GIT from source]]  
-[[Partition, Format, Mount a AWS EBS store]]  
-[[Automatic Deployment]]  
-[[Changing Timezones]]  
-[[Minimal Centos on VMWare]]  
-[[Debugging FIP]]  
 
 ## Designer Configuration
 [[Default Search Page]]  
