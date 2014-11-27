@@ -18,7 +18,7 @@ We need to define a startup parameter to Docker so it will not complain about se
 
         $ boot2docker up
         $ boot2docker ssh
-        $ echo 'EXTRA_ARGS="--insecure-registry office-repo.local"' >> /var/lib/boot2docker/profile
+        $ echo 'EXTRA_ARGS="--insecure-registry office-repo.local"' | sudo tee -a /var/lib/boot2docker/profile
         $ sudo /etc/init.d/docker restart
         $ exit
 
