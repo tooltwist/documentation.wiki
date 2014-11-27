@@ -2,7 +2,7 @@
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
 
 
-[Infrastructure] - setting up servers, Docker, Artifactory, FIP, Controller, etc  
+[[Infrastructure]] - setting up servers, Docker, Artifactory, FIP, Controller, etc  
 
 ## Guides and Whitepapers
 [Multi-tenanted sites](https://docs.google.com/document/d/1TGQZ-N4vgMoodRaW9P5G4-_ssvOmluQIaZRTSHodm94/edit?usp=sharing)  
