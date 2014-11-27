@@ -12,5 +12,5 @@
 
 ## Artifactory and Bintray
 
-[[Artifactory in the Office]]  
+[[Artifactory in the Office - setup]]  
 
