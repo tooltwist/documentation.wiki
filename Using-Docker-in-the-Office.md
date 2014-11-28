@@ -4,6 +4,8 @@ If you wish to run Docker containers on a Mac (or Windows machine), you need to 
 
 Anyway... install boot2docker (see http://boot2docker.io/). If you already have it installed check the version of Docker it is running using `docker -v` and update boot2docker if necessary, to make sure you have Docker 1.3.1 or later (See https://docs.docker.com/installation/mac/#upgrading).
 
+___NOTE 28th November 2014: boot2docker v1.3.2 has bugs downloading some images ("xz not found" error). Don't use this version.___
+
 #### 2. Set environment variables
 When you start boot2docker it lists environment variables used to access it. Something like:
 
