@@ -64,3 +64,4 @@ Copy this output into `~/.dockercfg`.
 ## Other Information
 Uninstalling boot2docker: http://therealmarv.com/blog/how-to-fully-uninstall-the-offical-docker-os-x-installation/
 
+To downgrade boot2docker, you may need to download the ISO file manually (e.g. https://github.com/boot2docker/boot2docker/releases/download/v1.3.1/boot2docker.iso) and place the file in ~/.boot2docker.
