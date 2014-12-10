@@ -53,7 +53,7 @@ If you have an application where you are working on the source of multiple Eclip
 #### build.gradle
 This file is mostly boilerplate.
 
-The header is constant. Do not change this:
+The header is constant. **Do not change this**:
 
     apply plugin: 'java'
     apply plugin: 'eclipse'
@@ -84,37 +84,19 @@ The header is constant. Do not change this:
     //----------------------------------------------------------------------
 
 
-The middle is application specific:
+The middle is application specific. **Do change this**:
 
 
 
     dependencies {
-    
-            /* Dependencies if you have ToolTwist source code installed.
-            compile project(':xdata')
-            compile project(':filemap')
-            compile project(':tooltwist')
-            compile project(':ttWbd')
-            compile project(':ttStd')
-            */
-    
             /* ToolTwist Dependencies
-            compile group: 'com.tooltwist', name: 'tooltwist', version: TOOLTWIST_VERSION
-            compile group: 'com.tooltwist', name: 'ttStd', version: TOOLTWIST_VERSION
-            */
             compile group: 'com.tooltwist', name: 'ttWbd', version: TOOLTWIST_VERSION
-            //compile 'com.tooltwist:ttWbd:8.3.3-SNAPSHOT@sources'
-            compile group: 'com.tooltwist', name: 'birt_t', version: '0.0.1-SNAPSHOT'
     
             // Project dependencies
-    /*
+    /* example only */
             compile group: 'net.sourceforge.htmlcleaner', name: 'htmlcleaner', version: '2.2'
             compile group: 'org.xhtmlrenderer', name: 'core-renderer', version: 'R8pre2'
             compile group: 'org.json', name: 'json', version: '20140107'
-            compile group: 'net.sf.ehcache', name: 'ehcache-core', version: '2.6.0'
-            compile group: 'javax.xml', name: 'jaxrpc', version: '1.1'
-            compile group: 'org.apache.axis2', name: 'axis2', version: '1.5.4'
-            compile group: 'commons-discovery', name: 'commons-discovery', version: '0.2' */
     
             // This jar contains stubs used only while compiling. At runtime the
             // web server (e.g. Tomcat) provides the real implementation of the API.
@@ -125,7 +107,7 @@ The middle is application specific:
     }
 
 
-And from here on down is also standard and should not be changed:
+And from here on down is also standard. **Do not change this**:
 
     /**************************************************************************************************
      *
