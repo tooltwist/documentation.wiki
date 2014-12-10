@@ -61,7 +61,8 @@
 [[Keeping a Mac running nicely]]  
 [[Character Encoding Issues]]  
 
-## Maven / Gradle (Mostly Obsolete, see Below)
+## Maven / Gradle
+***(Mostly Obsolete, see Below)***
 _Note we have switched to using Gradle instead of Maven._  
 [[Adding a project to Maven Central]] (short version)  
 [[Submitting a project to Maven Central]] (from XData project)  
@@ -70,9 +71,9 @@ _Note we have switched to using Gradle instead of Maven._
 [[Common gradle problems]]  
 
 ## Gradle / Artifactory / CircleCI
-[[New Gradle instructions]]  
-[[New Artifactory instructions]]  
-[[New CircleCI instructions]]  
+[[Gradle for v8.4]]  
+[[Artifactory for v8.4]]  
+[[CircleCI for v8.4]]  
 
 ## Future Deployment Architecture
 This section is WIP (work in progress)  
