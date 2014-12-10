@@ -62,7 +62,7 @@
 [[Character Encoding Issues]]  
 
 ## Maven / Gradle
-***(Mostly Obsolete, see Below)***
+***Mostly obsolete, [see below](https://github.com/tooltwist/documentation/wiki#gradle--artifactory--circleci)***.  
 _Note we have switched to using Gradle instead of Maven._  
 [[Adding a project to Maven Central]] (short version)  
 [[Submitting a project to Maven Central]] (from XData project)  
