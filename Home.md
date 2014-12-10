@@ -61,13 +61,18 @@
 [[Keeping a Mac running nicely]]  
 [[Character Encoding Issues]]  
 
-## Maven / Gradle
+## Maven / Gradle (Mostly Obsolete, see Below)
 _Note we have switched to using Gradle instead of Maven._  
 [[Adding a project to Maven Central]] (short version)  
 [[Submitting a project to Maven Central]] (from XData project)  
 [[Setting up a private remote Maven repository]]  
 [[Building a project with Eclipse / Gradle]]  
 [[Common gradle problems]]  
+
+## Gradle / Artifactory / CircleCI
+[[New Gradle instructions]]  
+[[New Artifactory instructions]]  
+[[New CircleCI instructions]]  
 
 ## Future Deployment Architecture
 This section is WIP (work in progress)  
