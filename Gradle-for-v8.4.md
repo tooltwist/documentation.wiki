@@ -50,20 +50,7 @@ Simple Projects:
 For most projects it is a good idea to create an empty file named `settings.gradle` in the project directory. This will prevent Gradle from scanning the directory hierarchy to see if the project is a compound project.
 
 Compound Projects:  
-If you have an application where you are working on the source of multiple Eclipse projects at the same time, you can define them to Gradle of sub-projects of a single root project. To do this, you place a settings.gradle file in the directory above your project directories.
-
-    //define the root project  
-    rootProject.name = 'ttsvr'  
-    rootProject.projectDir = new File(settingsDir, 'ttsvr')  
-    
-    //include sub projects  
-    includeFlat 'projectA'  
-    includeFlat 'projectB'  
-    includeFlat 'projectC'  
-
-You can then specify definitions in your `build.gradle` file like this: `compile project(':projectB')`.  
-
-**In most cases you don't want to do this - it confuses Eclipse and slows builds.**  A better approach seems to be to define the projects as simple projects, then after importing the Gradle dependencies into Eclipse to delete the sub-projects from the library list in `Java Build Path` and add the projects as regular Eclipse dependencies.
+If you have an application where you are working on the source of multiple Eclipse projects at the same time, you can define them to Gradle of sub-projects of a single root project using the instructions at [[Compound Gradle Projects]].
 
 ## Importing the Gradle Definition into Eclipse
 Work in progress...
