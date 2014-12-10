@@ -43,7 +43,7 @@ For these instructions we'll add a project named `bumblebee`.
 2. Go to Admin Tab -> Repositories
 
 3. Add a new **remote** repository named `bumblebee-release-remote`.  
-      URL: http://repo.tooltwist.com/artifactory/bumblebee-release-**local**  
+      URL: http://repo.tooltwist.com/artifactory/bumblebee-release-local  
       Handle Releases: YES  
       Handle Snapshots: NO  
 
@@ -54,7 +54,7 @@ For these instructions we'll add a project named `bumblebee`.
   Press the Test button to check the connection.
 
 4. Add a new **remote** repository named `bumblebee-snapshot-remote`.  
-      URL: http://repo.tooltwist.com/artifactory/bumblebee-snapshot-local
+      URL: http://repo.tooltwist.com/artifactory/bumblebee-snapshot-local  
       Handle Releases: NO  
       Handle Snapshots: YES  
 
@@ -67,4 +67,4 @@ For these instructions we'll add a project named `bumblebee`.
 5. Hover your mouse over the virtual repository named `office-all-in-one` and select _Edit_. Under _Available Repositories_ select the two new repositories you've created and move them over to _Selected Repositories_.
 
 
----
+--
