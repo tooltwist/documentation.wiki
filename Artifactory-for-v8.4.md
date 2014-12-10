@@ -23,18 +23,18 @@ For these instructions we'll add a project named `bumblebee`.
 2. Go to Admin Tab -> Repositories
 
 3. Add a new local repository named `bumblebee-release-local`:
-    Repository Layout: maven-2-default
-    Checksum Policy: Verify against client checksums
-    Handle Releases: YES
-    Handle Snapshots: NO
+      Repository Layout: maven-2-default
+      Checksum Policy: Verify against client checksums
+      Handle Releases: YES
+      Handle Snapshots: NO
 
 4. Add a new local repository named `bumblebee-snapshot-local`:
-    Repository Layout: maven-2-default
-    Checksum Policy: Verify against client checksums
-    Maven Snapshot Version Behavior: Unique
-    Max Unique Snapshots: 3
-    Handle Releases: YES
-    Handle Snapshots: NO
+      Repository Layout: maven-2-default
+      Checksum Policy: Verify against client checksums
+      Maven Snapshot Version Behavior: Unique
+      Max Unique Snapshots: 3
+      Handle Releases: YES
+      Handle Snapshots: NO
 
 #### Step B - add to office server
 
@@ -43,25 +43,28 @@ For these instructions we'll add a project named `bumblebee`.
 2. Go to Admin Tab -> Repositories
 
 3. Add a new **remote** repository named `bumblebee-release-remote`.  
-    URL: http://repo.tooltwist.com/artifactory/bumblebee-release-**local**  
-    Handle Releases: YES  
-    Handle Snapshots: NO  
+      URL: http://repo.tooltwist.com/artifactory/bumblebee-release-**local**  
+      Handle Releases: YES  
+      Handle Snapshots: NO  
 
   On the _Advanced Settings_ tab:  
-    Username: office-artifactory  
-    Password: fi...op  
+      Username: office-artifactory  
+      Password: fi...op  
 
-  Press the _Test_ button to check the connection.
+  Press the Test button to check the connection.
 
 4. Add a new **remote** repository named `bumblebee-snapshot-remote`.  
-    URL: http://repo.tooltwist.com/artifactory/bumblebee-snapshot-local   <-- note it's local, not remote  
-    Handle Releases: NO  
-    Handle Snapshots: YES  
+      URL: http://repo.tooltwist.com/artifactory/bumblebee-snapshot-local
+      Handle Releases: NO  
+      Handle Snapshots: YES  
 
   On the _Advanced Settings_ tab:  
-    Username: office-artifactory  
-    Password: fi...op  
+      Username: office-artifactory  
+      Password: fi...op  
 
-  Press the _Test_ button to check the connection.  
+  Press the Test button to check the connection.  
 
-5. Hover your mouse over the virtual repository named `office-all-in-one` and select _Edit_.
+5. Hover your mouse over the virtual repository named `office-all-in-one` and select _Edit_. Under _Available Repositories_ select the two new repositories you've created and move them over to _Selected Repositories_.
+
+
+---
