@@ -8,7 +8,7 @@ At Twist Resources we use two artifactory servers.
 
 Note that we publish to the remote server, but normally resolve artifacts during our builds from the local server. 
 
-See (https://github.com/tooltwist/documentation/wiki/Gradle-for-v8.4#configuring-for-our-artifactory-setup) for the Gradle configuration for this set up.
+See [here](https://github.com/tooltwist/documentation/wiki/Gradle-for-v8.4#configuring-for-our-artifactory-setup) for the Gradle configuration for this set up.
 
 
 ## Adding a new repository
