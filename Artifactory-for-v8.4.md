@@ -15,20 +15,20 @@ See [here](https://github.com/tooltwist/documentation/wiki/Gradle-for-v8.4#confi
 
 Whenever we have a new project or client that need it's own repository, several steps are required to provide appropriate access.
 
-#### Step A - Add to cloud server
+#### Step A - add to cloud server
 For these instructions we'll add a project named `bumblebee`.
 
 1. Go to http://repo.tooltwist.com and log in as an administrative user.
 
 2. Go to Admin Tab -> Repositories
 
-3. Add a new local repository named `bumblebee-release-local`:
+3. Add a new **local** repository named `bumblebee-release-local`:
       Repository Layout: maven-2-default
       Checksum Policy: Verify against client checksums
       Handle Releases: YES
       Handle Snapshots: NO
 
-4. Add a new local repository named `bumblebee-snapshot-local`:
+4. Add a new **local** repository named `bumblebee-snapshot-local`:
       Repository Layout: maven-2-default
       Checksum Policy: Verify against client checksums
       Maven Snapshot Version Behavior: Unique
