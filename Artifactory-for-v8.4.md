@@ -22,19 +22,19 @@ For these instructions we'll add a project named `bumblebee`.
 
 2. Go to Admin Tab -> Repositories
 
-3. Add a new **local** repository named `bumblebee-release-local`:
-      Repository Layout: maven-2-default
-      Checksum Policy: Verify against client checksums
-      Handle Releases: YES
-      Handle Snapshots: NO
+3. Add a new **local** repository named `bumblebee-release-local`:  
+      Repository Layout: maven-2-default  
+      Checksum Policy: Verify against client checksums  
+      Handle Releases: YES  
+      Handle Snapshots: NO  
 
-4. Add a new **local** repository named `bumblebee-snapshot-local`:
-      Repository Layout: maven-2-default
-      Checksum Policy: Verify against client checksums
-      Maven Snapshot Version Behavior: Unique
-      Max Unique Snapshots: 3
-      Handle Releases: YES
-      Handle Snapshots: NO
+4. Add a new **local** repository named `bumblebee-snapshot-local`:  
+      Repository Layout: maven-2-default  
+      Checksum Policy: Verify against client checksums  
+      Maven Snapshot Version Behavior: Unique  
+      Max Unique Snapshots: 3  
+      Handle Releases: YES  
+      Handle Snapshots: NO  
 
 #### Step B - add to office server
 
