@@ -67,4 +67,13 @@ For these instructions we'll add a project named `bumblebee`.
 5. Hover your mouse over the virtual repository named `office-all-in-one` and select _Edit_. Under _Available Repositories_ select the two new repositories you've created and move them over to _Selected Repositories_.
 
 
+#### Step C - Grant Access to the Repository
+
+In most cases, repository access does not need to be set up.
+* Projects are built and installed into the cloud repository by CircleCI (see [[CircleCI for v8.4]]).
+* When building in the office anonymous access is used to access the office repository.
+
+If you wish to publish manually, for example while setting up, you'll need to set up a user account on the public server to do this. See [[Creating Artifactory Users for v8.4]].
+
+
 --
