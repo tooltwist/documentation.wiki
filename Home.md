@@ -74,6 +74,7 @@ _Note we have switched to using Gradle instead of Maven._
 [[Gradle for v8.4]]  
 [[Artifactory for v8.4]]  
 [[CircleCI for v8.4]]  
+[[Creating Artifactory Users for v8.4]]  
 
 ## Future Deployment Architecture
 This section is WIP (work in progress)  
