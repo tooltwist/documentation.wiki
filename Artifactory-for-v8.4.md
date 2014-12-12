@@ -36,15 +36,15 @@ For these instructions we'll add a project named `bumblebee`.
       Handle Releases: YES  
       Handle Snapshots: NO  
 
-5. Go to Admin Tab -> Permissions and add a new _Permissions Target_:
-      Name: `bumblebee-repositories`
-      Any Local Repository: No
-      Any Remote Repository: Yes
-      Repositories: Copy the new repositories created above to the column on the right.
+5. Go to Admin Tab -> Permissions and add a new _Permissions Target_:  
+      Name: `bumblebee-repositories`  
+      Any Local Repository: No  
+      Any Remote Repository: Yes  
+      Repositories: Copy the new repositories created above to the column on the right.  
 
   Set access permissions on the Users tab:  
-      circleci: Deploy, Annotate, Read
-      office-artifactory: Read 
+      circleci: Deploy, Annotate, Read  
+      office-artifactory: Read  
 
 #### Step B - add to office server
 
