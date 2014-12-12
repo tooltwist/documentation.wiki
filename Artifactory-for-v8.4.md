@@ -79,11 +79,15 @@ For these instructions we'll add a project named `bumblebee`.
 
 #### Step C - Grant Access to the Repository
 
-In most cases, repository access does not need to be set up.
-* Projects are built and installed into the cloud repository by CircleCI (see [[CircleCI for v8.4]]).
-* When building in the office anonymous access is used to access the office repository.
+For most users repository access does not need to be set up.
 
-If you wish to publish manually, for example while setting up, you'll need to set up a user account on the public server to do this. See [[Creating Artifactory Users for v8.4]].
+If you are:
+
+* the person who publishes release versions.
+* you are testing the Gradle config used by CircleCI, or
+* you need to build without access to the office repo...
+
+you can configure access to the public repository as shown in [[Creating Artifactory Users for v8.4]].
 
 
 --
