@@ -15,7 +15,7 @@ See [here](https://github.com/tooltwist/documentation/wiki/Gradle-for-v8.4#confi
 
 Whenever we have a new project or client that need it's own repository, several steps are required to provide appropriate access.
 
-#### Step A - add to cloud server
+#### Step A - add to the public server
 For these instructions we'll add a project named `bumblebee`.
 
 1. Go to http://repo.tooltwist.com and log in as an administrative user.
@@ -35,6 +35,16 @@ For these instructions we'll add a project named `bumblebee`.
       Max Unique Snapshots: 3  
       Handle Releases: YES  
       Handle Snapshots: NO  
+
+5. Go to Admin Tab -> Permissions and add a new _Permissions Target_:
+      Name: `bumblebee-repositories`
+      Any Local Repository: No
+      Any Remote Repository: Yes
+      Repositories: Copy the new repositories created above to the column on the right.
+
+  Set access permissions on the Users tab:  
+      circleci: Deploy, Annotate, Read
+      office-artifactory: Read 
 
 #### Step B - add to office server
 
