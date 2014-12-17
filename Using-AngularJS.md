@@ -2,7 +2,7 @@
 The following steps were used to create pages using AngularJS for the TrackMotion project.
 
 #### Step 1 - Create the Page Template
-1. in Eclipse, copy the `mustachePage` and `mustachePageTemplate` widgets from ttWbd and rename them `angularPage` and `angularPageWidget`.
+1. in Eclipse, copy the `mustachePage` and `mustachePageTemplate` widgets from ttWbd extension project widget's directory and rename them `angularPage` and `angularPageWidget`.
 
 1. In `angularPage_template/0.1/conf.xml` update the label and description. Also change `linkedWidget` from _toolbox.mustachePage_ to point to your new _angularPage_ widget (e.g. guroopro_widgets.angularPage).
 
@@ -50,7 +50,7 @@ The following is a typical template:
               <br/><br/>  
               Hello {{name}}  
         
-          [[&PAGE:GENERATED_HTML_FOR_CHILDZ]]  
+          [[&PAGE:GENERATED_HTML_FOR_CHILD]]  
           
           [[^PAGE:DESIGNER_MODE]]  
             </body>  
