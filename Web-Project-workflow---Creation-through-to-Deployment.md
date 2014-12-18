@@ -16,8 +16,9 @@ Install the Standalone Designer:
 
 Test it with the demo project:
 
-    $ mkdir /tmp/myProject
-    $ cd /tmp/myProject
+    $ export dir=${HOME}/Development/myProject
+    $ mkdir -p $dir
+    $ cd $dir
     $ tooltwist init designer
     $ tooltwist designer
 
@@ -39,27 +40,29 @@ These steps create a default web design project, then add it to a repository
 #### Create the project
 The following examples create a new project named _myProject_, but replace this with you own project name.
 
-    $ cd /tmp/new-webdesign-project
+    $ cd new-webdesign-project
     $ npm update
-    $ node new-webdesign-project.js templates/demo-site /tmp myProject
+    $ node new-webdesign-project.js templates/demo-site $dir/.tooltwist/webdesign-projects myProject
 
 #### Push to Github
 The new project needs to be pushed to Github, so it can be pulled out using the Standalone Designer.
 
-1. First create the project in Github (`http://www.github.com`), without a README file.
+1. Create the project named `myProject_webdesign` in Github (`http://www.github.com`), without a README file.  
+
 2. Next push the project to Github:
 
-        $ cd /tmp/myProject
+        $ cd $dir/.tooltwist/webdesign-projects/myProject_webdesign
         $ git init; git add .; git commit -m "first commit"
-        $ git remote add origin https://github.com/<repository-name>/myProject.git
+        $ git remote add origin https://github.com/<repository-name>/myProject_webdesign.git
         $ git push -u origin master
 
 
 ### Run the Designer
 
-Edit `tooltwist.js` and set the repository property to `https://github.com/<repository-name>/myProject.git`, then run the Designer again.
+Edit `tooltwist.js` and set the repository property to `https://github.com/<repository-name>/myProject.git`, then run the Designer again:
 
-    # cd /tmp
+    # cd $dir
+    # vi tooltwist.js     <-- update the repository
     # tooltwist designer
 
 - Click on _Navpoints_ on the left, and then on the Navpoint tab click _Generate Hierarchy_. This will generate every navpoint. Close the window once it's run.
@@ -74,18 +77,18 @@ There are two widgets that must be copied. The first is the entry that provides 
 1. Copy an existing page widget
 Start a new Terminal session.
 
-        # cd /tmp
-        # cp -R tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1
+        # cd $dir
+        # cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage .tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1
 
 2. Create the entry for _File->New..._
 
         - Copy the template for the existing page widget
 
-        # cp -R tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage_template tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template
+        # cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage_template .tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template
 
 3. Update the template
 
-        # vi tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template/*/conf.xml
+        # vi .tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template/*/conf.xml
 
     - Change the entry for `<linkedWidget>` to refer to your new widget `<linkedWidget>myProject_pages.pageLayout1</linkedWidget>`.
 
