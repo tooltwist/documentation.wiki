@@ -17,8 +17,8 @@ Install the Standalone Designer:
 Test it with the demo project:
 
     # cd /tmp
-    # tooltwist init
-    # tooltwist
+    # tooltwist init designer
+    # tooltwist designer
 
 This will check the webdesign project for ttdemo out of Github, then build and run the ToolTwist Designer. You can run the Designer in your browser at `http://localhost:8080/ttsvr/login`.
 
@@ -55,8 +55,10 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
 
 ### Run the Designer
 
+Edit `tooltwist.js` and set the repository property to `https://github.com/<repository-name>/myProject.git`, then run the Designer again.
+
     # cd /tmp
-    # tooltwist -r https://github.com/<repository-name>/myProject.git
+    # tooltwist designer
 
 - Click on _Navpoints_ on the left, and then on the Navpoint tab click _Generate Hierarchy_. This will generate every navpoint. Close the window once it's run.
 
