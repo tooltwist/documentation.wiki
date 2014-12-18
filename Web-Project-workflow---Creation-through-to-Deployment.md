@@ -16,11 +16,11 @@ Install the Standalone Designer:
 
 Test it with the demo project:
 
-    $ export dir=${HOME}/Development/myProject
-    $ mkdir -p $dir
-    $ cd $dir
-    $ tooltwist init designer
-    $ tooltwist designer
+    $ export dir=${HOME}/Development/myProject  
+    $ mkdir -p $dir  
+    $ cd $dir  
+    $ tooltwist init designer  
+    $ tooltwist designer  
 
 This will check the webdesign project for ttdemo out of Github, then build and run the ToolTwist Designer. You can run the Designer in your browser at `http://localhost:8080/ttsvr/login`.
 
@@ -34,35 +34,39 @@ These steps create a default web design project, then add it to a repository
 
 #### Check out the script
 
-    $ cd /tmp
-    $ git clone git@github.com:tooltwist/new-webdesign-project.git
+    $ cd /tmp  
+    $ git clone git@github.com:tooltwist/new-webdesign-project.git  
 
 #### Create the project and push to Github
 The following examples create a new project named _myProject_, but replace this with your own project name.
 
 1. Create the webdesign files:
 
-    $ cd new-webdesign-project
-    $ npm update
-    $ node new-webdesign-project.js templates/demo-site $dir/.tooltwist/webdesign-projects myProject
+        $ cd new-webdesign-project  
+        $ npm update  
+        $ node new-webdesign-project.js templates/demo-site $dir/.tooltwist/webdesign-projects myProject  
+
+1. Check the project dependencies and add any needed extension projects.
+
+        $ vi $dir/.tooltwist/webdesign-projects/myProject/project.json  
 
 1. Create the project named `myProject` in Github (`http://www.github.com`), without a README file.  
 
 1. Push the project to Github:
 
-        $ cd $dir/.tooltwist/webdesign-projects/myProject
-        $ git init; git add .; git commit -m "first commit"
-        $ git remote add origin https://github.com/<repository-name>/myProject.git
-        $ git push -u origin master
+        $ cd $dir/.tooltwist/webdesign-projects/myProject  
+        $ git init; git add .; git commit -m "first commit"  
+        $ git remote add origin https://github.com/<repository-name>/myProject.git  
+        $ git push -u origin master  
 
 
 ### Run the Designer
 
 Edit `tooltwist.js` and set the "repo" property to `https://github.com/<repository-name>/myProject.git`, then run the Designer again:
 
-    # cd $dir
-    # vi tooltwist.js     <-- update the repository
-    # tooltwist designer
+    # cd $dir  
+    # vi tooltwist.js     <-- update the repository  
+    # tooltwist designer  
 
 - Click on _Navpoints_ on the left, and then on the Navpoint tab click _Generate Hierarchy_. This will generate every navpoint. Close the window once it's run.
 
