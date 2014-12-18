@@ -16,7 +16,8 @@ Install the Standalone Designer:
 
 Test it with the demo project:
 
-    # cd /tmp
+    # mkdir /tmp/myProject
+    # cd /tmp/myProject
     # tooltwist init designer
     # tooltwist designer
 
