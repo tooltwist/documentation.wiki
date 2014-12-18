@@ -12,14 +12,14 @@ _If you've already run the Standalone Designer on your machine you can skip this
 
 Install the Standalone Designer:
 
-    # npm install -g tooltwist
+    $ npm install -g tooltwist
 
 Test it with the demo project:
 
-    # mkdir /tmp/myProject
-    # cd /tmp/myProject
-    # tooltwist init designer
-    # tooltwist designer
+    $ mkdir /tmp/myProject
+    $ cd /tmp/myProject
+    $ tooltwist init designer
+    $ tooltwist designer
 
 This will check the webdesign project for ttdemo out of Github, then build and run the ToolTwist Designer. You can run the Designer in your browser at `http://localhost:8080/ttsvr/login`.
 
@@ -33,14 +33,15 @@ These steps create a default web design project, then add it to a repository
 
 #### Check out the script
 
-    # git clone git@github.com:tooltwist/new-webdesign-project.git
+    $ cd /tmp
+    $ git clone git@github.com:tooltwist/new-webdesign-project.git
 
 #### Create the project
 The following examples create a new project named _myProject_, but replace this with you own project name.
 
-    # cd /tmp/new-webdesign-project
-    # npm update
-    # node new-webdesign-project.js templates/demo-site /tmp myProject
+    $ cd /tmp/new-webdesign-project
+    $ npm update
+    $ node new-webdesign-project.js templates/demo-site /tmp myProject
 
 #### Push to Github
 The new project needs to be pushed to Github, so it can be pulled out using the Standalone Designer.
@@ -48,10 +49,10 @@ The new project needs to be pushed to Github, so it can be pulled out using the 
 1. First create the project in Github (`http://www.github.com`), without a README file.
 2. Next push the project to Github:
 
-        # cd /tmp/myProject
-        # git init; git add .; git commit -m "first commit"
-        # git remote add origin https://github.com/<repository-name>/myProject.git
-        # git push -u origin master
+        $ cd /tmp/myProject
+        $ git init; git add .; git commit -m "first commit"
+        $ git remote add origin https://github.com/<repository-name>/myProject.git
+        $ git push -u origin master
 
 
 ### Run the Designer
