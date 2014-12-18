@@ -37,29 +37,28 @@ These steps create a default web design project, then add it to a repository
     $ cd /tmp
     $ git clone git@github.com:tooltwist/new-webdesign-project.git
 
-#### Create the project
-The following examples create a new project named _myProject_, but replace this with you own project name.
+#### Create the project and push to Github
+The following examples create a new project named _myProject_, but replace this with your own project name.
+
+1. Create the webdesign files:
 
     $ cd new-webdesign-project
     $ npm update
     $ node new-webdesign-project.js templates/demo-site $dir/.tooltwist/webdesign-projects myProject
 
-#### Push to Github
-The new project needs to be pushed to Github, so it can be pulled out using the Standalone Designer.
+1. Create the project named `myProject` in Github (`http://www.github.com`), without a README file.  
 
-1. Create the project named `myProject_webdesign` in Github (`http://www.github.com`), without a README file.  
+1. Push the project to Github:
 
-2. Next push the project to Github:
-
-        $ cd $dir/.tooltwist/webdesign-projects/myProject_webdesign
+        $ cd $dir/.tooltwist/webdesign-projects/myProject
         $ git init; git add .; git commit -m "first commit"
-        $ git remote add origin https://github.com/<repository-name>/myProject_webdesign.git
+        $ git remote add origin https://github.com/<repository-name>/myProject.git
         $ git push -u origin master
 
 
 ### Run the Designer
 
-Edit `tooltwist.js` and set the repository property to `https://github.com/<repository-name>/myProject.git`, then run the Designer again:
+Edit `tooltwist.js` and set the "repo" property to `https://github.com/<repository-name>/myProject.git`, then run the Designer again:
 
     # cd $dir
     # vi tooltwist.js     <-- update the repository
