@@ -20,9 +20,9 @@ zzz
 [Creating a Mustache widget](https://www.youtube.com/watch?v=xF8q_1dnHJk) (video)  
 
 
-## Videos
+# Videos
 [![Creating a Mustache widget](http://img.youtube.com/vi/xF8q_1dnHJk/0.jpg)](http://www.youtube.com/watch?v=xF8q_1dnHJk)
 
-## Obsolete guides
+# Obsolete guides
 [[Creating a new Webdesign project]]  
 
