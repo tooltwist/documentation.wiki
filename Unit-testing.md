@@ -1,3 +1,7 @@
+[[Unit and Performance testing with JUnit]]  
+[[Unit testing using Mocha]]  
+--
+
 Unit testing is where a specific piece of an application is being tested, independent of the rest of the application. The objective is to check that the various parts of an application work properly, before they are assembled and deployed.
 
 In particular, unit tests should check errors and other conditions that may be difficult to replicate in the complete application. Forcing database errors, network errors, missing data, bad parameter combinations, etc, are relatively easy to do when creating unit tests, but very hard to replicate in a completed application.
