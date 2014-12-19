@@ -6,8 +6,8 @@
 [Easy use of MySQL on OSX machines](https://github.com/twistresources/docker-mysql-phpmyadmin)  
 
 #### Mustache
+[[Mustache support]]  
 [[Mustache Widgets]] (v8.2)  
-[[Mustache Widgets Update]] (Oct 2013)  
 [[Mustache Containers]]  
 [[Mustache Pages]]  
 
