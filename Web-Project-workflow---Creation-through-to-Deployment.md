@@ -50,13 +50,13 @@ The following examples create a new project named _myProject_, but replace this 
 
         $ vi $dir/.tooltwist/webdesign-projects/myProject/project.json  
 
-1. Create the project named `myProject` in Github (`http://www.github.com`), without a README file.  
+1. Create the project named `myProject` at http://www.github.com, without a README file. Take note of the http URL it uses for the repository.  
 
 1. Push the project to Github:
 
         $ cd $dir/.tooltwist/webdesign-projects/myProject  
         $ git init; git add .; git commit -m "first commit"  
-        $ git remote add origin https://github.com/<repository-name>/myProject.git  
+        $ git remote add origin _repository-url_
         $ git push -u origin master  
 
 
