@@ -84,19 +84,20 @@ There are two widgets that must be copied. The first is the entry that provides 
 1. Copy an existing page widget
 Start a new Terminal session.
 
-        $ export project=myProject
+        $ project=myProject
+        $ pageWidget=myPageWidget   <-- the new template's name
         $ cd $dir
-        $ cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/pageLayout1
+        $ cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/${pageWidget}
 
 2. Create the entry for _File->New..._
 
         - Copy the template for the existing page widget
 
-        $ cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage_template .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/pageLayout1_template
+        $ cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage_template .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/${pageWidget}_template
 
 3. Update the template
 
-        $ vi .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/pageLayout1_template/*/conf.xml
+        $ vi .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/${pageWidget}_template/*/conf.xml
 
     - Change the entry for `<linkedWidget>` to refer to your new widget `<linkedWidget>myProject_pages.pageLayout1</linkedWidget>`.
 
