@@ -56,17 +56,21 @@ The following examples create a new project named _myProject_, but replace this 
 
         $ cd $dir/.tooltwist/webdesign-projects/myProject  
         $ git init; git add .; git commit -m "first commit"  
-        $ git remote add origin _repository-url_
+        $ git remote add origin <repository-url>
         $ git push -u origin master  
 
 
-### Run the Designer
+### Run the Designer on the new Project
 
-Edit `tooltwist.js` and set the "repo" property to `https://github.com/<repository-name>/myProject.git`, then run the Designer again:
+- Run the designer for this project
 
-    # cd $dir  
-    # vi tooltwist.js     <-- update the repository  
-    # tooltwist designer  
+        # cd $dir  
+        # vi tooltwist.js     <-- update the "repo" property  
+        # tooltwist designer  
+
+- Click on the project name (i.e. ttdemo) and select the new project.
+
+- Run _Misc->Generate Images_.
 
 - Click on _Navpoints_ on the left, and then on the Navpoint tab click _Generate Hierarchy_. This will generate every navpoint. Close the window once it's run.
 
