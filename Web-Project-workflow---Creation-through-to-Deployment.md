@@ -96,7 +96,7 @@ Start a new Terminal session.
 
 3. Update the template
 
-        # vi .tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template/*/conf.xml
+        $ vi .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/pageLayout1_template/*/conf.xml
 
     - Change the entry for `<linkedWidget>` to refer to your new widget `<linkedWidget>myProject_pages.pageLayout1</linkedWidget>`.
 
@@ -144,9 +144,9 @@ You can now experiment with changing the page, and also changing the template. T
 **IGNORE THIS**
 First we need to set the git username and password to be used to sync back to git.
 
-    # mkdir tooltwist.templates
-    # cp tooltwist/site-conf/conf/wbd.conf tooltwist.templates/template.wbd.conf
-    # vi tooltwist.templates/template.wbd.conf
+    $ mkdir tooltwist.templates
+    $ cp tooltwist/site-conf/conf/wbd.conf tooltwist.templates/template.wbd.conf
+    $ vi tooltwist.templates/template.wbd.conf
 
 Check the following are set (probably near the end of the file).
 
