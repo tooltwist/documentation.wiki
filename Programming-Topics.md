@@ -3,6 +3,7 @@
 [[Installing JSHint]]  
 [[Project Documentation]]  
 [Improving DB calls by using PreparedStatement](https://github.com/tooltwist/documentation/wiki/Improving-DB-calls-by-using-PreparedStatement)
+[Easy use of MySQL on OSX machines](https://github.com/twistresources/docker-mysql-phpmyadmin)  
 
 #### Mustache
 [[Mustache Widgets]] (v8.2)  
