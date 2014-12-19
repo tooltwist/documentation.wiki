@@ -21,5 +21,6 @@
 #### Eclipse related
 [[Character Encoding Issues]]  
 
-#### Standards / Conventions
-[[Standard Directories]] (July 2013)    
+#### Miscellaneous
+[[Converting from log4j to logback]]  
+[[Standard Directories]] (July 2013)  
