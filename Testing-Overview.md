@@ -3,7 +3,7 @@ Testing is a very broad subject, but here is how we commonly do it with ToolTwis
 ### Types of Testing
 * [[Behaviour Driven Development (BDD)]]  
 * [[Unit testing]]  
-* [[Performance/Load Testing]]  
+* [[Performance/Load Testing|Performance testing]]  
 * [[Infrastructure tests]]  
 
 ### What is being tested
