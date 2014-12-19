@@ -84,14 +84,15 @@ There are two widgets that must be copied. The first is the entry that provides 
 1. Copy an existing page widget
 Start a new Terminal session.
 
-        # cd $dir
-        # cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage .tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1
+        $ export project=myProject
+        $ cd $dir
+        $ cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/pageLayout1
 
 2. Create the entry for _File->New..._
 
         - Copy the template for the existing page widget
 
-        # cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage_template .tooltwist/webdesign-projects/myProject/widgets/myProject_pages/pageLayout1_template
+        $ cp -R .tooltwist/extension-projects/ttWbd/widgets/toolbox/mustachePage_template .tooltwist/webdesign-projects/${project}/widgets/${project}_pages/pageLayout1_template
 
 3. Update the template
 
