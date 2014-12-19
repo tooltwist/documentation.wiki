@@ -31,6 +31,7 @@ New: [[Docker]], [[coreos|CoreOS Experimentation and Notes]], [[protractor|Protr
 [[CoreOS Experimentation and Notes]]  
 [[ToolTwist Controller]]  
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
+[[Editing the wiki on your local machine]]  
 
 
 ## Release notes
