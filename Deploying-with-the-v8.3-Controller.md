@@ -27,11 +27,11 @@ The following tutorial may not be complete, but provides familiarity with the `t
 
 ## Steps to convert existing Projects
 
-Step 1 - [[Preparing to use Gradle]]  
+Step 1 - [[Preparing to use Gradle]]  (obsolete, see [[https://github.com/tooltwist/documentation/wiki/Gradle-for-v8.4]])
 
-Step 2 - [[Preparing an extension project]]  
+Step 2 - [[Preparing an extension project for v8.3]]  
 
-Step 3 - [[Preparing a web design project]]  
+Step 3 - [[Preparing a web design project for v8.3]]  
 
 Step 4 - [[Running the Standalone Designer]]  
 
