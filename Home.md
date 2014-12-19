@@ -3,7 +3,7 @@
 
 
 ## ToolTwist Workbench / Programming
-[[Installation|Installing the Workbench]], [[tutorials|Workbench Tutorials]], [[unit testing|Unit Testing]], [[guides|Programming Topics]].  
+[[Tutorials|Workbench Tutorials]], [[unit testing|Unit Testing]], [[guides|Programming Topics]].  
 
 
 ## Testing
