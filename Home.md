@@ -3,7 +3,7 @@
 
 
 ## ToolTwist Workbench / Programming
-[[Installation|Installing the Workbench]], [[tutorials|Workbench Tutorials]], [[mustache|Mustache Topics]], [[unit testing|Unit Testing]], [[guides|Programming Topics]].  
+[[Installation|Installing the Workbench]], [[tutorials|Workbench Tutorials]], [[unit testing|Unit Testing]], [[guides|Programming Topics]].  
 
 
 ## Testing
@@ -28,7 +28,6 @@ New: [[Docker]], [[coreos|CoreOS Experimentation and Notes]], [[protractor|Protr
 [Easy use of MySQL on OSX machines](https://github.com/twistresources/docker-mysql-phpmyadmin)  
 [[Topics around Node.js]]  
 [[Tools related to documenting REST, JSON and Javascript]]  
-[[Keeping a Mac running nicely]]  
 [[CoreOS Experimentation and Notes]]  
 [[ToolTwist Controller]]  
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
