@@ -2,9 +2,36 @@
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
 
 
+#### Designer Topics
+[[Installation|Installing ToolTwist CLI]], [[tutorials|Designer Tutorials]], [[standard widgets]].  
+
+
+## Workbench and Programming
+[[Installation|Installing the Workbench]], [[tutorials|Workbench Tutorials]], [[unit tests|Unit Testing]], [[guides]].  
+
+[[Unit and Performance testing with JUnit]]  
+[[Unit testing using Mocha]]  
+
+
+## Testing Topics
+[[bdd|Behaviour Driven Development (BDD)]], [[selenium|Selenium]], [[agile quadrants|Agile Testing Quadrants]],
+[[performance testing|Performance testing]].
+
+[[Unit and Performance testing with JUnit]]  
+
+[[Testing Overview]]  
+[[Browser testing using Selenium]]  
+[[Performance testing using JMeter]]  
+[[Infrastructure tests]]  
+[Setting up Selenium Web Driver](https://github.com/tooltwist/documentation/wiki/How-To-Setup-:-Selenium-Web-Driver)  
+[Setting up Selenium Automation(ToolTwist)](https://github.com/tooltwist/documentation/wiki/How-To-Setup-Selenium-Automation(ToolTwist))  
+
+
+## Support / Infrastructure Topics
 [[Infrastructure]] - setting up servers, Docker, Artifactory, FIP, Controller, etc  
 
-## Guides and Whitepapers
+
+## Special Topics
 [Multi-tenanted sites](https://docs.google.com/document/d/1TGQZ-N4vgMoodRaW9P5G4-_ssvOmluQIaZRTSHodm94/edit?usp=sharing)  
 [[Guide to using MultiTenantInterceptor]]  
 [[Guide to using MultiTenantByUrl]] (August 2014)  
@@ -12,8 +39,9 @@
 [[Continuous Integration]] (WIP May 2014)  
 [[Using AngularJS]]
 
+--
+
 ## Designing Pages / Designer
-[[Why the "Powered By Tooltwist" widget is important]]  
 
 
 ## Programming / Workbench
@@ -30,16 +58,6 @@
 [Improving DB calls by using PreparedStatement](https://github.com/tooltwist/documentation/wiki/Improving-DB-calls-by-using-PreparedStatement)
 
 ## Testing
-[[Testing Overview]]  
-[[Behaviour Driven Development (BDD)]]  
-[[Unit and Performance testing with JUnit]]  
-[[Browser testing using Selenium]]  
-[[Unit testing using Mocha]]  
-[[Performance testing using JMeter]]  
-[[Infrastructure tests]]  
-[Setting up Selenium Web Driver](https://github.com/tooltwist/documentation/wiki/How-To-Setup-:-Selenium-Web-Driver)  
-[Setting up Selenium Automation(ToolTwist)](https://github.com/tooltwist/documentation/wiki/How-To-Setup-Selenium-Automation(ToolTwist))  
-[[Agile Testing Quadrants]]
 
 
 ## Designer Configuration
