@@ -17,11 +17,11 @@
 [[obsolete guides|Obsolete Support Guides]],
 [[Infrastructure tests]].  
 
-Technologies: [[gradle|Gradle for v8.4]],
+technologies: [[gradle|Gradle for v8.4]],
 [[artifactory|Artifactory]]/[[Continuous Integration]],
 [[circleCi|CircleCI for v8.4]].  
 
-New: [[Docker]], [[coreos|CoreOS Experimentation and Notes]], [[protractor|Protractor]].
+new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]], [[protractor|Protractor]].
 
 
 ## Miscellaneous
