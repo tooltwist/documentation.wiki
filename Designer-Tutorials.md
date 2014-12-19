@@ -2,6 +2,8 @@
 
 
 [[Web Project workflow - Creation through to Deployment]]
+[[Proposed Steps for Creating a Widget]]  
+
 
 
 
