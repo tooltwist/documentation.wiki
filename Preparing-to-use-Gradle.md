@@ -1,3 +1,7 @@
+***Note: This is obsolete. See [[Gradle-for-v8.4]]***
+
+
+
 [Back](Deploying-with-the-v8.3-Controller)  
 
 #### Installing Gradle
