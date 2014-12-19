@@ -1,7 +1,4 @@
-***Obsolete***
-
-
-See [[Web-Project-workflow---Creation-through-to-Deployment]].
+***Obsolete - see [[Web Project workflow - Creation through to Deployment]]***  
 
 
 1) In the Tooltwist Workbench menubar, Select File -> New -> Folder and choose webdesign project. Specify the name of the folder and click Finish.  
