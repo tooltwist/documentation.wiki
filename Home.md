@@ -5,6 +5,8 @@
 ## ToolTwist Workbench / Programming
 [[Tutorials|Workbench Tutorials]], [[unit testing|Unit Testing]], [[guides|Programming Topics]].  
 
+## Documenting
+[[Standard documentation directories|Standard Directories]] and how to create them automatically.  
 
 ## Testing
 [[Overview|Testing Overview]], [[selenium|Selenium Topics]], [[BDD|Behaviour Driven Development (BDD)]], [[agile quadrants|Agile Testing Quadrants]],
