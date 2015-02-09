@@ -1,3 +1,6 @@
+#### Obsolete, see https://github.com/tooltwist/documentation/wiki/Artifactory-for-v8.4   
+
+
     apply plugin: 'java'  
     apply plugin: 'eclipse'  
     apply plugin: 'artifactory'  
