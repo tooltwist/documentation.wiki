@@ -1,24 +1,14 @@
 Up till v8.1 ToolTwist has used log4j as it's industry standard logging library. In v8.1 it's time to upgrade to the newer _logback_ library (initiated by the same developer).
 
-### Step 1 - Maven configuration
+### Step 1 - Gradle configuration
 
-In the pom.xml file, remove reference to log4j and add the following lines to the dependencies:
+In the _build.gradle_ file, remove reference to log4j and add the following lines to the dependencies:
 
-	<dependency>
-            <groupId>ch.qos.logback</groupId>
-            <artifactId>logback-core</artifactId>
-            <version>0.9.30</version>
-        </dependency>
-        <dependency>
-            <groupId>ch.qos.logback</groupId>
-            <artifactId>logback-classic</artifactId>
-            <version>0.9.30</version>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>1.6.2</version>
-        </dependency>
+        // Dependancies
+        ...
+        compile group: 'ch.qos.logback', name: 'logback-core', version: '0.9.30'
+        compile group: 'ch.qos.logback', name: 'logback-classic', version: '0.9.30'
+        compile group: 'org.slf4j', name: 'slf4j-api', version: '1.6.2'
 
 ### Step 2 - Import statements
 
