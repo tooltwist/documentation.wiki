@@ -33,8 +33,8 @@ For these instructions we'll add a project named `bumblebee`.
       Checksum Policy: Verify against client checksums  
       Maven Snapshot Version Behavior: Unique  
       Max Unique Snapshots: 3  
-      Handle Releases: YES  
-      Handle Snapshots: NO  
+      Handle Releases: NO  
+      Handle Snapshots: YES  
 
 5. Go to Admin Tab -> Permissions and add a new _Permissions Target_:  
       Name: `bumblebee-repositories`  
