@@ -40,7 +40,11 @@ In Eclipse take note of the 3rd party jars used by the project. We won't be usin
 
 It's a good idea to take a screen shot of the Build Path libraries in Eclipse, for later reference.
 
-Update the dependencies section of build.gradle, then load the dependencies into Eclipse:
+Update the dependencies section of build.gradle. If you aren't sure where to find the jar for a class, this video might help:
+
+[![Finding jars for missing classes](http://img.youtube.com/vi/PCTEQl2MXho/0.jpg)](http://youtu.be/PCTEQl2MXho)
+
+Once you are finished, load the dependencies into Eclipse:
 
     $ gw eC eclipse              (gradlew eclipseClean eclipse)
 
