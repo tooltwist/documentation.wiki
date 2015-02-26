@@ -14,7 +14,7 @@
 [[performance testing|Performance testing]].
 
 
-## Support / Infrastructure
+## DevOps
 [[Introduction|Infrastructure]],
 [[guides|Support Guides]],
 [[obsolete guides|Obsolete Support Guides]],
