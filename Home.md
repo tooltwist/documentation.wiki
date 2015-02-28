@@ -15,10 +15,7 @@
 
 
 ## DevOps
-[[Introduction|Infrastructure]],
-[[guides|Support Guides]],
-[[obsolete guides|Obsolete Support Guides]],
-[[Infrastructure tests]].  
+[[Infrastructure |Infrastructure]], [[Infrastructure tests]].  
 
 technologies: [[gradle|Gradle for v8.4]],
 [[artifactory|Artifactory]]/[[Continuous Integration]],
