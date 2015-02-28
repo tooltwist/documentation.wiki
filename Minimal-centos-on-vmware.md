@@ -1,7 +1,3 @@
-***Please Note:***  
-***These steps are NOT normally used.***  
-***To set up a server for ToolTwist, see [Fast Configuration of ToolTwist servers](https://github.com/tooltwist/tooltwist-ansible).***  
-  
 
 ####
 
