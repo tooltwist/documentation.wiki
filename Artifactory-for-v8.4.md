@@ -71,6 +71,14 @@ For these instructions we'll add a project named `bumblebee`.
   On the _Advanced Settings_ tab:  
       Username: office-artifactory  
       Password: fi...op  
+      **important**  
+      Retrieval Cache Period: 0  
+      Missed Retrieval Cache Period: 0  
+      (scroll down)  
+      Eagerly Fetch Jars: YES  
+      Eagerly fetch sources: YES  
+      List remote folder items: YES  
+      Synchronize Artifactory properties: YES  
 
   Press the Test button to check the connection.  
 
