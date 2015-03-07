@@ -34,4 +34,7 @@ The fix is like this:
 		}
     }
 
+
+#### Prerequisites
+This fix works since `ttWbd-8.4.0-20150307.042014-14.jar`.
 ---
