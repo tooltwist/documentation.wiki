@@ -6,10 +6,12 @@ All Mustache widget receive a property named `PAGE:DESIGNER_MODE` that can be us
 The appearance may not be exactly the same as in production, but it best if it looks at least similar.
 
     [[#PAGE:DESIGNER_MODE]]
-      <input type="text" placeholder="Username" size="35" disabled="disabled">
+        <!-- HTML for the Designer -->
+        <input type="text" placeholder="Username" size="35" disabled="disabled">
     [[/PAGE:DESIGNER_MODE]]
     [[^PAGE:DESIGNER_MODE]]
-      <input type="text" placeholder="Username" size="35" class="form-control" name="search" id="search" value="{{username}}">
+        <!-- HTML for Production -->
+        <input type="text" placeholder="Username" size="35" class="form-control" name="search" id="search" value="{{username}}">
     [[/PAGE:DESIGNER_MODE]]
 
 
