@@ -14,7 +14,7 @@ The correct way to handle exceptions is to trap _only_ the exceptions thrown by 
 
     try {
         ...
-    } catch (CloudmallException, XocException e) {
+    } catch (MyAppException, XpcException e) {
         ...
     }
 
