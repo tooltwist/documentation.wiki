@@ -1,4 +1,4 @@
-All Mustache widget receive a property named `PAGE:DESIGNER_MODE` that can be used to determine if they are being rendered for the Designer. This gives the template to ability to produce output specific to the Designer:
+All Mustache widget receive a property named `DESIGNER_MODE` that can be used to determine if they are being rendered for the Designer. This gives the template to ability to produce output specific to the Designer:
 
 * Has no interaction, so it will not interfere with the Designer's drag and drop. (e.g. fields are disabled)
 * Only uses classes available in the Designer.
