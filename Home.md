@@ -36,6 +36,7 @@ new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]]
 ## Phil's Programming tips
 [[Making Mustache widgets look good in the Designer]]  
 [[Images, the Designer, and Drag and Drop]]  
+[[Do not bury exceptions]]  
 [[Never trap java.lang.Exception]]  
 
 
