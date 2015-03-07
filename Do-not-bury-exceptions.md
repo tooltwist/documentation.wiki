@@ -37,7 +37,7 @@ When ToolTwist detects an exception, a small dot also appears next to the "Power
 
 #### Specific error messages  
 
-If you must catch and handle an exception in order for the application to recover from the error, you can report the error to ToolTwist using the following code:
+If you _must_ bury an exception in order for the application to recover from the error, you can report the error to ToolTwist using the following code:
 
     WbdSession.addError(ud.getCredentials(), this.getClass().getName(), e);
 
