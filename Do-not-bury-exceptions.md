@@ -9,7 +9,7 @@ As an example of **bad** coding, consider the following code in a view helper:
 	@Override
 	public XData preFetch(UimData ud) throws Exception {
 		try {
-		        /* do something */
+			/* do something */
 		} catch (SomeException e) {
 			logger.error("Failed to do xyz.", e);
 		}
@@ -18,13 +18,23 @@ As an example of **bad** coding, consider the following code in a view helper:
 
 In this case, an error is written to the log file, but there is no other indication that a problem has occurred.
 
-If the exception handling is simply removed, the exception passes back out from the preFetch() method and gets handled correctly. If you wish to provide more useful information, than throw a new exception containing that information. You might wish to add the stack trace of the original exception.
+If the exception handling is simply removed, the exception passes back out from the preFetch() method and gets handled correctly.
+
+
+	@Override
+	public XData preFetch(UimData ud) throws Exception {
+		/* do something */
+		return null;
+	}
+
+
+If you wish to provide more useful information, than throw a new exception containing that information. You might wish to add the stack trace of the original exception.
 
 
 	@Override
 	public XData preFetch(UimData ud) throws Exception {
 		try {
-		        /* do something */
+			/* do something */
 		} catch (SomeException e) {
 			MyAppException exception = new MyAppException("Failed to do xyz.", e);
 			exception.setStackTrace(e.getStackTrace());
