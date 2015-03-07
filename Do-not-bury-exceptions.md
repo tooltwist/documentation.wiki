@@ -27,8 +27,11 @@ If the exception handling is simply removed, the exception passes back out from 
 		return null;
 	}
 
+When ToolTwist detects an exception, a small dot also appears next to the "Powered by ToolTwist" icon, so a developer is aware an error occurred. In development mode clicking on the dot will provide full details of the problem, from the web browser, without the need to dig through log files. See [[Why the "Powered By Tooltwist" widget is important]] for more information.
 
-If you wish to provide more useful information, than throw a new exception containing that information. You might wish to add the stack trace of the original exception.
+  ![Popup](https://raw.github.com/tooltwist/documentation/master/images/poweredBy-runtimeDot.png)
+
+If you wish to provide more useful information, then throw a new exception containing that information. You might wish to add the stack trace of the original exception.
 
 
 	@Override
@@ -42,8 +45,6 @@ If you wish to provide more useful information, than throw a new exception conta
 		}
 		return null;
 	}
-
-When ToolTwist detects an exception, a small dot also appears next to the "Powered by ToolTwist" icon, so a developer is aware an error occurred. See [[Why the "Powered By Tooltwist" widget is important]]. In development mode clicking on the dot will provide full details of the problem, from the web browser, without the need to dig through log files.
 
 #### Specific error messages  
 
