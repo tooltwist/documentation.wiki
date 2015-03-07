@@ -5,14 +5,24 @@ All Mustache widget receive a property named `PAGE:DESIGNER_MODE` that can be us
 
 The appearance may not be exactly the same as in production, but it best if it looks at least similar.
 
-    [[#PAGE:DESIGNER_MODE]]
+    [[#DESIGNER_MODE]]
         <!-- HTML for the Designer -->
         <input type="text" placeholder="Username" size="35" disabled="disabled">
-    [[/PAGE:DESIGNER_MODE]]
-    [[^PAGE:DESIGNER_MODE]]
+    [[/DESIGNER_MODE]]
+    [[^DESIGNER_MODE]]
         <!-- HTML for Production -->
         <input type="text" placeholder="Username" size="35" class="form-control" name="search" id="search" value="{{username}}">
-    [[/PAGE:DESIGNER_MODE]]
+    [[/DESIGNER_MODE]]
 
 
 Note that for the mustache template to be used in the Designer, if you are using a custom widget you must not have a `renderForDesigner()` function.
+
+
+
+#### Prerequisites
+
+This fix works since `ttWbd-8.4.0-20150307.042014-14.jar`.
+
+For prior versions, use `PAGE:DESIGNER_MODE` instead of `DESIGNER_MODE`.
+
+---
