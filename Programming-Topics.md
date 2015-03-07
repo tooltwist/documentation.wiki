@@ -11,6 +11,7 @@
 [[Mustache Widgets]] (v8.2)  
 [[Mustache Containers]]  
 [[Mustache Pages]]  
+[[Making Mustache widgets look good in the Designer]]  
 
 
 #### Multi-tenanted sites
