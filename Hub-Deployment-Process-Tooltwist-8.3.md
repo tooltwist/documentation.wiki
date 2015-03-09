@@ -10,7 +10,7 @@
 - Grunt
 - Esprima
 
-**To check the prerequisites run the command below in your terminal.**
+**To check the pre-requisites run the command below in your terminal.**
 
 - $ node --version
 - $ javac -version
