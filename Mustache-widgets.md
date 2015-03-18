@@ -1,6 +1,6 @@
 [Mustache](http://mustache.github.io) is a templating language that can be used as an alternative to replace ToolTwist's traditional snippets. It provides two important differences:
 
-* There are no snippet variables passed to the template. All variables used within the template must be provided by the ViewHelper class (previously called a Production Helper).
+* There are no snippet variables passed to the template. All variables used within the template must be provided by a ViewHelper class (previously called a Production Helper).
 
 * Mustache provides _logic-less_ templating. In other words, there is no equivalent of the `<% ... %>` found in JSPs. There is the ability for looping, and conditional insertion of code, but it must be based upon values of a variable provided by the ViewHelper.
 
@@ -8,9 +8,9 @@
 
 The advantage of the Mustache approach is that all logic gets pushed up into the ViewHelper class, rather than being split between the Widget class, a production helper class, and the snippet. This simplifies development, but also allows the programming work and the web design work to be carried out independently.
 
-Note (June 2013): we are in the process of renaming production helpers to be view helpers. This name is more consistent with Mustache, and more correctly represents the _View_ part of the MVC and similar application models.
+Production helpers are now called "view helpers", but their functionality and purpose remains the same. This name is more consistent with Mustache, and more correctly represents the _View_ part of the MVC and similar application models.
 
-Another advantage of Mustache is language agnostic:
+Another advantage of Mustache is that it is language agnostic:
 - The generated code in HTML/CSS/Javascript, without any embedded Java logic, and this will allow ToolTwist to generate to non-Java environments (e.g. Node.js).
 - Mustache template engines are available in many languages, including Javascript, meaning that we can also use Mustache to generate code from within the browser.
 
@@ -18,19 +18,11 @@ Another advantage of Mustache is language agnostic:
 Before reading further, it's probably best to become familiar with Mustache template syntax [here](http://mustache.github.io/mustache.5.html). It only takes a few minutes.
 
 ## Create a simple widget using Mustache
-If your widget is simple and requires no specific logic or data access, there is no need to write any Java code. Simply create a new widget directory containing these files:
+In the Designer, select _File->New..._ and select the _Mustache Widget_ option.
 
-    $ ls -l widgets/cloudmall_widgets/siteMenu/0.1
-    total 32
-    -rw-r--r--  1 philipcallender  wheel  890 16 Jun 12:15 conf.xml
-    -rw-r--r--  1 philipcallender  wheel    0 16 Jun 12:15 cssHeader.css
-    -rw-r--r--  1 philipcallender  wheel  668 28 May 10:20 input.json
-    -rw-r--r--  1 philipcallender  wheel  104 16 Jun 12:15 jsHeader.js
-    -rw-r--r--  1 philipcallender  wheel  524 16 Jun 12:15 template.mustache
+The `template.mustache` file can be edited as a regular HTML file containing Mustache variables.
 
-Note  (June 2013): In the near future, we should be able to use the Tooltwist designer create these simple widgets, without using the workbench.
-
-The files cssHeader.css and jsHeader.js contain CSS and Javascript to be included in the generated page, and input.json contains mock data that will be fed into the template when the widget is displayed in the Designer.
+The files `cssHeader.css` and `jsHeader.js` contain CSS and Javascript to be included in the generated page, and `input.json` contains mock data that will be fed into the template when the widget is displayed in the Designer.
 
 In the conf.xml, rather than specifying a Java widget class we have written, we specific the GenericMustacheWidget class.
 
@@ -54,8 +46,10 @@ In the conf.xml, rather than specifying a Java widget class we have written, we 
         </editableSnippet>
     </widget>
 
-## When a ViewHelper is required
-If your snippet requires any variables - whether it be data access, parameters from the widget, or the result of some sort of screen logic - then you will need to create a view helper class. The view helper passes values to the template via standard getter functions. For example, if the template is:
+## Using a ViewHelper
+If your tempate requires any variables - whether it be related to data access, parameters from the widget, or the result of some sort of screen logic - then you will need to create a view helper class. This is created in exactly the same manner as any other class that extends tooltwist.wbd.ViewHelper (or tooltwist.wbd.ProductionHelper).
+
+The view helper passes values to the template via standard getter functions. For example, if the template is:
 
     My name is {{name}}.
 
@@ -71,31 +65,31 @@ then the resulting code would be
 
 Pretty simple. The view helper functions may also return Hash and List objects. Details and examples can be found [here](https://github.com/spullara/mustache.java). As a rule of thumb though, try to keep the object types simple.
 
-Note (June 2013): We'll soon add the ability to return XData directly to the template. This will allow the template to access XML and JSON data directly, which is particularly useful when displaying data returned by an XDS.
+## Generate, Runtime and Browser templates
+The Mustache template has the ability to be used on three different occasions.
+
+* Variables using the default delimiters {{ and }} are used when the page is accessed by a user.
+
+* Variables surrounded by [[ and ]] are used at the time the page is _generated_.
+
+* Variables surrounded by << and >> are ignored, so pass unaffected through to the browser, where they can be used as client-side Mustache templates.
+
+
+## Other Topics
+
+[[Adding Drop areas to Mustache widgets]]  
+[[Creating Page templates with Mustache]]  
+[[Creating One-Off pages with Mustache]]  
 
 
 
-
-
-properties, rather than snippet params
-- Must use XData.htmlString(value);
-
-generate vs runtime
-
-test data
-
-config file
+## To be completed...
 
 code inserters
 - super().getCodeInserters
 - don't define the view helper
 
 page data
-
-view helper
-- getters/setters
-- returning XData
-
 
 Mustache variables
 From the widget
