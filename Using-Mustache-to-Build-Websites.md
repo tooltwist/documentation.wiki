@@ -3,10 +3,11 @@ Since version 8.2 the ToolTwist Designer allows widgets to be defined using [Mus
 
 [[Why Mustache?]]  
 [[Creating a Widget with Mustache]]  
-[[Creating a Page Template with Mustache]]  
+[[Creating a Template for Pages using Mustache]]  
 [[Creating a One-Off Page with Mustache]]  
 [[Making Mustache widgets look good in the Designer]]  
 [[Using a ViewHelper with a Mustache widget]]  
+[[Adding Drop areas to Mustache widgets]]  
 
 
 
