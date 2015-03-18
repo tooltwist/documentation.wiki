@@ -97,8 +97,4 @@ TT session
 view helper
 
 
-## Links
-http://mustache.github.io  
-https://github.com/spullara/mustache.java  
-http://mustache.github.io/mustache.5.html
 
