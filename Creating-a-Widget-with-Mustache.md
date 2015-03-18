@@ -1,4 +1,4 @@
-## Create a simple widget using Mustache
+
 In the Designer, select _File->New..._ and select the _Mustache Widget_ option.
 
 The `template.mustache` file can be edited as a regular HTML file containing Mustache variables.
