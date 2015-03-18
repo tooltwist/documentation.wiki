@@ -23,4 +23,22 @@ http://www.javarants.com/2011/10/09/new-features-and-extensions-in-mustache-java
 http://www.javarants.com/2010/05/03/the-ideal-web-application-templating-system/  
 http://www.javarants.com/2010/06/16/building-the-ideal-web-application-template-engine/  
 
+
+
+### To be completed...
+
+code inserters
+- super().getCodeInserters
+- don't define the view helper
+
+page data
+
+Mustache variables
+From the widget
+TT session
+view helper
+
+
+
+
 --
