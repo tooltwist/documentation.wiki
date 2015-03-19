@@ -10,7 +10,7 @@ This is a simple process.
 
 1. Convert the widget into a page by editing `conf.xml` and modifying the _widgetClass_ definition.
 
-    <widgetClass>tooltwist.wbd.MustachePageWidget</widgetClass>
+        <widgetClass>tooltwist.wbd.MustachePageWidget</widgetClass>
 
 1. Reload the widget definition using the _Misc->Reload Cache_ menu option.
 
