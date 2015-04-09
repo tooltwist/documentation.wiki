@@ -33,6 +33,7 @@ new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]]
 [[ToolTwist Controller]]  
 [The private Tooltwist wiki](https://github.com/tooltwist/private/wiki)  
 [[Editing the wiki on your local machine]]  
+[[Web API Design]]
 
 ## Phil's Programming tips
 [[Making Mustache widgets look good in the Designer]]  
