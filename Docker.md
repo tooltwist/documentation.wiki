@@ -2,3 +2,6 @@
 
 [Linking Docker containers](https://docs.docker.com/userguide/dockerlinks/)  
 
+[[Running SOLR in Docker]]  
+
+
