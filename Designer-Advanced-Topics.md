@@ -5,3 +5,8 @@
 [[Add px in css for frames]]   
 [[Promoting webdesigns through to production]]  
 [[Bypassing the menu]]  
+
+## Solving Issues with the Standalone Designer (ToolTwist CLI)  
+While there are is no standard process for solving unexpected problems, the following examples might give insight into how the Designer works.
+
+[[Scenario #1|ToolTwist CLI debugging example 1]]  
