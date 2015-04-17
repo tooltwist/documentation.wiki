@@ -74,5 +74,38 @@
 
   Once again the server again starts correctly, but isn't available from the browser, and the log file reveals nothing interesting.
 
+#### Comparing to ttdemo  
+When starting the Designer for ttdemo the output is quite different, from the _tomcatRun:_ onwards.
 
+          :tomcatRunSLF4J: Class path contains multiple SLF4J bindings.
+          SLF4J: Found binding in [jar:file:/Users/philipcallender/.gradle/wrapper/dists/gradle-1.10-bin/6oa4rff9viiqskhgd6uns5v1f8/gradle-1.10/lib/logback-classic-1.0.13.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+          SLF4J: Found binding in [jar:file:/Users/philipcallender/.gradle/caches/modules-2/files-2.1/ch.qos.logback/logback-classic/0.9.30/3dc754111cfa4cb622a973cd8244378a4bf56612/logback-classic-0.9.30.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+  SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+          
+          
+          >>>>>>>>>>>>>>>>>> Tooltwist Startup Commencing <<<<<<<<<<<<<<<<<<
+          >>>>>>   This is tooltwist.misc.LoadConfigsServlet.
+          >>>>>>   Obtaining env-entry for TOOLTWIST_HOME from JNDI (e.g. web.xml)
+  javax.naming.NameNotFoundException: Name [TOOLTWIST_HOME] is not bound in this Context. Unable to find [TOOLTWIST_HOME].
+          >>>>>>   * Not found, falling back on -D JVM property.
+          >>>>>>   * TOOLTWIST_HOME = /private/tmp/,ttdemo/.tooltwist/site-conf
+          >>>>>>   Will reconfigure logback if config file found
+          >>>>>>   * Looking for (local file: /private/tmp/,ttdemo/.tooltwist/site-conf/conf/logback.xml)
+          >>>>>>   * Found - reconfiguring logback.
+          >>>>>>   Loading filemap if it's not already loaded
+          >>>>>>   * Filemap loaded.
+          >>>>>>   Will log test messages immediately after the next line (debug, info, trace, warn, and error)
+          >>>>>>>>>>>>>>>>>> Tooltwist Startup Finished <<<<<<<<<<<<<<<<<<<<<
+          
+          Started Tomcat Server
+             ...
+
+For rpdata-myrp-webdesign.git the whole section labelled 'Tooltwist Startup Commencing' is missing:
+ 
+          :tomcatRun
+          Download http://repo.tooltwist.com/artifactory/rpdata-all-in-one/com/tooltwist/rpdata-hub/1.0.2-SNAPSHOT/rpdata-hub-1.0.2-20150417.020000-28.jar
+          Started Tomcat Server
+             ...
+
+This message is displayed immediately the ttsvr web design project starts. The fact it isn't displayed, and also that there is the missing log file for ttsvr, indicates that there is a problem starting ttsvr.
 
