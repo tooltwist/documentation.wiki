@@ -11,5 +11,5 @@ Work In Progress
 
 
 
-        $ docker login -u tooltwist -p 'fizzle&pop' -e 'philip.callender@tooltwist.com'
+        $ docker login -u tooltwist -p <password> -e <email-address>
         push to Docker hub
