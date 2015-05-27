@@ -48,7 +48,7 @@ For these instructions we'll add a project named `bumblebee`.
 
 #### Step B - add to office server
 
-1. Log on to http://officerepo.local.
+1. Log on to http://officerepo.local:8081/artifactory/.
 
 2. Go to Admin Tab -> Repositories
 
