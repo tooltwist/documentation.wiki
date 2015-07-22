@@ -4,17 +4,9 @@ Each plugin equates to a specific jar file. By default the command line Designer
 
 1. Include the jar file dependancy in the gradle build. It is important that only one plugin is included, as they have identical packages and classes.
 
-1. Define the plugin in `site-conf/config/tooltwist.xml`.
+1. Specify an appropriate login page is defined. For example, sometimes a password is required, and other times not.
 
-        <project>
-            <name>ttsec-standaloneDesigner</name>
-            <type>directory</type>
-            <path>ttsec-standaloneDesigner/config</path>
-        </project>
-
-1. Check that an appropriate login page is defined.
-
-        <loginUrl>/tooltwist/basic/login-systemUser.jsp</loginUrl>
+1. Define the plugin in `site-conf/config/tooltwist.xml` as a regular project.
 
 1. If a database is used, ensure that it is running and can be accessed.
 
