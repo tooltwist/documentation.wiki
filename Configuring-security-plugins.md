@@ -11,8 +11,8 @@ Each plugin equates to a specific jar file. By default the command line Designer
 1. If a database is used, ensure that it is running and can be accessed.
 
 
-## The standalone designer
-This plugin does not ask the user for a password, and uses their login name as their user id.
+## Standalone Plugin
+This plugin does not ask the user for a password. It is used for the command line (CLI) version of Tooltwist, and uses the current user's username as their userId.
 
 The `build.gradle` should contain the following definitions:
 
@@ -64,6 +64,12 @@ In `tooltwist.xml` these definitions should be used:
         ...
         <projectLayer>ttsec</projectLayer>
     </webapp>
+
+## Tooltwist-auth Plugin
+
+This plugin checks a user against a tooltwist-auth database, using it's RESTful API.
+
+(work in progress)
 
 ---
 
