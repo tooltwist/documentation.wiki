@@ -6,11 +6,11 @@ Each plugin equates to a specific jar file. By default the command line Designer
 
 1. Define the plugin in `site-conf/config/tooltwist.xml`.
 
-    <project>
-        <name>ttsec-standaloneDesigner</name>
-        <type>directory</type>
-        <path>ttsec-standaloneDesigner/config</path>
-    </project>
+        <project>
+            <name>ttsec-standaloneDesigner</name>
+            <type>directory</type>
+            <path>ttsec-standaloneDesigner/config</path>
+        </project>
 
 1. Check that an appropriate login page is defined.
 
@@ -24,11 +24,11 @@ This plugin does not ask the user for a password, and uses their login name as t
 
 The `build.gradle` should contain the following definitions:
 
-        // Provide a security plugin
-        compile group: 'com.tooltwist', name: 'ttsec-standaloneDesigner', version: TOOLTWIST_VERSION, transitive: true, changing: true
-        zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-config@zip"
-        zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-widgets@zip"
-        zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-webcontent@zip"
+    // Provide a security plugin
+    compile group: 'com.tooltwist', name: 'ttsec-standaloneDesigner', version: TOOLTWIST_VERSION, transitive: true, changing: true
+    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-config@zip"
+    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-widgets@zip"
+    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-webcontent@zip"
 
 
 In `tooltwist.xml` these definitions should be used:
@@ -52,11 +52,11 @@ This plugin uses a Mysql database to store user names and passwords. This databa
 
 In `build.gradle` the following dependencies should be defined:
 
-        // Provide a security plugin
-        compile group: 'com.tooltwist', name: 'ttsec-standaloneDesigner', version: TOOLTWIST_VERSION, transitive: true, changing: true
-        zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-config@zip"
-        zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-widgets@zip"
-        zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-webcontent@zip"
+    // Provide a security plugin
+    compile group: 'com.tooltwist', name: 'ttsec-standaloneDesigner', version: TOOLTWIST_VERSION, transitive: true, changing: true
+    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-config@zip"
+    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-widgets@zip"
+    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-webcontent@zip"
 
 In `tooltwist.xml` these definitions should be used:
 
@@ -74,5 +74,4 @@ In `tooltwist.xml` these definitions should be used:
     </webapp>
 
 ---
-
 
