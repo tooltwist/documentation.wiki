@@ -45,17 +45,17 @@ This plugin uses a Mysql database to store user names and passwords. This databa
 In `build.gradle` the following dependencies should be defined:
 
     // Provide a security plugin
-    compile group: 'com.tooltwist', name: 'ttsec-standaloneDesigner', version: TOOLTWIST_VERSION, transitive: true, changing: true
-    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-config@zip"
-    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-widgets@zip"
-    zipConfiguration "com.tooltwist:ttsec-standaloneDesigner:${TOOLTWIST_VERSION}:tooltwist-webcontent@zip"
+    compile group: 'com.tooltwist', name: 'ttsec-mysql', version: TOOLTWIST_VERSION, transitive: true, changing: true
+    zipConfiguration "com.tooltwist:ttsec-mysql:${TOOLTWIST_VERSION}:tooltwist-config@zip"
+    zipConfiguration "com.tooltwist:ttsec-mysql:${TOOLTWIST_VERSION}:tooltwist-widgets@zip"
+    zipConfiguration "com.tooltwist:ttsec-mysql:${TOOLTWIST_VERSION}:tooltwist-webcontent@zip"
 
 In `tooltwist.xml` these definitions should be used:
 
     <loginUrl>/tooltwist/basic/login.jsp</loginUrl>
 
     <project>
-        <name>ttsec</name>
+        <name>ttsec-mysql</name>
         <type>directory</type>
         <path>ttsec-mysql/config</path>
     </project>
