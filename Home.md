@@ -22,7 +22,7 @@ technologies: [[gradle|Gradle for v8.4]],
 [[artifactory|Artifactory]]/[[Continuous Integration]],
 [[circleCi|CircleCI for v8.4]].  
 
-new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]], [[protractor|Protractor]].
+new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]], [[protractor|Protractor]].  
 [[Setting up a ToolTwist On-Demand server]]  
 
 ## Miscellaneous
