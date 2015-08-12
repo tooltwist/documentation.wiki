@@ -46,26 +46,26 @@ This is a Docker container that receives all unmapped requests to the server. Fo
 
 1. You may need to wait for the DNS entries set above to propagate around the Internet.
 
-    $ ping www.myhost.com
-    PING parkingpage.namecheap.com (199.59.166.109) 56(84) bytes of data.
+      $ ping www.myhost.com
+      PING parkingpage.namecheap.com (199.59.166.109) 56(84) bytes of data.
 
   If it shows the correct IP address you are ready to continue...
 
 1. Download the scripts
 
-    $ cd /root
-    $ git clone https://github.com/tooltwist/tooltwist-spawner.git
+      $ cd /root
+      $ git clone https://github.com/tooltwist/tooltwist-spawner.git
 
 1. Start the proxy
 
-    $ cd tooltwist-spawner
-    $ ./start-proxy.sh
+      $ cd tooltwist-spawner
+      $ ./start-proxy.sh
 
   If you now point your browser to http://**www**.myhost.com, you should see an error (503 Service Temporarily Unavailable).
 
 1. Start the test container:
 
-    $ ./start-hello.sh
+      $ ./start-hello.sh
 
 
   If you run `docker ps` you should see containers for `hello` and `proxy`.
@@ -75,13 +75,10 @@ This is a Docker container that receives all unmapped requests to the server. Fo
 
 1. Now build and run the Docker image for the spawner:
 
-    $ cp env.sh-linux env.sh
-    $ vi env.sh     (set the HOSTNAME to the DNS domain you created previously)
-    $ ./build.sh
-
-  Start the spawner:
-
-    $ ./start-spawner.sh
+      $ cp env.sh-linux env.sh
+      $ vi env.sh     (set the HOSTNAME to the DNS domain you created previously)
+      $ ./build.sh
+      $ ./start-spawner.sh
 
   If you go to an unknown page such as `http://whatever.myhost.com` you should receive an error ().
 
