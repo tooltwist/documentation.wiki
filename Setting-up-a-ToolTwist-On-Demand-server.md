@@ -32,17 +32,7 @@ By default, this server will create a new instance any time an unrecognised URL 
 
       $ mkdir /root/volumes
 
-#### docker-designer  
-Prepare a docker image for ToolTwist:
-
-    $ cd /root
-    $ git clone https://github.com/tooltwist/docker-designer.git
-    $ cd docker-designer
-    $ cp env.sh-digitalocean env.sh
-    $ ./build.sh
-
-#### tooltwist-spawner
-This is a Docker container that receives all unmapped requests to the server. For example _somejunk_.fickle.ninja. It peels off the subdomain name, and fires up a new docker-designer container to handle the requests.
+#### Wait for the DNS entry to propagate
 
 1. You may need to wait for the DNS entries set above to propagate around the Internet.
 
@@ -50,6 +40,8 @@ This is a Docker container that receives all unmapped requests to the server. Fo
         PING parkingpage.namecheap.com (199.59.166.109) 56(84) bytes of data.
 
   If it shows the correct IP address you are ready to continue...
+
+#### Start and test the proxy
 
 1. Download the scripts
 
@@ -73,6 +65,41 @@ This is a Docker container that receives all unmapped requests to the server. Fo
   If you refresh your browser you should now be able to see a web page (Hello world! My hostname is ...)
 
 
+#### docker-designer  
+
+1. Prepare a docker image for ToolTwist:
+
+      $ cd /root  
+      $ git clone https://github.com/tooltwist/docker-designer.git  
+      $ cd docker-designer  
+      $ cp env.sh-digitalocean env.sh  
+      $ ./build.sh  
+
+1. Check the image
+
+      $ ./start.sh junk1  
+
+  If you got to `http://junk1.myhost.com/ttsvr/login` you will initially get an error (502 Bad Gateway). If you wait a minute or two and refresh you should see the ToolTwist login page. You can check the container's startup using this command:
+
+      $ docker logs designer-junk1
+
+  You can check the output from Tomcat using:
+
+      $ tail -f tail -f /root/volumes/logs-junk1/tooltwist.out
+
+
+
+  This should start the image - check it is running in Docker:
+
+      $ 
+
+
+#### tooltwist-spawner
+This is a Docker container that receives all unmapped requests to the server. For example _somejunk_.fickle.ninja. It peels off the subdomain name, and fires up a new docker-designer container to handle the requests.
+
+
+
+
 1. Now build and run the Docker image for the spawner:
 
         $ cp env.sh-linux env.sh  
@@ -86,7 +113,7 @@ This is a Docker container that receives all unmapped requests to the server. Fo
         Domain is whatever.myhost.com 
         Starting server for user whatever.
 
-  If you refresh the page immediately you will probably get a 503 error, but after about a minute the server should be started and you will see the ToolTwist login screen.
+  If you refresh the page immediately you will probably get a _502 Bad Gateway_ error, but after about a minute the server should be started and you will see the ToolTwist login screen.
 
 
 ## Locking down the Server
@@ -94,16 +121,16 @@ If you wish to prevent new subdomains from being fired up on demand, simply stop
 
     $ docker stop spawner
 
+
+## Volumes attached to Docker images
+The Docker images for the ToolTwist Designer are started with an external volume used to store parts of the filesystem that need to be persisted across a server restart. For example `/volumes/user-philcal` contains the directory where the ToolTwist CLI is run, and `/volumes/logs-philcal` is mapped to ~/site-conf/logs inside the docker container.
+
+
 ## Supporting a Different Domain Name
 
 If you wish to have a different domain name be routed to a Docker container on this server, you can do it by copying and modifying the `start-hello.sh` script. The `VIRTUAL_HOST` environment variable passed to Docker should be the full domain name requests to the server will use.
 
 If you wish to use a Docker image saved on Dockerhub, this name should replace _tutum/hello-world_.
 
-
-## Volumes attached to Docker images
-The Docker images for the ToolTwist Designer are started with an external volume used to store parts of the filesystem that need to be persisted across a server restart. For example `/volumes/user-philcal` contains the directory where the ToolTwist CLI is run, and `/volumes/logs-philcal` is mapped to ~/site-conf/logs inside the docker container.
-
 --
-
 
