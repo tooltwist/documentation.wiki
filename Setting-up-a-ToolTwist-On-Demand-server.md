@@ -26,7 +26,7 @@ By default, this server will create a new instance any time an unrecognised URL 
 
 1. Install git
 
-      $ apt-get install git
+        $ apt-get install git
 
 1. Create a directory for container files.
 
@@ -46,26 +46,26 @@ This is a Docker container that receives all unmapped requests to the server. Fo
 
 1. You may need to wait for the DNS entries set above to propagate around the Internet.
 
-      $ ping www.myhost.com
-      PING parkingpage.namecheap.com (199.59.166.109) 56(84) bytes of data.
+        $ ping www.myhost.com  
+        PING parkingpage.namecheap.com (199.59.166.109) 56(84) bytes of data.
 
   If it shows the correct IP address you are ready to continue...
 
 1. Download the scripts
 
-      $ cd /root
-      $ git clone https://github.com/tooltwist/tooltwist-spawner.git
+        $ cd /root  
+        $ git clone https://github.com/tooltwist/tooltwist-spawner.git
 
 1. Start the proxy
 
-      $ cd tooltwist-spawner
-      $ ./start-proxy.sh
+        $ cd tooltwist-spawner  
+        $ ./start-proxy.sh
 
   If you now point your browser to http://**www**.myhost.com, you should see an error (503 Service Temporarily Unavailable).
 
 1. Start the test container:
 
-      $ ./start-hello.sh
+        $ ./start-hello.sh
 
 
   If you run `docker ps` you should see containers for `hello` and `proxy`.
@@ -75,11 +75,35 @@ This is a Docker container that receives all unmapped requests to the server. Fo
 
 1. Now build and run the Docker image for the spawner:
 
-      $ cp env.sh-linux env.sh
-      $ vi env.sh     (set the HOSTNAME to the DNS domain you created previously)
-      $ ./build.sh
-      $ ./start-spawner.sh
+        $ cp env.sh-linux env.sh  
+        $ vi env.sh     (set the HOSTNAME to the DNS domain you created previously)  
+        $ ./build.sh  
+        $ ./start-spawner.sh  
 
-  If you go to an unknown page such as `http://whatever.myhost.com` you should receive an error ().
+  If you go to an unknown page such as `http://whatever.myhost.com` you should receive details of the new container being started:
+
+        This is the index page.
+        Domain is whatever.myhost.com 
+        Starting server for user whatever.
+
+  If you refresh the page immediately you will probably get a 503 error, but after about a minute the server should be started and you will see the ToolTwist login screen.
+
+
+## Locking down the Server
+If you wish to prevent new subdomains from being fired up on demand, simply stop the spawner container.
+
+    $ docker stop spawner
+
+## Supporting a Different Domain Name
+
+If you wish to have a different domain name be routed to a Docker container on this server, you can do it by copying and modifying the `start-hello.sh` script. The `VIRTUAL_HOST` environment variable passed to Docker should be the full domain name requests to the server will use.
+
+If you wish to use a Docker image saved on Dockerhub, this name should replace _tutum/hello-world_.
+
+
+## Volumes attached to Docker images
+The Docker images for the ToolTwist Designer are started with an external volume used to store parts of the filesystem that need to be persisted across a server restart. For example `/volumes/user-philcal` contains the directory where the ToolTwist CLI is run, and `/volumes/logs-philcal` is mapped to ~/site-conf/logs inside the docker container.
+
+--
 
 
