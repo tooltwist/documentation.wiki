@@ -9,6 +9,7 @@ The steps below prepare containers for these two technologies.
     $ git clone https://github.com/JustAdam/docker-gen-swarm.git
     ...
     $ cd docker-gen-swarm
+    $ mv nginx/ nginx-myproxy
 
 ### Step 2 - Copy certificates  
 Copy the certificates so they can be used by docker-gen to access the swarm master.
@@ -38,7 +39,7 @@ On the last line of the Dockerfile, change this parameter as shown:
 
     $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) build -t docker-gen ./docker-gen  
     ...
-    $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) build -t nginx ./nginx  
+    $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) build -t nginx-myproxy ./nginx-myproxy  
     ...
 
 ### Step 5 - Start the containers
@@ -52,10 +53,11 @@ Now start the containers on the master. Be sure to replace the IP address shown 
 
     $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) run -d --restart=always --name=docker-gen --env=affinity:image==docker-gen:latest --env=DOCKER_HOST=tcp://111.222.333.444:3376 docker-gen
 
-    $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) run -d --restart=always --name=nginx_reverseproxy -p 80:80 --volumes-from=docker-gen nginx
+    $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) run -d --restart=always --name=nginx_reverseproxy -p 80:80 --volumes-from=docker-gen nginx-myproxy
 
 ### Step 6 - Let's see what we've got:
 
+    $ eval `docker-machine env $(cat ../SWARM_NAME)-master)`
     $ docker ps
     CONTAINER ID        IMAGE                        COMMAND                CREATED                  STATUS              PORTS                                        NAMES
     d2ff64887a29        nginx                        "nginx"                Less than a second ago   Up 2 seconds        0.0.0.0:80->80/tcp                           nginx_reverseproxy                
