@@ -10,14 +10,15 @@ The steps below prepare containers for these two technologies.
     ...
     $ cd docker-gen-swarm
 
-### Step 2 - Copy the certificates so they can be used by docker-gen to access the swarm master.
+### Step 2 - Copy certificates  
+Copy the certificates so they can be used by docker-gen to access the swarm master.
 
     $ mkdir docker-gen/certs  
     $ cp ~/.docker/machine/certs/*.pem docker-gen/certs  
 
 
-### Step 3 - Update `docker-gen/Dockerfile` to install docker-gen into the image:
-
+### Step 3 - Update docker-gen/Dockerfile
+Change the Dockerfile to install docker-gen into the image:
     ...
     RUN apt-get update &&     apt-get upgrade -y &&     apt-get clean
     RUN apt-get install -y wget
@@ -29,6 +30,9 @@ The steps below prepare containers for these two technologies.
     ADD certs/ /certs/
     ...
 
+On the last line of the Dockerfile, change this parameter as shown:
+
+    "-notify-sighup=nginx_reverseproxy"
 
 ### Step 4 - Build the Docker containers
 
@@ -47,21 +51,24 @@ Take note of the IP address and use it to set the `DOCKER_HOST` value in `docker
 
 Now start the containers on the master. Be sure to replace the IP address shown below:
 
+    $ eval `docker-machine env --swarm $(cat ../SWARM_NAME)-master`
     $ docker run -d --restart=always --name=docker-gen --env=affinity:image==docker-gen:latest --env=DOCKER_HOST=tcp://111.222.333.444:3376 docker-gen
 
-    $ docker run -d --restart=always --name=dockergenswarm_nginx_1 -p 80:80 --volumes-from=docker-gen nginx
+    $ docker run -d --restart=always --name=nginx_reverseproxy -p 80:80 --volumes-from=docker-gen nginx
 
-### Step 6 - Let's see what we've got
+### Step 6 - Let's see what we've got:
 
     $ docker ps
     CONTAINER ID        IMAGE                        COMMAND                CREATED                  STATUS              PORTS                                        NAMES
-    d2ff64887a29        nginx                        "nginx"                Less than a second ago   Up 2 seconds        0.0.0.0:80->80/tcp                           nginx                
+    d2ff64887a29        nginx                        "nginx"                Less than a second ago   Up 2 seconds        0.0.0.0:80->80/tcp                           nginx_reverseproxy                
     c3b687a4c9a9        docker-gen                   "/usr/bin/docker-gen   About a minute ago       Up About a minute                                                docker-gen           
     6e30c7e1f424        tooltwist/ttsite:30sep2015   "/sbin/my_init"        5 hours ago              Up 5 hours          22/tcp, 39393/tcp, 0.0.0.0:32768->8080/tcp   swarm2_ttdemo_1      
-    abeb3540d1b4        tooltwist/ttsite:30sep2015   "/sbin/my_init"        7 hours ago              Up 6 hours          22/tcp, 39393/tcp, 0.0.0.0:9080->8080/tcp    ttsite-container     
     1f97117847b8        swarm:latest                 "/swarm join --addr    8 hours ago              Up 8 hours          2375/tcp                                     swarm-agent          
     f5221c2ef67a        swarm:latest                 "/swarm manage --tls   8 hours ago              Up 8 hours          2375/tcp, 0.0.0.0:3376->3376/tcp             swarm-agent-master   
 
+### Start a test container  
+
+We'll start a simple "hello world" container.
 
 ### References
 http://www.before.no/2015/04/using-docker-gen-with-a-swarm-cluster
