@@ -12,15 +12,17 @@
 
 The following topics are in reverse order to the order of setting up a Docker Swarm - the items at the bottom tend to happen infrequently.
 
+[[Adding a new application to the test swarm]]  
+
 [[Upgrading an application version on the test swarm]]  
+
+### Setting up a test swarm  
+
+[[Creating a test swarm]]  
 
 [[Sharing Docker Machine definitions]]  
 
-[[Adding a new application to the test swarm]]  
-
 [[Adding a reverse proxy to the test swarm]]  
-
-[[Creating a test swarm]]  
 
 ### Monitoring
 
