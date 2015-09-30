@@ -24,6 +24,6 @@ A few notes:
 - The ***ports*** tag defines ports that need to exposed to the outside world, for example for the web server, and for phpmyadmin.
 - The ***VIRTUAL_HOST*** and ***VIRTUAL_PORT*** environment variables specify that incoming requests to mydomain.com will be sent to this server at port 8080 (via nginxgen and nginx-proxy).
 
-If a container is required to be built, and `build` definition can replace the `image` line.
+If a container is required to be built using a Dockerfile, a `build` definition can replace the `image` line.
 
----
+See http://docs.docker.com/compose for full details of using Compose.
