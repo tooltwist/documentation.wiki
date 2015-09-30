@@ -13,7 +13,3 @@ Our _Test Swarm_ allows the various Docker containers of an application to be ru
 * _nginx-gen_ watches for Docker containers starting and stopping, and updates the nginx configuration.
 
 To add a new application to the swarm, a developer defines a `docker-compose.yml` file, defining the docker containers required for the application, and also specifying the domain name for the application. The `docker-compose` command is used to start the application on the remote swarm, from the user's own machine.
-
-#### References
-http://www.before.no/2015/04/using-docker-gen-with-a-swarm-cluster/
-
