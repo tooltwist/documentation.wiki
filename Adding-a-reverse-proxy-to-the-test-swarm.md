@@ -67,7 +67,7 @@ Start the containers:
 
 ### Step 6 - Let's see what we've got:
 
-    $ eval `docker-machine env $(cat ../SWARM_NAME)-master)`  
+    $ eval `docker-machine env --swarm $(cat ../SWARM_NAME)-master`  
     $ docker ps  
     CONTAINER ID        IMAGE                        COMMAND                CREATED                  STATUS              PORTS                                        NAMES
     d2ff64887a29        nginx                        "nginx"                Less than a second ago   Up 2 seconds        0.0.0.0:80->80/tcp                           nginx_reverseproxy                
@@ -80,7 +80,7 @@ Start the containers:
 (optional)
 We'll start a simple "hello world" container.
 
-    $ eval `docker-machine env $(cat ../SWARM_NAME)-master)`  
+    $ eval `docker-machine env --swarm $(cat ../SWARM_NAME)-master`  
     $ docker run -d --env "VHOST=myhello.com" -p 80 tutum/hello-world  
 
 Add an entry to /etc/hosts for myhello.com, with the IP address of the master server,
