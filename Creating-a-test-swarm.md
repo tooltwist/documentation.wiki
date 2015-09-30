@@ -129,5 +129,4 @@ At this stage we can start a container on the swarm, but we have no way to route
     <html lang="en">
         ...
     </html>
-
 ---
