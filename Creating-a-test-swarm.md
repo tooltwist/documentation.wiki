@@ -4,8 +4,21 @@ Note 1 - that this is only required to create a completely new swarm
 
 Note 2 - It is recommended that scripts are used to run all the commands shown here, so they can be rerun if there are ever any problems.
 
+### Step 1 - Protect sensitive information
+It is ***critical*** that the information used to access the swarm is never saved to github. Hackers troll github and other public repositories looking for api keys that will allow them to access private servers.
 
-### Step 1 - Register a new Swarm
+    cat >> .gitignore << END
+    DO_ACCESS_TOKEN
+    SWARM_TOKEN
+    END
+
+
+### Step 2 - Get an ACCESS_TOKEN from Digital Ocean
+Log in to Digital Ocean, go to the _API_ page and the _Your Apps_ tab, and generate a new token. To remember this token - it isn't shown again - we'll save it to file. For example:
+
+    $ echo 12345b3e5c2abcda0242f28zyxwecf310098762f27ae1fabcdb1745accfdfbcb > DO_ACCESS_TOKEN
+
+### Step 3 - Register a new Swarm
 This step is used to get a _Swarm Token_. This token is used by Docker machines to attach to the swarm, using a discovery service provided by Docker. To get a token, run the following command on _any_ Docker machine.
 
     $ docker run --rm swarm create
@@ -19,19 +32,26 @@ This step is used to get a _Swarm Token_. This token is used by Docker machines 
     b7798763f46abcdef2fa750e0e1234cf
 
 
-Take note of last line of the output - you will need this SWARM_TOKEN used to identify the swarm from this point forward.
+Take note of last line of the output and save it as a file.
+
+    $ echo b7798763f46abcdef2fa750e0e1234cf > SWARM_TOKEN
 
 Note that this command does not run the discovery service - it simply contacts the discovery server to register a new swarm. There is no need to run this command where the swarm will be created (e.g. at DigitalOcean) - it's quite okay to run this on your own machine.
 
-### Step 2 - Get an ACCESS_TOKEN from Digital Ocean
-Log in to Digital Ocean, go to the _API_ page and the _Your Apps_ tab, and generate a new token. Remember this token - it isn't shown again - as we'll use it as DO_ACCESS_TOKEN in the scripts below.
+We'll also choose a name for the swarm so we can recognise the servers in the swarm. For example:
 
-### Step 3 - Create the Swarm Master
-Here we create a new virtual machine running Docker at Digital Ocean, to run the Swarm Master. This machine will be part of the swarm, but will also run a Docker container responsible for monitoring the other nodes in the swarm. Create a file named `createMaster.sh`, and replace the variables to the top.
+    $ echo myswarm > SWARM_NAME
 
-    DO_ACCESS_TOKEN=12345b3e5c2abcda0242f28zyxwecf310098762f27ae1fabcdb1745accfdfbcb
-    SWARM_TOKEN=b7798763f46abcdef2fa750e0e1234cf
-    SWARM_NAME=philtest
+### Step 4 - Create the Swarm Master
+Here we create a new virtual machine running Docker at Digital Ocean, to run the Swarm Master. This machine will be part of the swarm, but will also run a Docker container responsible for monitoring the other nodes in the swarm. Create a file named `createMaster.sh`:
+
+    #!/bin/bash
+    #
+    # Create the swarm Master
+    #
+    DO_ACCESS_TOKEN=`cat DO_ACCESS_TOKEN`
+    SWARM_TOKEN=`cat SWARM_TOKEN`
+    SWARM_NAME=`cat SWARM_NAME`
     REGION=sgp1
     SIZE=4gb
     
@@ -55,16 +75,19 @@ You can find out the running machines at any time using:
 ### Step 4 - Creating Swarm Nodes
 A swarm node is created in the same way as the master, but without the `--swarm-master` parameter. Note that the server name is made unique by adding the current process ID as a suffix. This can be replaced with some other way of creating unique names if you prefer.
 
-Create a file named `createWorker.sh`, and replace the variables to the top.
+Create a file named `createWorker.sh`:
 
-
-    DO_ACCESS_TOKEN=12345b3e5c2abcda0242f28zyxwecf310098762f27ae1fabcdb1745accfdfbcb
-    SWARM_TOKEN=b7798763f46abcdef2fa750e0e1234cf
-    SWARM_NAME=philtest
+    #!/bin/bash
+    #
+    # Create a swarm worker node
+    #
+    DO_ACCESS_TOKEN=`cat DO_ACCESS_TOKEN`
+    SWARM_TOKEN=`cat SWARM_TOKEN`
+    SWARM_NAME=`cat SWARM_NAME`
     REGION=sgp1
     SIZE=4gb
     
-    SERVER_NAME=${SWARM_NAME}-worker-$$
+   SERVER_NAME=${SWARM_NAME}-worker-$$
     docker-machine create --driver digitalocean \
 		--digitalocean-access-token ${DO_ACCESS_TOKEN} \
 		--digitalocean-region ${REGION} \
