@@ -43,9 +43,9 @@ On the last line of the Dockerfile, change this parameter as shown:
     ...
 
 ### Step 5 - Start the containers
-Find the IP address 
-    $ docker-machine env $(cat ../SWARM_NAME)-master | grep DOCKER_HOST
-    export DOCKER_HOST=tcp://111.222.333.444:3376
+Find the IP address  
+    $ docker-machine env $(cat ../SWARM_NAME)-master | grep DOCKER_HOST  
+    export DOCKER_HOST=tcp://111.222.333.444:3376  
 
 Take note of the IP address and use it to set the `DOCKER_HOST` value in `docker-compose.yml`.
 
@@ -57,8 +57,8 @@ Now start the containers on the master. Be sure to replace the IP address shown 
 
 ### Step 6 - Let's see what we've got:
 
-    $ eval `docker-machine env $(cat ../SWARM_NAME)-master)`
-    $ docker ps
+    $ eval `docker-machine env $(cat ../SWARM_NAME)-master)`  
+    $ docker ps  
     CONTAINER ID        IMAGE                        COMMAND                CREATED                  STATUS              PORTS                                        NAMES
     d2ff64887a29        nginx                        "nginx"                Less than a second ago   Up 2 seconds        0.0.0.0:80->80/tcp                           nginx_reverseproxy                
     c3b687a4c9a9        docker-gen                   "/usr/bin/docker-gen   About a minute ago       Up About a minute                                                docker-gen           
@@ -67,11 +67,14 @@ Now start the containers on the master. Be sure to replace the IP address shown 
     f5221c2ef67a        swarm:latest                 "/swarm manage --tls   8 hours ago              Up 8 hours          2375/tcp, 0.0.0.0:3376->3376/tcp             swarm-agent-master   
 
 ### Start a test container  
-
+(optional)
 We'll start a simple "hello world" container.
 
-    $ eval `docker-machine env $(cat ../SWARM_NAME)-master)`
+    $ eval `docker-machine env $(cat ../SWARM_NAME)-master)`  
+    $ docker run -d --env "VHOST=myhello.com" -p 80 tutum/hello-world  
 
+Add an entry to /etc/hosts for myhello.com, with the IP address of the master server,
+then point your browser at http://myhello.com. You will hopefully see a "hello world" message,
 
 ### References
 http://www.before.no/2015/04/using-docker-gen-with-a-swarm-cluster
