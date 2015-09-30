@@ -1,15 +1,22 @@
+This reverse proxy uses the services of two Docker containers:
+1. [nginx](http://nginx.io) is a high speed reverse proxy that can route to server based on rules in a configuration file.
+1. [docker-gen](https://github.com/jwilder/docker-gen) watches for changes in the swarm, and rewrites the nginx configuration file when a container starts or stops.
+The steps below prepare containers for these two technologies.
+
+### Step 1 - Download the template project
 
     $ cd ~/Deploy/Swarm/<<SWARM_NAME>>
     $ git clone https://github.com/JustAdam/docker-gen-swarm.git
     ...
     $ cd docker-gen-swarm
 
-Copy the certificates used to access the Swarm master into the docker-gen directory.
+### Step 2 - Copy the certificates so they can be used by docker-gen to access the swarm master.
 
     $ mkdir docker-gen/certs  
     $ cp ~/.docker/machine/certs/*.pem docker-gen/certs  
 
-Update `docker-gen/Dockerfile` to install docker-gen into the image:
+
+### Step 3 - Update `docker-gen/Dockerfile` to install docker-gen into the image:
 
     ...
     RUN apt-get update &&     apt-get upgrade -y &&     apt-get clean
@@ -23,7 +30,7 @@ Update `docker-gen/Dockerfile` to install docker-gen into the image:
     ...
 
 
-Build the Docker containers
+### Step 4 - Build the Docker containers
 
     $ eval "$(docker-machine env $(cat ../SWARM_NAME)-master)"  
     $ docker build -t docker-gen ./docker-gen  
@@ -31,6 +38,7 @@ Build the Docker containers
     $ docker build -t nginx ./nginx  
     ...
 
+### Step 5 - Start the containers
 Find the IP address 
     $ docker-machine env --swarm $(cat ../SWARM_NAME)-master | grep DOCKER_HOST
     export DOCKER_HOST=tcp://111.222.333.444:3376
@@ -42,6 +50,8 @@ Now start the containers on the master. Be sure to replace the IP address shown 
     $ docker run -d --restart=always --name=docker-gen --env=affinity:image==docker-gen:latest --env=DOCKER_HOST=tcp://111.222.333.444:3376 docker-gen
 
     $ docker run -d --restart=always --name=nginx -p 80:80 --volumes-from=docker-gen nginx
+
+### Step 6 - Let's see what we've got
 
     $ docker ps
     CONTAINER ID        IMAGE                        COMMAND                CREATED                  STATUS              PORTS                                        NAMES
