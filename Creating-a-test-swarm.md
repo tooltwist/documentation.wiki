@@ -110,3 +110,25 @@ Once the swarm is running, check the state of the machines:
     fc58ed2688f3        swarm:latest        "/swarm join --addr    5 hours ago         Up 5 hours          2375/tcp                           swarm-agent          
     a15d1bc407f6        swarm:latest        "/swarm manage --tls   5 hours ago         Up 5 hours          2375/tcp, 0.0.0.0:3376->3376/tcp   swarm-agent-master   
 
+
+At this stage we can start a container on the swarm, but we have no way to route requests to the server other than guessing it's IP address from `docker-machine ls` command and use the mapped port.
+
+    $ docker run -d -p 9080:8080 --name ttsite-container tooltwist/ttsite:30sep2015
+    dab942b78b129590ba0fce87f1f040fa59bfd1757e99826d8963c0596cf2ec85
+    $ docker ps
+    CONTAINER ID        IMAGE                        COMMAND                CREATED             STATUS              PORTS                                       NAMES
+    abeb3540d1b4        tooltwist/ttsite:30sep2015   "/sbin/my_init"        About an hour ago   Up 4 seconds        22/tcp, 39393/tcp, 0.0.0.0:9080->8080/tcp   ttsite-container     
+    1f97117847b8        swarm:latest                 "/swarm join --addr    2 hours ago         Up 2 hours          2375/tcp                                    swarm-agent          
+    f5221c2ef67a        swarm:latest                 "/swarm manage --tls   2 hours ago         Up 2 hours          2375/tcp, 0.0.0.0:3376->3376/tcp            swarm-agent-master   
+    
+    $ curl http://188.166.245.99:9080
+    curl: (7) Failed connect to 188.166.245.99:9080; Connection refused
+    
+    $ curl http://128.199.84.133:9080
+    <!DOCTYPE html>
+    <html lang="en">
+        ...
+    </html>
+
+---
+
