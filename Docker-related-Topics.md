@@ -14,11 +14,14 @@ The following topics are in reverse order to the order of setting up a Docker Sw
 
 [[Upgrading an application version on the test swarm]]  
 
-[[Using the 
-
 [[Adding a new application to the test swarm]]  
 
 [[Adding a reverse proxy to the test swarm]]  
 
 [[Creating a test swarm]]  
 
+### Monitoring
+
+[[Using Prometheus on the test swarm]]  
+
+[[Accessing logfiles on the test swarm]]  
