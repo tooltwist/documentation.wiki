@@ -14,6 +14,8 @@ The following topics are in reverse order to the order of setting up a Docker Sw
 
 [[Upgrading an application version on the test swarm]]  
 
+[[Sharing Docker Machine definitions]]  
+
 [[Adding a new application to the test swarm]]  
 
 [[Adding a reverse proxy to the test swarm]]  
