@@ -104,12 +104,67 @@ Once the swarm is running, check the state of the machines:
     phil-master                    digitalocean   Running   tcp://128.199.84.133:2376    phil-master (master)
     phil-worker-23725     *        digitalocean   Running   tcp://188.166.245.99:2376    phil-master
 
-    $ eval "$(docker-machine env swarm-master-real)"
+We can take a look at the master machine:
+
+    $ eval "$(docker-machine env phil-master)"
+    
+    $ docker info
+    Containers: 9
+    Images: 123
+    Storage Driver: aufs
+     Root Dir: /var/lib/docker/aufs
+     Backing Filesystem: extfs
+     Dirs: 141
+     Dirperm1 Supported: false
+    Execution Driver: native-0.2
+    Kernel Version: 3.13.0-57-generic
+    Operating System: Ubuntu 14.04.3 LTS
+    CPUs: 2
+    Total Memory: 3.861 GiB
+    Name: phil-master
+    ID: MF3M:U5UR:BT3U:G7QV:VDRA:X5DP:CN2F:CMES:7XNU:ZN4U:YPPV:KEUL
+    ...
+
     $ docker ps
     CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS              PORTS                              NAMES
     fc58ed2688f3        swarm:latest        "/swarm join --addr    5 hours ago         Up 5 hours          2375/tcp                           swarm-agent          
     a15d1bc407f6        swarm:latest        "/swarm manage --tls   5 hours ago         Up 5 hours          2375/tcp, 0.0.0.0:3376->3376/tcp   swarm-agent-master   
 
+
+We can also look at the swarm. Notice the node prefix to the container names:
+
+    $ eval "$(docker-machine env --swarm phil-master)"
+    
+    $ docker ps
+    CONTAINER ID        IMAGE                        COMMAND             CREATED             STATUS              PORTS                                               NAMES
+    6e30c7e1f424        tooltwist/ttsite:30sep2015   "/sbin/my_init"     3 hours ago         Up 3 hours          22/tcp, 39393/tcp, 128.199.84.133:32768->8080/tcp   phil-master/swarm2_ttdemo_1    
+    abeb3540d1b4        tooltwist/ttsite:30sep2015   "/sbin/my_init"     6 hours ago         Up 4 hours          22/tcp, 39393/tcp, 128.199.84.133:9080->8080/tcp    phil-master/ttsite-container       
+    
+    $ docker info
+    Containers: 10
+    Images: 7
+    Storage Driver: 
+    Role: primary
+    Strategy: spread
+    Filters: affinity, health, constraint, port, dependency
+    Nodes: 2
+     phil-master: 128.199.84.133:2376
+      └ Containers: 9
+      └ Reserved CPUs: 0 / 2
+      └ Reserved Memory: 0 B / 4.054 GiB
+      └ Labels: executiondriver=native-0.2, kernelversion=3.13.0-57-generic, operatingsystem=Ubuntu 14.04.3 LTS, provider=digitalocean, storagedriver=aufs
+     phil-worker-23725: 188.166.245.99:2376
+      └ Containers: 1
+      └ Reserved CPUs: 0 / 2
+      └ Reserved Memory: 0 B / 4.054 GiB
+      └ Labels: executiondriver=native-0.2, kernelversion=3.13.0-57-generic, operatingsystem=Ubuntu 14.04.3 LTS, provider=digitalocean, storagedriver=aufs
+    Execution Driver: 
+    Kernel Version: 
+    Operating System: 
+    CPUs: 4
+    Total Memory: 8.108 GiB
+    Name: f5221c2ef67a
+    ...
 
 At this stage we can start a container on the swarm, but we have no way to route requests to the server other than guessing it's IP address from `docker-machine ls` command and use the mapped port.
 
