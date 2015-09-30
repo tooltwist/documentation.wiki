@@ -49,7 +49,7 @@ Now start the containers on the master. Be sure to replace the IP address shown 
 
     $ docker run -d --restart=always --name=docker-gen --env=affinity:image==docker-gen:latest --env=DOCKER_HOST=tcp://111.222.333.444:3376 docker-gen
 
-    $ docker run -d --restart=always --name=nginx -p 80:80 --volumes-from=docker-gen nginx
+    $ docker run -d --restart=always --name=dockergenswarm_nginx_1 -p 80:80 --volumes-from=docker-gen nginx
 
 ### Step 6 - Let's see what we've got
 
