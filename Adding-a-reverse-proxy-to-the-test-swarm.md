@@ -35,25 +35,35 @@ On the last line of the Dockerfile, change this parameter as shown:
 
     "-notify-sighup=nginx_reverseproxy"
 
-### Step 4 - Build the Docker containers
+### Step 4 - Build and run docker-gen and nginx-myproxy
+
+First find the IP address of the master server:  
+
+    $ docker-machine env $(cat ../SWARM_NAME)-master | grep DOCKER_HOST  
+    export DOCKER_HOST=tcp://***.***.***.***:3376  
+
+Take note of the IP address and use it to set the `DOCKER_HOST` value in `docker-compose.yml`.
+Also save it as variable:
+
+    $ MASTER_IP=111.222.333.444
+
+Build the containers:
 
     $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) build -t docker-gen ./docker-gen  
     ...
     $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) build -t nginx-myproxy ./nginx-myproxy  
     ...
 
-### Step 5 - Start the containers
-Find the IP address  
-    $ docker-machine env $(cat ../SWARM_NAME)-master | grep DOCKER_HOST  
-    export DOCKER_HOST=tcp://111.222.333.444:3376  
+Start the containers:
 
-Take note of the IP address and use it to set the `DOCKER_HOST` value in `docker-compose.yml`.
-
-Now start the containers on the master. Be sure to replace the IP address shown below:
-
-    $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) run -d --restart=always --name=docker-gen --env=affinity:image==docker-gen:latest --env=DOCKER_HOST=tcp://111.222.333.444:3376 docker-gen
+    $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) run -d --restart=always --name=docker-gen --env=affinity:image==docker-gen:latest --env=DOCKER_HOST=tcp://${MASTER_IP}:3376 docker-gen
 
     $ docker $(docker-machine config $(cat ../SWARM_NAME)-master) run -d --restart=always --name=nginx_reverseproxy -p 80:80 --volumes-from=docker-gen nginx-myproxy
+
+### Step 5 - Check the log files
+
+    $ docker logs -f docker-gen  
+    $ docker logs -f nginx_reverseproxy  
 
 ### Step 6 - Let's see what we've got:
 
