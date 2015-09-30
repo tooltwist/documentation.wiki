@@ -5,7 +5,7 @@ Note 1 - that this is only required to create a completely new swarm
 Note 2 - It is recommended that scripts are used to run all the commands shown here, so they can be rerun if there are ever any problems.
 
 
-### Step 1 - Create a new Swarm
+### Step 1 - Register a new Swarm
 This step is used to get a _Swarm Token_. This token is used by Docker machines to attach to the swarm, using a discovery service provided by Docker. To get a token, run the following command on _any_ Docker machine.
 
     $ docker run --rm swarm create
