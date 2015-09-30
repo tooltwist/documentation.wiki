@@ -26,10 +26,10 @@ The following topics are in reverse order to the order of setting up a Docker Sw
 
 [[Accessing logfiles on the test swarm]]  
 
-### Useful Links
-http://docs.docker.com/machine
-http://docs.docker.com/compose
-http://docs.docker.com/swarm
-http://www.before.no/2015/04/using-docker-gen-with-a-swarm-cluster **\*\*\*\*\**
-https://blog.docker.com/2015/02/scaling-docker-with-swarm/
-http://radar.oreilly.com/2015/03/how-to-create-a-swarm-cluster-with-docker.html
+### Useful Links  
+http://docs.docker.com/machine  
+http://docs.docker.com/compose  
+http://docs.docker.com/swarm  
+http://www.before.no/2015/04/using-docker-gen-with-a-swarm-cluster __*\*\*\*\*\*__  
+https://blog.docker.com/2015/02/scaling-docker-with-swarm  
+http://radar.oreilly.com/2015/03/how-to-create-a-swarm-cluster-with-docker.html  
