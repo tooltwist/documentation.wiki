@@ -104,9 +104,16 @@ Once the swarm is running, check the state of the machines:
     phil-master                    digitalocean   Running   tcp://128.199.84.133:2376    phil-master (master)
     phil-worker-23725     *        digitalocean   Running   tcp://188.166.245.99:2376    phil-master
 
-We can take a look at the master machine:
+We can take a look at the master machine (I've started a few application containers):
 
     $ eval "$(docker-machine env phil-master)"
+    
+    $ docker ps
+    CONTAINER ID        IMAGE                        COMMAND                CREATED             STATUS              PORTS                                        NAMES
+    6e30c7e1f424        tooltwist/ttsite:30sep2015   "/sbin/my_init"        3 hours ago         Up 3 hours          22/tcp, 39393/tcp, 0.0.0.0:32768->8080/tcp   swarm2_ttdemo_1      
+    1f97117847b8        swarm:latest                 "/swarm join --addr    6 hours ago         Up 6 hours          2375/tcp                                     swarm-agent          
+    f5221c2ef67a        swarm:latest                 "/swarm manage --tls   6 hours ago         Up 6 hours          2375/tcp, 0.0.0.0:3376->3376/tcp             swarm-agent-master   
+
     
     $ docker info
     Containers: 9
@@ -125,11 +132,6 @@ We can take a look at the master machine:
     ID: MF3M:U5UR:BT3U:G7QV:VDRA:X5DP:CN2F:CMES:7XNU:ZN4U:YPPV:KEUL
     ...
 
-    $ docker ps
-    CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS              PORTS                              NAMES
-    fc58ed2688f3        swarm:latest        "/swarm join --addr    5 hours ago         Up 5 hours          2375/tcp                           swarm-agent          
-    a15d1bc407f6        swarm:latest        "/swarm manage --tls   5 hours ago         Up 5 hours          2375/tcp, 0.0.0.0:3376->3376/tcp   swarm-agent-master   
-
 
 We can also look at the swarm. Notice the node prefix to the container names:
 
@@ -138,7 +140,7 @@ We can also look at the swarm. Notice the node prefix to the container names:
     $ docker ps
     CONTAINER ID        IMAGE                        COMMAND             CREATED             STATUS              PORTS                                               NAMES
     6e30c7e1f424        tooltwist/ttsite:30sep2015   "/sbin/my_init"     3 hours ago         Up 3 hours          22/tcp, 39393/tcp, 128.199.84.133:32768->8080/tcp   phil-master/swarm2_ttdemo_1    
-    abeb3540d1b4        tooltwist/ttsite:30sep2015   "/sbin/my_init"     6 hours ago         Up 4 hours          22/tcp, 39393/tcp, 128.199.84.133:9080->8080/tcp    phil-master/ttsite-container       
+    abeb3540d1b4        tooltwist/ttsite:30sep2015   "/sbin/my_init"     6 hours ago         Up 4 hours          22/tcp, 39393/tcp, 128.199.84.133:9080->8080/tcp    phil-worker-23725/ttsite-container       
     
     $ docker info
     Containers: 10
@@ -149,12 +151,12 @@ We can also look at the swarm. Notice the node prefix to the container names:
     Filters: affinity, health, constraint, port, dependency
     Nodes: 2
      phil-master: 128.199.84.133:2376
-      └ Containers: 9
+      └ Containers: 8
       └ Reserved CPUs: 0 / 2
       └ Reserved Memory: 0 B / 4.054 GiB
       └ Labels: executiondriver=native-0.2, kernelversion=3.13.0-57-generic, operatingsystem=Ubuntu 14.04.3 LTS, provider=digitalocean, storagedriver=aufs
      phil-worker-23725: 188.166.245.99:2376
-      └ Containers: 1
+      └ Containers: 2
       └ Reserved CPUs: 0 / 2
       └ Reserved Memory: 0 B / 4.054 GiB
       └ Labels: executiondriver=native-0.2, kernelversion=3.13.0-57-generic, operatingsystem=Ubuntu 14.04.3 LTS, provider=digitalocean, storagedriver=aufs
@@ -170,6 +172,7 @@ At this stage we can start a container on the swarm, but we have no way to route
 
     $ docker run -d -p 9080:8080 --name ttsite-container tooltwist/ttsite:30sep2015
     dab942b78b129590ba0fce87f1f040fa59bfd1757e99826d8963c0596cf2ec85
+    
     $ docker ps
     CONTAINER ID        IMAGE                        COMMAND                CREATED             STATUS              PORTS                                       NAMES
     dab942b78b12        tooltwist/ttsite:30sep2015   "/sbin/my_init"        About an hour ago   Up 4 seconds        22/tcp, 39393/tcp, 0.0.0.0:9080->8080/tcp   ttsite-container     
