@@ -27,21 +27,22 @@ Note that this command does not run the discovery service - it simply contacts t
 Log in to Digital Ocean, go to the _API_ page and the _Your Apps_ tab, and generate a new token. Remember this token - it isn't shown again - as we'll use it as DO_ACCESS_TOKEN in the scripts below.
 
 ### Step 3 - Create the Swarm Master
-This command creates a new virtual machine running Docker at Digital Ocean, that will run the Swarm Master. This machine will be part of the swarm, but will also run a Docker container responsible for monitoring the other nodes in the swarm.
+Here we create a new virtual machine running Docker at Digital Ocean, to run the Swarm Master. This machine will be part of the swarm, but will also run a Docker container responsible for monitoring the other nodes in the swarm. Create a file named `createMaster.sh`, and replace the variables to the top.
 
     DO_ACCESS_TOKEN=12345b3e5c2abcda0242f28zyxwecf310098762f27ae1fabcdb1745accfdfbcb
     SWARM_TOKEN=b7798763f46abcdef2fa750e0e1234cf
     SWARM_NAME=philtest
     REGION=sgp1
     SIZE=4gb
-    SERVER_NAME=${SWARM_NAME}-swarm-master
+    
+    SERVER_NAME=${SWARM_NAME}-master
     docker-machine create --driver digitalocean \
 		--digitalocean-access-token ${DO_ACCESS_TOKEN} \
 		--digitalocean-region ${REGION} \
 		--digitalocean-size ${SIZE} \
 		--swarm \
 		--swarm-master \
-		--swarm-discovery token://<<SWARM_TOKEN>> \
+		--swarm-discovery token://${SWARM_TOKEN} \
 		${SERVER_NAME}
 
 Notice the SWARM_TOKEN must be replaced with the token you obtained in step 1.
@@ -54,22 +55,33 @@ You can find out the running machines at any time using:
 ### Step 4 - Creating Swarm Nodes
 A swarm node is created in the same way as the master, but without the `--swarm-master` parameter. Note that the server name is made unique by adding the current process ID as a suffix. This can be replaced with some other way of creating unique names if you prefer.
 
+Create a file named `createWorker.sh`, and replace the variables to the top.
+
+
     DO_ACCESS_TOKEN=12345b3e5c2abcda0242f28zyxwecf310098762f27ae1fabcdb1745accfdfbcb
     SWARM_TOKEN=b7798763f46abcdef2fa750e0e1234cf
     SWARM_NAME=philtest
     REGION=sgp1
     SIZE=4gb
-
-    SERVER_NAME=${SWARM_NAME}-swarm-$$
+    
+    SERVER_NAME=${SWARM_NAME}-worker-$$
     docker-machine create --driver digitalocean \
-		--digitalocean-access-token <<DO_ACCESS_TOKEN>> \
+		--digitalocean-access-token ${DO_ACCESS_TOKEN} \
 		--digitalocean-region ${REGION} \
 		--digitalocean-size ${SIZE} \
 		--swarm \
-		--swarm-discovery token://<<SWARM_TOKEN>> \
+		--swarm-discovery token://${SWARM_TOKEN} \
 		${SERVER_NAME}
 
 ### Step 5
 
-Once the swarm is running, check the 
+Once the swarm is running, check the state of the machines:
+
+    $ docker-machine ls
+
+    $ eval "$(docker-machine env swarm-master-real)"
+    $ docker ps
+    CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS              PORTS                              NAMES
+    fc58ed2688f3        swarm:latest        "/swarm join --addr    5 hours ago         Up 5 hours          2375/tcp                           swarm-agent          
+    a15d1bc407f6        swarm:latest        "/swarm manage --tls   5 hours ago         Up 5 hours          2375/tcp, 0.0.0.0:3376->3376/tcp   swarm-agent-master   
 
