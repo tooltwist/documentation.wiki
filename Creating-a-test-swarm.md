@@ -117,7 +117,7 @@ At this stage we can start a container on the swarm, but we have no way to route
     dab942b78b129590ba0fce87f1f040fa59bfd1757e99826d8963c0596cf2ec85
     $ docker ps
     CONTAINER ID        IMAGE                        COMMAND                CREATED             STATUS              PORTS                                       NAMES
-    abeb3540d1b4        tooltwist/ttsite:30sep2015   "/sbin/my_init"        About an hour ago   Up 4 seconds        22/tcp, 39393/tcp, 0.0.0.0:9080->8080/tcp   ttsite-container     
+    dab942b78b12        tooltwist/ttsite:30sep2015   "/sbin/my_init"        About an hour ago   Up 4 seconds        22/tcp, 39393/tcp, 0.0.0.0:9080->8080/tcp   ttsite-container     
     1f97117847b8        swarm:latest                 "/swarm join --addr    2 hours ago         Up 2 hours          2375/tcp                                    swarm-agent          
     f5221c2ef67a        swarm:latest                 "/swarm manage --tls   2 hours ago         Up 2 hours          2375/tcp, 0.0.0.0:3376->3376/tcp            swarm-agent-master   
     
@@ -131,4 +131,3 @@ At this stage we can start a container on the swarm, but we have no way to route
     </html>
 
 ---
-
