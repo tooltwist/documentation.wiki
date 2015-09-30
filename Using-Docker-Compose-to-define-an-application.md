@@ -26,5 +26,4 @@ A few notes:
 
 If a container is required to be built, and `build` definition can replace the `image` line.
 
-#### References
-http://docs.docker.com/compose
+---
