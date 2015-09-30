@@ -100,6 +100,9 @@ Create a file named `createWorker.sh`:
 Once the swarm is running, check the state of the machines:
 
     $ docker-machine ls
+    NAME                  ACTIVE   DRIVER         STATE     URL                          SWARM
+    phil-master                    digitalocean   Running   tcp://128.199.84.133:2376    phil-master (master)
+    phil-worker-23725     *        digitalocean   Running   tcp://188.166.245.99:2376    phil-master
 
     $ eval "$(docker-machine env swarm-master-real)"
     $ docker ps
