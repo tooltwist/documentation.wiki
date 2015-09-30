@@ -4,7 +4,7 @@ Note 1 - that this is only required to create a completely new swarm
 
 Note 2 - It is recommended that scripts are used to run all the commands shown here, so they can be rerun if there are ever any problems.
 
-### Step 1 - Protect sensitive information
+#### Step 1 - Protect sensitive information
 It is ***critical*** that the information used to access the swarm is never saved to github. Hackers troll github and other public repositories looking for api keys that will allow them to access private servers.
 
     cat >> .gitignore << END
@@ -13,12 +13,12 @@ It is ***critical*** that the information used to access the swarm is never save
     END
 
 
-### Step 2 - Get an ACCESS_TOKEN from Digital Ocean
+#### Step 2 - Get an ACCESS_TOKEN from Digital Ocean
 Log in to Digital Ocean, go to the _API_ page and the _Your Apps_ tab, and generate a new token. To remember this token - it isn't shown again - we'll save it to file. For example:
 
     $ echo 12345b3e5c2abcda0242f28zyxwecf310098762f27ae1fabcdb1745accfdfbcb > DO_ACCESS_TOKEN
 
-### Step 3 - Register a new Swarm
+#### Step 3 - Register a new Swarm
 This step is used to get a _Swarm Token_. This token is used by Docker machines to attach to the swarm, using a discovery service provided by Docker. To get a token, run the following command on _any_ Docker machine.
 
     $ docker run --rm swarm create
@@ -31,7 +31,6 @@ This step is used to get a _Swarm Token_. This token is used by Docker machines 
     Status: Downloaded newer image for swarm:latest
     b7798763f46abcdef2fa750e0e1234cf
 
-
 Take note of last line of the output and save it as a file.
 
     $ echo b7798763f46abcdef2fa750e0e1234cf > SWARM_TOKEN
@@ -42,7 +41,7 @@ We'll also choose a name for the swarm so we can recognise the servers in the sw
 
     $ echo myswarm > SWARM_NAME
 
-### Step 4 - Create the Swarm Master
+#### Step 4 - Create the Swarm Master
 Here we create a new virtual machine running Docker at Digital Ocean, to run the Swarm Master. This machine will be part of the swarm, but will also run a Docker container responsible for monitoring the other nodes in the swarm. Create a file named `createMaster.sh`:
 
     #!/bin/bash
@@ -72,7 +71,7 @@ You can find out the running machines at any time using:
     docker-machine ls
 
 
-### Step 4 - Creating Swarm Nodes
+### Step 5 - Creating Swarm Nodes
 A swarm node is created in the same way as the master, but without the `--swarm-master` parameter. Note that the server name is made unique by adding the current process ID as a suffix. This can be replaced with some other way of creating unique names if you prefer.
 
 Create a file named `createWorker.sh`:
@@ -87,7 +86,7 @@ Create a file named `createWorker.sh`:
     REGION=sgp1
     SIZE=4gb
     
-   SERVER_NAME=${SWARM_NAME}-worker-$$
+    SERVER_NAME=${SWARM_NAME}-worker-$$
     docker-machine create --driver digitalocean \
 		--digitalocean-access-token ${DO_ACCESS_TOKEN} \
 		--digitalocean-region ${REGION} \
@@ -96,7 +95,7 @@ Create a file named `createWorker.sh`:
 		--swarm-discovery token://${SWARM_TOKEN} \
 		${SERVER_NAME}
 
-### Step 5
+### Step 6
 
 Once the swarm is running, check the state of the machines:
 
