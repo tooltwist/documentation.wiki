@@ -35,6 +35,12 @@ On the last line of the Dockerfile, change this parameter as shown:
 
     "-notify-sighup=nginx_reverseproxy"
 
+### Step 4 - Replace the template
+Replace the template with a more developed template from the author of nginx-proxy:
+
+    $ mv docker-gen/templates/nginx.tmpl docker-gen/templates/nginx.tmpl-safe
+    $ docker run --rm jwilder/nginx-proxy /bin/bash -c "cat /app/nginx.tmpl" > docker-gen/templates/nginx.tmpl
+
 ### Step 4 - Build and run docker-gen and nginx-myproxy
 
 First find the IP address of the master server:  
@@ -65,7 +71,7 @@ Start the containers:
     $ docker logs -f docker-gen  
     $ docker logs -f nginx_reverseproxy  
 
-### Step 6 - Let's see what we've got:
+### Step 7 - Let's see what we've got:
 
     $ eval `docker-machine env --swarm $(cat ../SWARM_NAME)-master`  
     $ docker ps  
@@ -76,12 +82,12 @@ Start the containers:
     1f97117847b8        swarm:latest                 "/swarm join --addr    8 hours ago              Up 8 hours          2375/tcp                                     swarm-agent          
     f5221c2ef67a        swarm:latest                 "/swarm manage --tls   8 hours ago              Up 8 hours          2375/tcp, 0.0.0.0:3376->3376/tcp             swarm-agent-master   
 
-### Start a test container  
+### Step 8 - Start a test container  
 (optional)
 We'll start a simple "hello world" container.
 
     $ eval `docker-machine env --swarm $(cat ../SWARM_NAME)-master`  
-    $ docker run -d --env "VHOST=myhello.com" -p 80 tutum/hello-world  
+    $ docker run -d -e "VIRTUAL_HOST=myhello.com" -e "VIRTUAL_PORT=80" -p 80 tutum/hello-world  
 
 Add an entry to /etc/hosts for myhello.com, with the IP address of the master server,
 then point your browser at http://myhello.com. You will hopefully see a "hello world" message,
