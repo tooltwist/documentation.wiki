@@ -28,12 +28,12 @@ Change the Dockerfile to install docker-gen into the image:
     #ADD docker-gen /usr/bin/docker-gen
     RUN (cd /usr/bin && wget https://github.com/jwilder/docker-gen/releases/download/0.4.1/docker-gen-linux-i386-0.4.1.tar.gz && tar xvzf docker-gen-linux-i386-0.4.1.tar.gz)
     
-    ADD certs/ /certs/
+    ADD certs/ /etc/nginx/certs/
     ...
 
-On the last line of the Dockerfile, change this parameter as shown:
+Change the last line of the Dockerfile as shown:
 
-    "-notify-sighup=nginx_reverseproxy"
+    CMD ["/usr/bin/docker-gen", "--tlscacert=/etc/nginx/certs/ca.pem", "--tlscert=/etc/nginx/certs/cert.pem", "--tlskey=/etc/nginx/certs/key.pem", "-watch", "-only-exposed", "-notify-sighup=nginx_reverseproxy", "nginx.tmpl", "/etc/nginx/sites-enabled/reverse-proxy"]
 
 ### Step 4 - Replace the template
 Replace the template with a more developed template from the author of nginx-proxy:
