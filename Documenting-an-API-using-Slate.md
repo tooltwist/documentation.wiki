@@ -57,13 +57,11 @@ The following instructions assume you already have Docker running on your machin
 
 1. Update the documentation.
 
-  * Edit `/app/source/index.md` with your favorite editor.
+  * Edit `/app/source/index.md` with your favorite editor. A description of the markup commands can be found [here](https://github.com/tripit/slate/wiki/Markdown-Syntax).
   * Refresh your browser page (Cmd-R) to see the updates.
   * If the changes aren't immediately visible, you might need to run `./sync.sh`.
 
-  A description of the markup commands can be found [here](https://github.com/tripit/slate/wiki/Markdown-Syntax).
-
-1. Sync to Github using normal git commands.
+1. Save your changes to Github using normal git commands.
 
 ## Publishing your Documentation
 
