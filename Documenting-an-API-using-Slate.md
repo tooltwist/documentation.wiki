@@ -4,6 +4,8 @@ The documentation can be saved as a Github project, and published using the proj
 
 The following instructions assume you already have Docker running on your machine. At the time of writing (January 2016) the easiest way to run Docker is by installing Kitematic as part of [Docker Toolbox](https://www.docker.com/docker-toolbox).
 
+This video shows the entire process in two and a half minutes: https://www.youtube.com/watch?v=zx1T7yy28uI
+
 ### Initial Setup
 
 1. Create a new repo in Github. For example, named `tooltwist/myproject-api-docs`.
