@@ -6,27 +6,21 @@ The following instructions assume you already have Docker running on your machin
 
 ### Initial Setup
 
-1. Choose a name for the project.
+1. Create a new repo. For example, named `tooltwist/myproject-api-docs`.
 
-        $ PROJECT=myproject-api-docs
+1. Start your command line (using Terminal on OS X).
+
+        PROJECT=myproject-api-docs
+
   
-1. Create the project
+1. Create the Slate project by cutting and pasting these commands into your command line.
 
-        $ cd ~/Development  
-        $ docker pull tutum/slate
-        $ docker run --name slate -d tutum/slate
-        $ docker cp slate:/app ${PROJECT}
-        $ docker rm --force slate
-        $ cd ${PROJECT}
-
-1. Save the project to Github  
-
-  Create a new repo named `tooltwist/myproject-api-docs`, then save this project to that repo:  
-
-        $ git remote rm origin  
-        $ git remote add upstream https://github.com/tripit/slate.git  
-        $ git remote add origin https://github.com/tooltwist/${PROJECT}.git  
-        $ git push -u origin master  
+        cd ~/Development  
+git clone https://github.com/tripit/slate.git ${PROJECT}
+        cd ${PROJECT}
+        git remote rm origin  
+        git remote add upstream https://github.com/tripit/slate.git  
+        git remote add origin https://github.com/tooltwist/${PROJECT}.git  
 
   Notice we've also added a remote named _upstream_, used to upgrade Slate in the future (see below).
 
@@ -46,6 +40,14 @@ The following instructions assume you already have Docker running on your machin
         docker rm -f \${PROJECT}
         END3
         chmod +x start.sh stop.sh sync.sh
+
+1. Publish the project to Github.
+
+        git push -u origin master  
+
+1. Prepare the Docker container
+
+        docker pull tutum/slate
 
 
 ## Editing the Documentation
