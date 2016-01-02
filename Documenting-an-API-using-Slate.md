@@ -41,6 +41,10 @@ The following instructions assume you already have Docker running on your machin
         PROJECT=\$(basename \$(pwd))
         docker rm -f \${PROJECT}
         END3
+        cat > README.md << END4
+        This project documents the RESTful API provided by it's associated Github project.
+        See http://\${PROJECT}.github.io for the API documentation.
+        END4
         chmod +x start.sh stop.sh sync.sh
         echo done
          
