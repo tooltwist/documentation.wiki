@@ -31,7 +31,7 @@ The following instructions assume you already have Docker running on your machin
 
         cat > start.sh << END1
         PROJECT=\$(basename \$(pwd))
-        docker run -d -p 4567:4567 --name \${PROJECT} -v \$(pwd)/source:/app/source tutum/slate
+        docker run -d -p 4567:4567 --name \${PROJECT} -v \$(pwd)/source:/app/source slate
         END1
         cat > sync.sh << END2
         PROJECT=\$(basename \$(pwd))
@@ -57,10 +57,9 @@ The following instructions assume you already have Docker running on your machin
         echo done
          
 
-1. Prepare the Docker container
+1. Prepare the Docker container, if this hasn't been done previously for another documentation project.
 
-        docker pull tutum/slate
-
+        $ docker build -t slate .
 
 ## Editing the Documentation
 
