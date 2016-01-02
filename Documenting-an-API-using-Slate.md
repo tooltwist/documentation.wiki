@@ -8,7 +8,7 @@ The following instructions assume you already have Docker running on your machin
 
 1. Create a new repo in Github. For example, named `tooltwist/myproject-api-docs`.
 
-1. Start your command line (using Terminal on OS X).
+1. Start your command line (using Terminal on OS X) and set the following variables accordingly.
 
         $ GITHUB_ACCOUNT=tooltwist
         $ PROJECT=myproject-api-docs
@@ -23,7 +23,7 @@ The following instructions assume you already have Docker running on your machin
         cd ${PROJECT}
         git remote rm origin  
         git remote add upstream https://github.com/tripit/slate.git  
-        git remote add origin https://github.com/${GIHUB_ACCOUNT}/${PROJECT}.git 
+        git remote add origin https://github.com/${GITHUB_ACCOUNT}/${PROJECT}.git 
         echo done
          
 
@@ -33,27 +33,24 @@ The following instructions assume you already have Docker running on your machin
    Cut and paste the entire block below into your command line:
 
         cat > start.sh << END1
-        PROJECT=\$(basename \$(pwd))
-        docker run -d -p 4567:4567 --name \${PROJECT} -v \$(pwd):/app slate
+        docker run -d -p 4567:4567 --name ${PROJECT} -v \$(pwd):/app slate
         END1
         cat > sync.sh << END2
-        PROJECT=\$(basename \$(pwd))
-        docker exec \${PROJECT} touch /app/source/index.md
+        docker exec ${PROJECT} touch /app/source/index.md
         END2
         cat > stop.sh << END3
-        PROJECT=\$(basename \$(pwd))
-        docker rm -f \${PROJECT}
+        docker rm -f ${PROJECT}
         END3
         cat > README.md << END4
         This project documents the RESTful API provided by it's associated Github project.
-        See http://${GIHUB_ACCOUNT}.github.io/${PROJECT} for the API documentation.
+        See http://${GITHUB_ACCOUNT}.github.io/${PROJECT} for the API documentation.
         END4
-        cat > README.md << END5
-        PROJECT=\$(basename \$(pwd))
-        $ docker exec -it \${PROJECT} /bin/bash -c "rake publish"
-        END4
-
-        chmod +x start.sh stop.sh sync.sh
+        cat > publish.sh << END5
+        docker exec -it ${PROJECT} /bin/bash -c "git config --global user.email ${EMAIL}"
+        docker exec -it ${PROJECT} /bin/bash -c "git config --global user.name \"${NAME}\""
+        docker exec -it ${PROJECT} /bin/bash -c "rake publish"
+        END5
+        chmod +x start.sh stop.sh sync.sh publish.sh
         echo done
          
 
@@ -93,3 +90,5 @@ The following instructions assume you already have Docker running on your machin
 ## Publishing your Documentation
 
 To publish to the github page of your repo, commit all your changes, then run `./publish.sh`.
+
+If you see a message 'Directory not clean', then you probably forgot to commit all your changes.
