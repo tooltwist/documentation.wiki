@@ -89,7 +89,7 @@ To publish to the github page of your repo, commit all your changes, then run `.
 
 Once complete, and after a small delay while Github processes the commit, your API documentation will be available as a Github Page.
 
-        open http://{GITHUB_ACCOUNT}.github.io/${PROJECT}
+        open http://${GITHUB_ACCOUNT}.github.io/${PROJECT}
 
 
 ## Trouble Shooting
