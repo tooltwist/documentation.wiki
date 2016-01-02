@@ -27,8 +27,6 @@ The following instructions assume you already have Docker running on your machin
         echo done
          
 
-  Notice we've also added a remote named _upstream_, used to upgrade Slate in the future (see below).
-
 1. Create a few nice commands.
    Cut and paste the entire block below into your command line:
 
@@ -65,8 +63,6 @@ The following instructions assume you already have Docker running on your machin
 1. Prepare the Docker container, if this hasn't been done previously for another documentation project.
 
         $ docker build -t slate .
-        $ docker exec -it ${PROJECT} /bin/bash -c "git config --global user.email ${EMAIL}"
-        $ docker exec -it ${PROJECT} /bin/bash -c "git config --global user.name \"${NAME}\""
 
 ## Editing the Documentation
 
