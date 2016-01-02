@@ -10,7 +10,10 @@ The following instructions assume you already have Docker running on your machin
 
 1. Start your command line (using Terminal on OS X).
 
-        PROJECT=myproject-api-docs
+        $ GITHUB_ACCOUNT=tooltwist
+        $ PROJECT=myproject-api-docs
+        $ EMAIL="fred.smith@fredsmith.com"
+        $ NAME="Fred Smith"
 
   
 1. Create the Slate project by cutting and pasting these commands into your command line.
@@ -20,7 +23,7 @@ The following instructions assume you already have Docker running on your machin
         cd ${PROJECT}
         git remote rm origin  
         git remote add upstream https://github.com/tripit/slate.git  
-        git remote add origin https://github.com/tooltwist/${PROJECT}.git 
+        git remote add origin https://github.com/${GIHUB_ACCOUNT}/${PROJECT}.git 
         echo done
          
 
@@ -43,8 +46,13 @@ The following instructions assume you already have Docker running on your machin
         END3
         cat > README.md << END4
         This project documents the RESTful API provided by it's associated Github project.
-        See http://\${PROJECT}.github.io for the API documentation.
+        See http://${GIHUB_ACCOUNT}.github.io/${PROJECT} for the API documentation.
         END4
+        cat > README.md << END5
+        PROJECT=\$(basename \$(pwd))
+        $ docker exec -it \${PROJECT} /bin/bash -c "rake publish"
+        END4
+
         chmod +x start.sh stop.sh sync.sh
         echo done
          
@@ -60,6 +68,8 @@ The following instructions assume you already have Docker running on your machin
 1. Prepare the Docker container, if this hasn't been done previously for another documentation project.
 
         $ docker build -t slate .
+        $ docker exec -it ${PROJECT} /bin/bash -c "git config --global user.email ${EMAIL}"
+        $ docker exec -it ${PROJECT} /bin/bash -c "git config --global user.name \"${NAME}\""
 
 ## Editing the Documentation
 
@@ -82,4 +92,4 @@ The following instructions assume you already have Docker running on your machin
 
 ## Publishing your Documentation
 
-https://github.com/tripit/slate/wiki/Deploying-Slate
+To publish to the github page of your repo, commit all your changes, then run `./publish.sh`.
