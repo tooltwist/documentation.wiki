@@ -9,6 +9,8 @@
 ## Documenting
 [[Standard Directories]], [[Tools|Tools-related-to-documenting-REST,-JSON-and-Javascript]], [[Project Documentation]].
 
+[[Documenting an API using Slate]]  
+
 
 ## Testing
 [[Overview|Testing Overview]], [[selenium|Selenium Topics]], [[BDD|Behaviour Driven Development (BDD)]], [[agile quadrants|Agile Testing Quadrants]],
