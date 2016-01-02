@@ -1,6 +1,6 @@
-[Slate](https://github.com/tripit/slate) is a great tool for documenting a RESTful API.
+[Slate](https://github.com/tripit/slate) is a great tool for documenting a RESTful API. Slate can be run as a Docker container, avoiding the need to install documentation tools on your desktop machine.
 
-The documentation can be saved as a separate Github project, editing by running Slate as a Docker container, and published using GitHub Pages. There is no need to install Slate on your own machine.
+The documentation can be saved as a Github project, and published using the project's GitHub Pages.
 
 The following instructions assume you already have Docker running on your machine. At the time of writing (January 2016) the easiest way to run Docker is by installing Kitematic as part of [Docker Toolbox](https://www.docker.com/docker-toolbox).
 
