@@ -20,7 +20,9 @@ The following instructions assume you already have Docker running on your machin
         cd ${PROJECT}
         git remote rm origin  
         git remote add upstream https://github.com/tripit/slate.git  
-        git remote add origin https://github.com/tooltwist/${PROJECT}.git  
+        git remote add origin https://github.com/tooltwist/${PROJECT}.git 
+        echo done
+         
 
   Notice we've also added a remote named _upstream_, used to upgrade Slate in the future (see below).
 
@@ -40,12 +42,16 @@ The following instructions assume you already have Docker running on your machin
         docker rm -f \${PROJECT}
         END3
         chmod +x start.sh stop.sh sync.sh
+        echo done
+         
 
 1. Publish to your Github project.
 
         git add .
         git commit -m "Initial setup"
         git push -u origin master  
+        echo done
+         
 
 1. Prepare the Docker container
 
