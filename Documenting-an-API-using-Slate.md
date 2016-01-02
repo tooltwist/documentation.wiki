@@ -87,8 +87,15 @@ The following instructions assume you already have Docker running on your machin
 
 To publish to the github page of your repo, commit all your changes, then run `./publish.sh`.
 
+Once complete, and after a small delay while Github processes the commit, your API documentation will be available as a Github Page.
+
+        open http://{GITHUB_ACCOUNT}.github.io/${PROJECT}
+
+
 ## Trouble Shooting
 
 * When you are publishing, the error message 'Directory not clean', means you probably forgot to commit all your changes. Run `git status` to check.
 
 * If you enter a github password incorrectly during the initial publish, subsequent publishing may also fail. The solution is to remove the build directory - `rm -rf build`.
+
+* To upgrade Slate, follow [these instructions](https://github.com/tripit/slate/wiki/Updating-Slate). Note that a remote named 'upstream' will not need to be defined as it was already defined above.   
