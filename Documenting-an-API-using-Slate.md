@@ -1,31 +1,8 @@
 [Slate](https://github.com/tripit/slate) is a great tool for documenting a RESTful API.
 
-To install, we use a Docker install following the standard instructions provided at https://github.com/tripit/slate/wiki/Installing-Slate, but they are shortened here for convenience:
+The documentation can be saved as a separate Github project, editing by running Slate as a Docker container, and published using GitHub Pages. There is no need to install Slate on your own machine.
 
-1. In Github, create a new repo named `tooltwist/myproject-api-docs`.
-
-1. Clone the slate project, and save it as your own Github repo.
-
-        $ cd ~/Development  
-        $ git clone https://github.com/tripit/slate.git myproject-api-docs  
-        $ cd myproject-api-docs  
-        $ git remote rm origin  
-        $ git remote add upstream https://github.com/tripit/slate.git  
-        $ git remote add origin https://github.com/tooltwist/ttauth-api-docs.git  
-        $ git push -u origin master  
-
-
-1. See if the `bundler` command exists by typing it on the command line. If it's not there, install it using:
-
-        $ sud gem install bundler  
-
-1. Build Slate.
-
-        $ bundle install  
-        $ bundle exec middleman server  
-
-
-
+The following instructions assume you already have Docker running on your machine. At the time of writing (January 2016) the easiest way to run Docker is by installing Kitematic as part of [Docker Toolbox](https://www.docker.com/docker-toolbox).
 
 ### Initial Setup
 
