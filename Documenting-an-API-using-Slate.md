@@ -6,7 +6,7 @@ The following instructions assume you already have Docker running on your machin
 
 ### Initial Setup
 
-1. Create a new repo. For example, named `tooltwist/myproject-api-docs`.
+1. Create a new repo in Github. For example, named `tooltwist/myproject-api-docs`.
 
 1. Start your command line (using Terminal on OS X).
 
@@ -16,7 +16,7 @@ The following instructions assume you already have Docker running on your machin
 1. Create the Slate project by cutting and pasting these commands into your command line.
 
         cd ~/Development  
-git clone https://github.com/tripit/slate.git ${PROJECT}
+        git clone https://github.com/tripit/slate.git ${PROJECT}  
         cd ${PROJECT}
         git remote rm origin  
         git remote add upstream https://github.com/tripit/slate.git  
@@ -41,8 +41,10 @@ git clone https://github.com/tripit/slate.git ${PROJECT}
         END3
         chmod +x start.sh stop.sh sync.sh
 
-1. Publish the project to Github.
+1. Publish to your Github project.
 
+        git add .
+        git commit -m "Initial setup"
         git push -u origin master  
 
 1. Prepare the Docker container
