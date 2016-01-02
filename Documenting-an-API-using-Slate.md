@@ -6,14 +6,18 @@ The following instructions assume you already have Docker running on your machin
 
 ### Initial Setup
 
+1. Choose a name for the project.
+
+        $ PROJECT=myproject-api-docs
+  
 1. Create the project
 
         $ cd ~/Development  
         $ docker pull tutum/slate
         $ docker run --name slate -d tutum/slate
-        $ docker cp slate:/app myproject-api-docs
+        $ docker cp slate:/app ${PROJECT}
         $ docker rm --force slate
-        $ cd myproject-api-docs/
+        $ cd ${PROJECT}
 
 1. Save the project to Github  
 
@@ -21,7 +25,7 @@ The following instructions assume you already have Docker running on your machin
 
         $ git remote rm origin  
         $ git remote add upstream https://github.com/tripit/slate.git  
-        $ git remote add origin https://github.com/tooltwist/ttauth-api-docs.git  
+        $ git remote add origin https://github.com/tooltwist/${PROJECT}.git  
         $ git push -u origin master  
 
   Notice we've also added a remote named _upstream_, used to upgrade Slate in the future (see below).
