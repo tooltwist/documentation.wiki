@@ -30,6 +30,8 @@ technologies: [[gradle|Gradle for v8.4]],
 new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]], [[protractor|Protractor]].  
 [[Setting up a ToolTwist On-Demand server]]  
 
+[[Creating a new Designer]]  
+
 ## Miscellaneous
 [Easy use of MySQL on OSX machines](https://github.com/twistresources/docker-mysql-phpmyadmin)  
 [[Topics around Node.js]]  
