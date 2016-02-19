@@ -25,7 +25,7 @@ root	hard	nofile	65536
 ##Adding swap space
 Note: If you setup a swap partition as part of the OS install then you can skip this section.
 
-As root create a 1GB swapfile and initilalise it.
+As root create a 1GB swapfile and initialise it.
 ```sh
 $ sudo dd if=/dev/zero of=/swapfile bs=1024 count=1048576
 $ sudo mkswap /swapfile
