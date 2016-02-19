@@ -56,7 +56,7 @@ sudo yum install -y docker
 ```
 
 ##Install `docker-compose`
-If you will only be using docker, this section can be skipped.  However, if you will be needing the additional features included with docker-compose, we need to do a separate install of it since the docker installation in EPEL does not come with it.
+If you will only be using docker, this section can be skipped.  However, if you will be needing the additional features included with docker-compose, we need to do a separate install since the docker installation in EPEL does not come with it.
 
 The commands below will install docker-compose 1.6  which is the latest at the time of this writing:
 ```sh
