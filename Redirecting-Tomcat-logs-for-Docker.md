@@ -3,7 +3,6 @@ Most Docker containers send their log output to the console, so it can be displa
 
 During a tooltwist application startup, we redirect the log out using `$TOOLTWIST/conf/logback.xml`. This can be prevented by simply renaming that file.
 
-    $ mv $TOOLTWIST_HOME/conf/logback.xml $TOOLTWIST_HOME/conf/logback.xml-unused
-
+        $ mv $TOOLTWIST_HOME/conf/logback.xml $TOOLTWIST_HOME/conf/logback.xml-unused
 
 To redirect the output of Tomcat to the console, ...to be continued...
