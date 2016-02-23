@@ -30,6 +30,8 @@ The following topics are in reverse order to the order of setting up a Docker Sw
 
 [[Accessing logfiles on the test swarm]]  
 
+[[Redirecting Tomcat logs for Docker]]  
+
 ### Useful Links  
 http://docs.docker.com/machine  
 http://docs.docker.com/compose  
