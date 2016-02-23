@@ -5,4 +5,18 @@ During a tooltwist application startup, we redirect the log out using `$TOOLTWIS
 
         $ mv $TOOLTWIST_HOME/conf/logback.xml $TOOLTWIST_HOME/conf/logback.xml-unused
 
+Alternatively, edit logback.xml and include or update these sections:  
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+      <encoder>
+        <pattern>%d %-5p %c{1} - %m%n</pattern>
+      </encoder>
+    </appender>
+    
+    <root level="DEBUG">
+      <appender-ref ref="STDOUT"/>
+    </root>
+
+
+
 To redirect the output of Tomcat to the console, ...to be continued...
