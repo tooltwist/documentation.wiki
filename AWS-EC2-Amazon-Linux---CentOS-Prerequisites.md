@@ -43,4 +43,4 @@ Then add the following line to the bottom of the file:
 /swapfile swap swap defaults 0 0
 ```
 
-When you reboot, use the `free -h` or `df -h` command to check that the swap partition exists.
+When you reboot, use the `free -o` or `df -h` command to check that the swap partition exists.
