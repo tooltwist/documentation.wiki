@@ -98,5 +98,14 @@ Tooltwist uses ImageMagick for generating images when building the project.  Jus
 $ sudo yum install -y ImageMagick ImageMagick-devel gcc-c++ make
 ```
 
+## Check Ruby Installation
+Ruby is used by tooltwist for some scripts used pushing changes to the repository and for checking the changes done to files.  By default Ruby is installed in Amazon Linux.  Just run the following command to check what version is installed:
+
+```sh
+$ ruby -v
+ruby 2.0.0p648 (2015-12-16) [x86_64-linux]
+```
+If you see Ruby version 1.9 or higher, you're good to go.
+
 ## Install Git
 Git is the preferred source control system we are using for most if not all Tooltwist projects.  The installation is quite straightforward.  The git installer is available at: [Download for Linux and Unix](https://git-scm.com/download/linux).  Follow the steps there to install git on Fedora.
