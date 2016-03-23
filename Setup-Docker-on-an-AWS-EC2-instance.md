@@ -5,7 +5,8 @@ By default, Amazon EC2 instances do not include Docker.  The default Amazon repo
 ##Install Docker
 Invoke the command below to install docker:
 ```sh
-sudo yum install -y docker
+$ sudo su
+# yum install -y docker
 ```
 
 ##Add the user to the `docker` user group
@@ -13,13 +14,13 @@ sudo yum install -y docker
 The non-root user that will be used when running docker on the server must be added to the docker user group to make sure one would be able to run docker command without using `sudo`.  In this example, the user is `tooltwist`.
 
 ```sh
-sudo usermod -aG docker tooltwist
+# sudo usermod -aG docker tooltwist
 ```
 
 ##Start docker service
 To get docker running on the server, run the following command:
 ```sh
-service docker start
+# service docker start
 ```
 
 ##Install `docker-compose`
@@ -27,8 +28,8 @@ If you will only be using docker, this section can be skipped.  However, if you 
 
 The commands below will install docker-compose 1.6  which is the latest at the time of this writing:
 ```sh
-curl -L https://github.com/docker/compose/releases/download/1.6.0/docker-compose-`uname -s`-`uname -m` > docker-compose
-sudo chown root docker-compose
-sudo mv docker-compose /usr/local/bin
-sudo chmod +x /usr/local/bin/docker-compose 
+# curl -L https://github.com/docker/compose/releases/download/1.6.0/docker-compose-`uname -s`-`uname -m` > docker-compose
+# chown root docker-compose
+# mv docker-compose /usr/local/bin
+# chmod +x /usr/local/bin/docker-compose 
 ```
