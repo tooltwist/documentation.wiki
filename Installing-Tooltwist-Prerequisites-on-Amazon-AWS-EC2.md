@@ -4,6 +4,7 @@ Tooltwist requires at least the following prerequisites for it to run correctly.
 1. [Install Java](#install-java)
 1. [Node and NPM](#install-node-and-npm)
 1. [Install Tooltwist CLI and Grunt CLI](#install-tooltwist-cli-and-grunt-cli)
+1. [Install ImageMagick](install-imagemagick)
 1. [Git](#install-git)
 
 ## Install Java
@@ -94,7 +95,7 @@ $ sudo npm install -g tooltwist grunt-cli
 Tooltwist uses ImageMagick for generating images when building the project.  Just run the following commands to install it:
 
 ```sh
-$ sudo yum install ImageMagick ImageMagick-devel gcc-c++ make
+$ sudo yum install -y ImageMagick ImageMagick-devel gcc-c++ make
 ```
 
 ## Install Git
