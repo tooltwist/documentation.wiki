@@ -89,5 +89,13 @@ Tooltwist CLI and Grunt CLI are being used when building Tooltwist on the server
 $ sudo npm install -g tooltwist grunt-cli
 ```
 
+## Install ImageMagick
+
+Tooltwist uses ImageMagick for generating images when building the project.  Just run the following commands to install it:
+
+```sh
+$ sudo yum install ImageMagick ImageMagick-devel gcc-c++ make
+```
+
 ## Install Git
 Git is the preferred source control system we are using for most if not all Tooltwist projects.  The installation is quite straightforward.  The git installer is available at: [Download for Linux and Unix](https://git-scm.com/download/linux).  Follow the steps there to install git on Fedora.
