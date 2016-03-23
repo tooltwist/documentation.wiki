@@ -24,4 +24,4 @@ v4.4.0
 ```
 
 ## Install Git
-Git is the preferred source control system we are using for most if not all Tooltwist projects.  The installation is quite straightforward.  The git installer is available at: [Download for Linux and Unix](https://git-scm.com/download/linux)
+Git is the preferred source control system we are using for most if not all Tooltwist projects.  The installation is quite straightforward.  The git installer is available at: [Download for Linux and Unix](https://git-scm.com/download/linux).  Follow the steps there to install git on Fedora.
