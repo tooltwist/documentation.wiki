@@ -1,6 +1,6 @@
 #Setup Docker on an AWS EC2 instance
 
-By default, Amazon EC2 instances do not include Docker.  The default Amazon repositories should now include docker so it is no longer required to use a separate repository like `EPEL` to install it.  However if the commands below do not work, please follow the steps at: [Installing EPEL Repository on Amazon AWS EC2] to install EPEL before installing `docker`.
+By default, Amazon EC2 instances do not include Docker.  The default Amazon repositories should now include docker so it is no longer required to use a separate repository like `EPEL` to install it.  However if the commands below do not work, please follow the steps at: [Installing EPEL Repository on Amazon AWS EC2](https://github.com/tooltwist/documentation/wiki/Installing-EPEL-Repository-on-Amazon-AWS-EC2) to install EPEL before installing `docker`.
 
 ##Install Docker
 Invoke the command below to install docker:
