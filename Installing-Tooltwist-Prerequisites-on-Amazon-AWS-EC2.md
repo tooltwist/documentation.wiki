@@ -2,7 +2,7 @@
 Tooltwist requires at least the following prerequisites for it to run correctly.  The installation of these prerequisites may vary depending on the version being installed or the version of Mac OSX running on your computer.  This list will link to the installation instructions at the time of this writing.  Please feel free to update the links when they become obsolete.
 
 1. [Node and NPM](#install-node-and-npm)
-1. [Git](#install-git) - used for source control during development'
+1. [Git](#install-git)
 
 ## Install Node and NPM
 An Enterprise Linux and Fedora NodeJS installer has been created by the NodeJS team.  The steps to install it are very straightforward.  Simply go to: [Enterprise Linux and Fedora](https://nodejs.org/en/download/package-manager/#enterprise-linux-and-fedora)
