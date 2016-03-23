@@ -55,6 +55,12 @@ Once the EPEL repository is installed, it's just matter of invoking the command 
 sudo yum install -y docker
 ```
 
+##Start docker service
+To get docker running on the server, run the following command:
+```sh
+service docker start
+```
+
 ##Install `docker-compose`
 If you will only be using docker, this section can be skipped.  However, if you will be needing the additional features included with docker-compose, we need to do a separate install since the docker installation in EPEL does not come with it.
 
