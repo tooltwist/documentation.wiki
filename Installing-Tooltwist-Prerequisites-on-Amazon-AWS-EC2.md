@@ -83,7 +83,7 @@ v4.4.0
 
 ## Install Tooltwist CLI and Grunt CLI
 
-Tooltwist CLI and Grunt CLI are being used when building Tooltwist on the server. Simply run the following commands to isntall them:
+Tooltwist CLI and Grunt CLI are being used when building Tooltwist on the server. Simply run the following commands to install them:
 
 ```sh
 $ sudo npm install -g tooltwist grunt-cli
