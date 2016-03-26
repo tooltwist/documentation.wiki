@@ -25,7 +25,7 @@ Web Designers can start the Designer using the **ToolTwist CLI** from the Termin
 
 This will download all the required dependencies and run the Designer.
 
-![2016-03-26_cli](https://cloud.githubusercontent.com/assets/848697/14059881/47490be8-f38c-11e5-9033-bf40483558cd.png)
+  ![2016-03-26_cli](https://cloud.githubusercontent.com/assets/848697/14059881/47490be8-f38c-11e5-9033-bf40483558cd.png)
 
 Programmers can run the Designer from within Eclipse, as shown in [[Our CI for Java projects]].
 
@@ -46,13 +46,15 @@ Developers can use *egit*, as mentioned in [[Our CI for Java projects]].
 
 
 #### Step 4 - Github
-The project can be seen at our source code repository, **[Github](http://github.com)**:  
+The project can be seen at [Github](http://github.com), our source code repository:  
+
 ![2016-03-26_github](https://cloud.githubusercontent.com/assets/848697/14059900/f5ddde04-f38c-11e5-9af2-69dddd62e88e.png)
 
 
 
 #### 5 - Continuous Integration
 The push to Github triggers a build of the project at [CircleCI](http://circleci.com), our Continuous Integration service:  
+
 ![2016-03-26_circleci](https://cloud.githubusercontent.com/assets/848697/14059910/278a7fe8-f38d-11e5-8095-cc164d0062d5.png)
 
 
