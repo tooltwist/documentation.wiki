@@ -1,12 +1,14 @@
-Previous: [[CI for Webdesign projects]]          Next: [[Deployment workflow]]  
+Previous: [[CI for Webdesign projects]] <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> Next: [[Deployment workflows]]  
   
   
 
 # Overview
 
-We've been using Continuous Integration (CI) to build our JAR files since around ToolTwist v8.3 (2014?).
+The steps below are used by a **Java Programmer** to publish Java widgets and other software as JAR files, simply by saving their changes to Github. 
 
-The flow is quite simple: every time the source code of an extension project is checked into Github, CircleCI is notified. CircleCI pulls the source code from Github and builds the JAR files. If there are unit tests exist they are run, and then the JAR files are published to Artifactory, where they can be pulled down during application builds.
+The flow is quite simple: every time the source code of an extension project is checked into Github, CircleCI is notified. CircleCI pulls the source code from Github and builds the JAR files. If all unit tests pass then the JAR files are published to Artifactory, where they can be pulled down during application builds.
+
+This is now our standard way to prepare and publish Java code so it can be reused by Web Design projects.
 
 
 ![2016-03-22-devops-jars](https://cloud.githubusercontent.com/assets/848697/14060699/1d2b79f2-f3a7-11e5-82e8-c69355bcf263.png)
@@ -53,8 +55,8 @@ The push to Github triggers a build of the project at [CircleCI](http://circleci
 
 
 
-#### Step 6 (Invisible) - Publishing to Docker Hub
-When the building and testing succeeds, the resulting jar files are pushed to **Artifactory** (http://repo.tooltwist.com), so the widgets, view helpers, and other software can be used by web design projects:
+#### Step 6 (Invisible) - Publishing to Artifactory
+When the building and testing succeeds, the resulting jar files are pushed to **Artifactory** (http://repo.tooltwist.com), so the Java software can be used by web design projects:
 
 ![2016-03-26_artifactory](https://cloud.githubusercontent.com/assets/848697/14059924/74d44bc6-f38d-11e5-81f2-233ffb448217.png)
 
