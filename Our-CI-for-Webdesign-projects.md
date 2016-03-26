@@ -7,7 +7,7 @@ We've been using Continuous Integration (CI) to build our JAR files since around
 The flow is quite simple: every time the source code of an extension project is checked into Github, CircleCI is notified. CircleCI pulls the source code from Github and builds the JAR files. If there are unit tests exist they are run, and then the JAR files are published to Artifactory, where they can be pulled down during application builds.
 
 
-![2016-03-22-devops-jars](https://cloud.githubusercontent.com/assets/848697/14059721/e6ee74b8-f386-11e5-8f8b-8ccb745761e8.png)
+![2016-03-22-devops-webdesign](https://cloud.githubusercontent.com/assets/848697/14060225/770ee026-f398-11e5-8e72-f43986a0067f.png)
 
 
   
