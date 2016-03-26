@@ -12,34 +12,34 @@ Next Page: [[Deployment workflows]]
 
 
 
-## Details
+## The Steps
 
-The web design is created using the *Designer*:  
+The web design is created using the **Designer**:  
 ![2016-03-26_designer](https://cloud.githubusercontent.com/assets/848697/14059878/39c8c3be-f38c-11e5-9f41-bf658461c397.png)
 
-Web Designers can start the Designer using the *ToolTwist CLI*: 
+Web Designers can start the Designer using the **ToolTwist CLI**: 
 ![2016-03-26_cli](https://cloud.githubusercontent.com/assets/848697/14059881/47490be8-f38c-11e5-9033-bf40483558cd.png)
 
-Developers use *Eclipse* to edit Java code and run the Designer:  
+Developers use **Eclipse** to edit Java code and run the Designer:  
 ![2016-03-26_eclipse](https://cloud.githubusercontent.com/assets/848697/14059883/6148e798-f38c-11e5-8beb-3e2a801b52ce.png)
 
-Committing from Eclipse with *egit*:  
+Committing from Eclipse with **egit**:  
 ![2016-03-26_egit](https://cloud.githubusercontent.com/assets/848697/14059886/91a9d730-f38c-11e5-9a8a-689ef0be9c14.png)
 
-Or using *GitHub for Mac*:  
+Or using **GitHub for Mac**:  
 ![2016-03-26_github_for_mac](https://cloud.githubusercontent.com/assets/848697/14059897/d25dc08e-f38c-11e5-8a7c-412ee9e2f023.png)
 
-The project can be seen at our source code repository, *Github* (http://github.com):  
+The project can be seen at our source code repository, **Githu*b* (http://github.com):  
 ![2016-03-26_github](https://cloud.githubusercontent.com/assets/848697/14059900/f5ddde04-f38c-11e5-9af2-69dddd62e88e.png)
 
-The push to Github trigger a build of the project at our Continuous Integration service, *CircleCI* (circleci.com):  
+The push to Github trigger a build of the project at our Continuous Integration service, **CircleCI** (http://circleci.com):  
 ![2016-03-26_circleci](https://cloud.githubusercontent.com/assets/848697/14059910/278a7fe8-f38d-11e5-8095-cc164d0062d5.png)
 
-When the building and testing succeeds, the resulting jar files are pushed to *Artifactory* (http://repo.tooltwist.com), so the widgets, view helpers, and other software can be used by web design projects:
+When the building and testing succeeds, the resulting jar files are pushed to **Artifactory** (http://repo.tooltwist.com), so the widgets, view helpers, and other software can be used by web design projects:
 ![2016-03-26_artifactory](https://cloud.githubusercontent.com/assets/848697/14059924/74d44bc6-f38d-11e5-81f2-233ffb448217.png)
 
 
-## Advanced
+## Extra Information
 
 The CI process is controlled by a file circle.yml.
 
