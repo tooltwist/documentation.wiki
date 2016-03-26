@@ -28,9 +28,16 @@ The amazing thing about Docker is that after the initial pull request, the conta
 
 ***No installation, no dependencies, starts in seconds? Really?*** Yes.
 
-However, these container images may be slow to download the first time. The good news however, is that an incremental backup, if you need to download an updated version of the image later only the changes are downloaded<sup>2</sup>.
+The container images may be slow to download the first time. The good news however, is that an incremental backup, if you need to download an updated version of the image later only the changes are downloaded<sup>2</sup>.
 
+#### The benefits for us
+What this means for us:
 
+1. We no longer need to install that databases and other packages we use during application development.
+
+1. A simply configuration file can define what is required, and the appropriate containers will be downloaded and started as required. The same config can be used by all developers, ensuring they have exactly the same versions.
+
+1. Docker ensures that a container running on one machine using Docker will run exactly the same as on any other machine with Docker. If we package our application as a Docker container on an iMac, it will ***run exactly the same*** on a linux server for QA, staging or production.
 
 
 
