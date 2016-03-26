@@ -5,8 +5,8 @@
 [[How Docker helps QA]]  
 [[How Docker helps staging and production]]  
 [[What is Continuous Integration?]]  
-[[Our CI for Webdesign projects]]  
-[[Our CI for Java projects]]  
+[[CI for Webdesign projects]]  
+[[CI for Java projects]]  
 [[Deployment workflows]]  
 
 
