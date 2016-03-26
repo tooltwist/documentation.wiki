@@ -1,1 +1,1 @@
-Back: [[Docker related Topics]] <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> Next: [[How Docker helps QA]]  
+Back: [[What is Docker?]] <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> Next: [[How Docker helps QA]]  
