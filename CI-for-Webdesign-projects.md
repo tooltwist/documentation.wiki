@@ -4,7 +4,7 @@ Previous: [[Our CI for Java projects]]  Next: [[Our CI for Java projects]]
 
 We've been using Continuous Integration (CI) to build our JAR files since around ToolTwist v8.3 (2014?).
 
-The flow is quite simple: every time the source code of an extension project is checked into Github, CircleCI is notified. CircleCI pulls the source code from Github and builds the JAR files. If there are unit tests exist they are run, and then the JAR files are published to Artifactory, where they can be pulled down during application builds.
+The steps below are used by a **Web Developer** to update the web design of a project, and create a Docker image for deployment simply by saving their changes to Github.
 
 
 ![2016-03-22-devops-webdesign](https://cloud.githubusercontent.com/assets/848697/14060225/770ee026-f398-11e5-8e72-f43986a0067f.png)
@@ -46,7 +46,7 @@ Developers can use *egit*, as mentioned in [[Our CI for Java projects]].
 
 
 #### Step 4 (Invisible) - Github
-The project can be seen at [Github](http://github.com), our source code repository:  
+The project can be seen at [Github](http://github.com/twistresources), our source code repository:  
 
 ![2016-03-26_github](https://cloud.githubusercontent.com/assets/848697/14059900/f5ddde04-f38c-11e5-9af2-69dddd62e88e.png)
 
