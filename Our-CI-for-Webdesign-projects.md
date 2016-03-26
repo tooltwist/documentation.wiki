@@ -45,21 +45,21 @@ Developers can use *egit*, as mentioned in [[Our CI for Java projects]].
 
 
 
-#### Step 4 - Github
+#### Step 4 (Invisible) - Github
 The project can be seen at [Github](http://github.com), our source code repository:  
 
 ![2016-03-26_github](https://cloud.githubusercontent.com/assets/848697/14059900/f5ddde04-f38c-11e5-9af2-69dddd62e88e.png)
 
 
 
-#### 5 - Continuous Integration
+#### Step 5 (Invisible) - Continuous Integration
 The push to Github triggers a build of the project at [CircleCI](http://circleci.com), our Continuous Integration service:  
 
 ![2016-03-26_circleci](https://cloud.githubusercontent.com/assets/848697/14059910/278a7fe8-f38d-11e5-8095-cc164d0062d5.png)
 
 
 
-#### 6 - Publishing to Docker Hub
+#### Step 6 (Invisible) - Publishing to Docker Hub
 When the building and testing succeeds, the resulting Docker image files is pushed to [Docker Hub](http://hub/docker.com).
 
 ![2016-03-26_dockerhub](https://cloud.githubusercontent.com/assets/848697/14060071/7d8bb542-f392-11e5-899a-d331786ef8a1.png)
