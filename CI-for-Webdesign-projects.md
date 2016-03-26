@@ -1,4 +1,4 @@
-Previous: [[Our CI for Java projects]]  Next: [[Our CI for Java projects]]  
+Previous: [[What is Continuous Integration?]] <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> Next: [[CI for Java projects]]  
 
 # Overview
 
@@ -6,9 +6,7 @@ We've been using Continuous Integration (CI) to build our JAR files since around
 
 The steps below are used by a **Web Developer** to update the web design of a project, and create a Docker image for deployment simply by saving their changes to Github.
 
-
-![2016-03-22-devops-webdesign](https://cloud.githubusercontent.com/assets/848697/14060225/770ee026-f398-11e5-8e72-f43986a0067f.png)
-
+![2016-03-22-devops-webdesign](https://cloud.githubusercontent.com/assets/848697/14060704/2b57bae0-f3a7-11e5-9e3f-0bc77f481a27.png)
 
   
 
