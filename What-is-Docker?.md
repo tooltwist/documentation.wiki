@@ -26,9 +26,10 @@ Each container can be _pulled_ (downloaded) from a remote server with a simple c
 
 The amazing thing about Docker is that after the initial pull request, the container can be started up in a fraction of a second.
 
-***No installation, no dependencies, starts in seconds? Really?*** Yes.
+`      `***No installation, no dependencies, starts in seconds? Really?***  
+`      `yes.
 
-The container images may be slow to download the first time. The good news however, is that an incremental backup, if you need to download an updated version of the image later only the changes are downloaded<sup>2</sup>.
+The container images may be slow to download the first time. The good news however, is that an incremental backup, if you need to download an updated version of the image later only the changes are downloaded <sup>2</sup>.
 
 #### The benefits for us
 What this means for us:
@@ -44,7 +45,7 @@ What this means for us:
 ---
 <sup>1</sup> _Up above I say **effectively** because Docker containers don't really contain a complete operating system installation in each container. By the magic of Docker however they do appear to, and as a user of Docker containers you don't particularly need to know how this works, but if you are curious a quick search online will find an endless supply of information about Docker._
 
-<sup>1</sup> _Pull requests are incremental only to an extent. It depends on how the image has been created and what has been changed. Search Google for details._
+<sup>2</sup> _Pull requests are incremental only to an extent. It depends on how the image has been created and what has been changed. Search Google for details._
 
 
 
