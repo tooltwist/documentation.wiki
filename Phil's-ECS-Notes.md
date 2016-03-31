@@ -1,10 +1,18 @@
 These are my notes while experimenting with Amazon ECS.
 
-http://aws.amazon.com/cli/
+Documentation Start Point: http://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html - obsolete?
+Console: http://aws.amazon.com/cli/
+
+Consoles:
+EC2 - https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1
+VPC - https://ap-southeast-1.console.aws.amazon.com/vpc/home?region=ap-southeast-1
+ECS - https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1
 
 
-#### Start example container using the wizard
-After logging in to the ECS Console, I went to Getting Started->Console Walkthrough (I think). There was a wizard, with default settings to start an example container.
+## Start example
+https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/firstRun  
+
+Run the 'first run' wizard, with default settings to start an example container.
 
 - It gave me a chance to download a permissions file, in my case `philcal.pem`. This needs to be copied to `~/.ssh` and `chmod 400 philcal.pem`.
 
@@ -17,6 +25,14 @@ After logging in to the ECS Console, I went to Getting Started->Console Walkthro
       $ ssh -i ~/.ssh/philcal.pem ec2-user@<elastic IP address>
 
 - I pointed a DNS entry at the domain name of the ELB.
+
+
+
+
+
+## Using the ECS CLI
+http://aws.amazon.com/cli/  
+
 
 #### Install the AWS Client
 
@@ -42,6 +58,7 @@ Now install the AWS client:
     Default region name [None]: ap-southeast-1    (singapore)
     Default output format [None]: 
 
+
 #### Install the aws-shell
 This is like the `aws` command, but provides auto-complete when typing in commands.
 
@@ -62,4 +79,3 @@ This command seems to have trouble running on OS X, but a Docker image can be us
 [CLI Reference](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)  
 
 (http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_GetStarted.html)  
-
