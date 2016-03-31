@@ -41,11 +41,15 @@ After logging in to the ECS Console, I went to Getting Started->Console Walkthro
 
 - I pointed a DNS entry at the domain name of the ELB.
 
+## Converting docker-compose.yml to ECS task file
+(https://github.com/micahhausler/container-transform)  
+This command seems to have trouble running on OS X, but a Docker image can be used instead.
+
+    $ docker run --rm -i micahhausler/container-transform < docker-compose.yml
 
 ## Useful Links
 [CLI Reference](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)  
 
 (http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_GetStarted.html)  
-
 
 
