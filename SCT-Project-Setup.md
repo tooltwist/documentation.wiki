@@ -60,22 +60,20 @@ Under Development Folder, I should have the following:
 
 
 **PART 2 - CREATING DOCKER IMAGE** 
-Open docker quick start terminal
 
-cd ~/Development/eclipse-workspace/webdesign/tbi-webdesign/targets/dockerize/
+     Open docker quick start terminal
 
-Check tooltwist version
-tooltwist -v
-Tooltwist-cli version "0.0.47"
+     cd ~/Development/eclipse-workspace/webdesign/tbi-webdesign/targets/dockerize/
+     Check tooltwist version
+     tooltwist -v
+     Tooltwist-cli version "0.0.47"
 
-If not 
-Run  npm install -g tooltwist
-
-./2.designer
-./2.createDockerimage
-./3.checkErrors
-./4.tagImage
-./5.publish
+     *If the version is different, Run  npm install -g tooltwist
+     ./2.designer
+     ./2.createDockerimage
+     ./3.checkErrors
+     ./4.tagImage
+     ./5.publish
 
 
 
