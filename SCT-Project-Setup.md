@@ -1,9 +1,9 @@
 **PRE- SETUP GUIDELINES**
 
-*You would be needing a Docker Account
-*Once a docker account is created, Phil should grant you an access to the Project’s docker hub
-*VitualBox should be pre-setup as well
-*Quickstart Terminal
+     You would be needing a Docker Account
+     Once a docker account is created, Phil should grant you an access to the Project’s docker hub
+     VitualBox should be pre-setup as well
+     Quickstart Terminal
 
 **PART 1 - PROJECT SETUP** 
 
