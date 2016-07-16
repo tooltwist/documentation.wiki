@@ -53,6 +53,9 @@ new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]]
 [[Never trap java.lang.Exception]]  
 
 
+## Arv's Programming tips  
+[[Securing cookies and ensure data in there is not critical]]  
+
 ## Release notes
 [[8.0|Release Notes - v8.0]],
 [[8.1|Release Notes - v8.1]],
