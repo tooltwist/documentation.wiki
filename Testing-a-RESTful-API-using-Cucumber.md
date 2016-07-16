@@ -1,5 +1,5 @@
 
-Cucumber JS provides a great tool for testing a RESTful API. We have [example testing code](https://github.com/tooltwist/example-cucumber-tests) in a Github repository, that can be cloned as a starting point for your testing own project.
+[Cucumber JS](https://github.com/cucumber/cucumber-js) provides a great tool for testing a RESTful API. We have [example testing code](https://github.com/tooltwist/example-cucumber-tests) in a Github repository, that can be cloned as a starting point for your testing own project.
 
 The example tests an API endpoint `http://localhost:3000/echo/_name_`, which your project probably does not have, but you can easily modify and extend the test cases for your own tests.
 
