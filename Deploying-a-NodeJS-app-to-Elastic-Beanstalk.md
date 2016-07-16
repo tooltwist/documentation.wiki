@@ -32,7 +32,6 @@ Zip up the contents of the project folder, excluding .git*, node_modules, and an
 Once you have the zip file you can upload it to replace the running version of an application.
 
 ![2016-07-17_01-24-18](https://cloud.githubusercontent.com/assets/848697/16896124/67691074-4bbd-11e6-94c0-da58863282a4.png)
-![2016-07-17_01-24-18](https://cloud.githubusercontent.com/assets/848697/16896125/6a4dbb78-4bbd-11e6-9b6e-0223e63ab60d.png)
 
 Once the Application has been upgraded you can jump directly to it's webpage by clicking on the URL shown on the dashboard.
 
