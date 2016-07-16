@@ -11,24 +11,24 @@ The example tests an API call `http://localhost:3000/echo/_name_`.
 ## Getting started
 1. Create a directory named `testing` in the project you want to test.
 
-      $ mkdir testing
-      $ cd testing
+        $ mkdir testing
+        $ cd testing
 
 2. Clone the example code into `/tmp` and then copy the files into your new `testing` directory. _Do not copy .git and .gitignore into your project_.
 
-      $ testdir=`pwd`
-      $ cd /tmp
-      $ git clone https://github.com/tooltwist/example-cucumber-tests
-      $ cp example-cucumber-tests/* ${testdir}
-      $ cd ${testdir}
+        $ testdir=`pwd`
+        $ cd /tmp
+        $ git clone https://github.com/tooltwist/example-cucumber-tests
+        $ cp example-cucumber-tests/* ${testdir}
+        $ cd ${testdir}
 
 3. Update the Cucumber dependencies 
 
-      $ npm install
+        $ npm install
 
 4. Run the cucumber tests
 
-      $ ./run-cucumber.sh
+        $ ./run-cucumber.sh
 
 It is expected that the tests will fail, unless you have an `/echo/:name` endpoint in your server. At this point the important thing is to check that the tests run.
 
@@ -56,15 +56,15 @@ When you want to create a new feature, scenario or step, just add it to the feat
 ## Tags
 As you are adding and updating tests, you don't want to run every test every time. Tags allow you to call specific features or scenarios. Simple place a line like `@overflowTest` above the appropriate definition in the .features file. For example
 
-  @overflowTest
-  Scenario: Try to add too many items to an order
-  	Given the API server is running
-  	When I add one trillion items to an order
-  	Then the reply status code should be 123
-  	  And the error message should be 'What the hell are you doing?'		  
+    @overflowTest  
+    Scenario: Try to add too many items to an order  
+  	Given the API server is running  
+  	When I add one trillion items to an order  
+  	Then the reply status code should be 123  
+  	  And the error message should be 'What the hell are you doing?'  		  
 
 
-You can then run the test using `./run-cucumber.sh @overflowtest`. Similarly the entire feature file can be tagged.
+You can then run just this test using `./run-cucumber.sh @overflowtest`. Similarly the entire feature file can be tagged.
 
 To prevent tests running, place the tag `@ignore` in a line before the feature or scenario definition.
 
