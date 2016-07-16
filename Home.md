@@ -51,6 +51,7 @@ new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]]
 [[Images, the Designer, and Drag and Drop]]  
 [[Do not bury exceptions]]  
 [[Never trap java.lang.Exception]]  
+[[Testing a RESTful API using Cucumber]]  
 
 
 ## Arv's Programming tips  
