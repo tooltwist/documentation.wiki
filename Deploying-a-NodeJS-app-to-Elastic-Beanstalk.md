@@ -21,10 +21,10 @@ Not much is required for a NodeJS project.
 
 1. Create a file `.ebextensions/loadbalancer-terminatehttps.config` with the following contents:
 
-    option_settings:
-      aws:elb:listener:80:
-        InstancePort: 3000
-        InstanceProtocol: HTTP
+        option_settings:  
+          aws:elb:listener:80:  
+            InstancePort: 3000  
+            InstanceProtocol: HTTP  
 
 # Uploading the Application
 Zip up the contents of the project folder, excluding .git*, node_modules, and any other files that aren't part of the application. Do not include the folder itself (i.e. the zip file should contain ./package.json, not ./myapp/package.json). For OSX, note the section on zipping files below.
@@ -64,7 +64,7 @@ From http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html#
 ### Creating a zip file
 Before deploying you need to create a zip file. Unfortunately the default zip operations on OSX place extra metadata files into the .zip file, and these cause problems for Elastic Beanstalk. To prevent this, use the following command to bundle your application (run in the project directory):
 
-    zip -r -X ../myapp-2.zip .
+    zip -r -X ~/Deskytop/myapp-2.zip .
 
 
 
