@@ -53,6 +53,7 @@ new technologies: [[docker|Docker]], [[coreos|CoreOS Experimentation and Notes]]
 [[Never trap java.lang.Exception]]  
 [[Testing a RESTful API using Cucumber]]  
 [[Deploying a NodeJS app to Elastic Beanstalk]]  
+[[Setting up Elastic Beanstalk]]  
 
 
 ## Arv's Programming tips  
