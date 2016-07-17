@@ -44,8 +44,66 @@ A few files need to be added to tell EB how to deploy your application.
 
 1. Elastic Beanstalk uses a reverse proxy named **nginx** to map port 80 externally to port 300 (or other) on your NodeJS server. Sometime it does not get the mapping right (this seems to be the case if your application opens multiple ports). If you have that problem, see [[Updating the Nginx config in Elastic Beanstalk]].
 
-# Uploading the Application to Elastic Beanstalk
-Zip up the contents of the project folder, excluding .git*, node_modules, and any other files that aren't part of the application. Do not include the folder itself (i.e. the zip file should contain ./package.json, not ./myapp/package.json). For OSX, note the section on zipping files below.
+
+
+# Uploading your Application to Elastic Beanstalk
+There are two ways to upload the application to your EB environment.
+
+- Zip the contents of your project and upload it from the Elastic Beanstalk Dashboard.
+- Upload the project using the AWS CLI (command line interface).
+
+### Uploading a Zip file
+There's a bunch of files EB doesn't need, that will just bloat your zip file (e.g. you don't need the Git files, the test cases, or the files in node_modules). Without these files your uploads will be much faster.
+
+On OSX the easiest way to create a zip file is to right click on the folder in Finder and select _"Compress ..."_ however this puts everything in the zip file, and also create OSX-specific meta-data that prevent Elastic Cache from deploying your project.
+
+The best approach is to use a script to create the zip file. For example this `zip-for-elastic-beanstalk.sh` will place a sequentially numbered zip file in the Desktop directory:
+
+    #!/bin/bash
+    #
+    #	This command will zip up the contents of this project, and place the zip file on the Desktop
+    #
+    LOCATION=~/Desktop
+    PROJECT=mHealthPharma-api
+    
+    # Find the next version number
+    cnt=1
+    while true ; do
+    	filename=${LOCATION}/${PROJECT}-${cnt}.zip
+    	[ ! -r ${filename} ] && break;
+    	cnt=`expr $cnt + 1`
+    done
+    echo Creating file ${filename}
+    
+    # Now zip up the file
+    zip -r -X ${filename} \
+    	.ebextensions/ \
+    	.elasticbeanstalk/ \
+    	_certs \
+    	app.js \
+    	package.json \
+    	public/ \
+    	routes/ \
+    	views/
+    status=$?
+    
+    # Exit with the same status as the zip command
+    exit $status
+
+Run this script is as easy as:
+
+    $ ./zip-for-elastic-beanstalk.sh 
+    Creating file /Users/philipcallender/Desktop/mHealthPharma-api-19.zip
+      adding: .ebextensions/ (stored 0%)
+      adding: .ebextensions/healthcheckurl.config (deflated 22%)
+      adding: .elasticbeanstalk/ (stored 0%)
+      adding: .elasticbeanstalk/config.yml (deflated 40%)
+      adding: app.js (deflated 63%)
+      adding: package.json (deflated 45%)
+      adding: public/ (stored 0%)
+      adding: public/images/ (stored 0%)
+      ...
+      adding: views/layout.jade (deflated 26%)
 
 Once you have the zip file you can upload it to replace the running version of an application.
 
