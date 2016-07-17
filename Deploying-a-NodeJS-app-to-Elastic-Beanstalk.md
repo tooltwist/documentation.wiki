@@ -42,9 +42,7 @@ A few files need to be added to tell EB how to deploy your application.
             value:  /echo/stuff
 
 
-1. Elastic Beanstalk uses a reverse proxy named **nginx** to map port 80 externally to port 300 (or other) on your NodeJS server. Sometime it does not get the mapping right (this seems to be the case if your application opens multiple ports). If you have that problem, see [[Updating the Nginx config in Elastic Beanstalk]].
-
-
+1. Elastic Beanstalk uses a reverse proxy named **nginx** to map port 80 externally to port 300 (or other) on your NodeJS server. Sometime it does not get the mapping right (this seems to be the case if your application opens multiple ports). If you have that problem, see my [StackOverflow answer](http://stackoverflow.com/questions/24860426/nginx-config-file-overwritten-during-elastic-beanstalk-deployment/38420816#38420816); the documentation provided by both Amazon and a Google search is misleading.
 
 # Uploading your Application to Elastic Beanstalk
 There are two ways to upload the application to your EB environment.
