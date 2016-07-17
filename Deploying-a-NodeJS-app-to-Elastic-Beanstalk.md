@@ -42,7 +42,7 @@ A few files need to be added to tell EB how to deploy your application.
             value:  /echo/stuff
 
 
-1. Elastic Beanstalk uses a reverse proxy named **nginx** to map port 80 externally to port 300 (or other) on your NodeJS server. Sometime it does not get the mapping right (this seems to be the case if your application opens multiple ports). If you have that problem, see my [StackOverflow answer](http://stackoverflow.com/questions/24860426/nginx-config-file-overwritten-during-elastic-beanstalk-deployment/38420816#38420816); the documentation provided by both Amazon and a Google search is misleading.
+1. Elastic Beanstalk uses a reverse proxy named **nginx** to map port 80 externally to port 3000 (or other) on your NodeJS server. Sometime it does not get the mapping right (this seems to be the case if your application opens multiple ports). If you have that problem, see my answer to [this StackOverflow question](http://stackoverflow.com/questions/24860426/nginx-config-file-overwritten-during-elastic-beanstalk-deployment/38420816#38420816) - the documentation provided by both Amazon and a Google search is misleading.
 
 # Uploading your Application to Elastic Beanstalk
 There are two ways to upload the application to your EB environment.
@@ -124,7 +124,9 @@ When the application/environment was created on Elastic Beanstalk, it should hav
 
         default_ec2_keyname: mHealthPharma
 
-2. Get a copy of the credentials file and place it in ~/.ssh.
+2. Get a copy of the credentials file and place it in ~/.ssh and set it's permissions:
+
+        $ chmod 600 ~/.ssh/mHealthPharma.pem
 
 With that in place you can simply run:
 
@@ -169,7 +171,19 @@ Before deploying you need to create a zip file. Unfortunately the default zip op
 
     zip -r -X ~/Deskytop/myapp-2.zip .
 
+## Hard-core Debugging
 
+If looking at the logs as described above does not let you solve your problem, you might need to log onto the actual EC2 Instance being used by Elastic Beanstalk. Here are the steps:
+
+1. You will need the same credentials installed as used for the CLI deployment (e.g. ~/.ssh/mHealthPharma.pem). Don't forget to run `chmod 600 ~/.ssh/mHealthPharma.pem`.
+
+1. On the EC2 Dashboard click on _Instances_, then select the instance with the same name as you EB environment. Confirm the _Key pair name` is the same, and take note of the IP address.
+
+1. You should be able to log on to the EC2 instance using this command (replace the permissions file and the IP address):
+
+        $ ssh -i ~/.ssh/mHealthPharma.pem ec2-user@52.76.116.188
+
+![2016-07-17_22-53-37](https://cloud.githubusercontent.com/assets/848697/16901284/8d322a70-4c71-11e6-8142-c77f876d0e22.png)
 
 ## References
 
