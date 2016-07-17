@@ -52,7 +52,9 @@ There are two ways to upload the application to your EB environment.
 - Zip the contents of your project and upload it from the Elastic Beanstalk Dashboard.
 - Upload the project using the AWS CLI (command line interface).
 
-### Uploading a Zip file
+
+
+## Uploading via a Zip file
 There's a bunch of files EB doesn't need, that will just bloat your zip file (e.g. you don't need the Git files, the test cases, or the files in node_modules). Without these files your uploads will be much faster.
 
 On OSX the easiest way to create a zip file is to right click on the folder in Finder and select _"Compress ..."_ however this puts everything in the zip file, and also create OSX-specific meta-data that prevent Elastic Cache from deploying your project.
@@ -113,6 +115,33 @@ Once the Application has been upgraded you can jump directly to it's webpage by 
 
 ![2016-07-17_01-27-34](https://cloud.githubusercontent.com/assets/848697/16896132/d777f9e8-4bbd-11e6-9f00-317d54e620f4.png)
 
+
+## Uploading with the AWS ClI
+
+To install the Command Line Interface on your machine see [[#Installing the AWS CLI]].
+
+When the application/environment was created on Elastic Beanstalk, it should have been defined to us a "key pair", and the person creating that key pair would have downloaded a credentials file with a name such as `mHealthPharma.pem`. Before using the CLI to deploy you will need to do two things:
+
+1. Check this key pair name is being used in `.elasticbeanstalk/config.yml` with a line like:
+
+        default_ec2_keyname: mHealthPharma
+
+2. Get a copy of the credentials file and place it in ~/.ssh.
+
+With that in place you can simply run:
+
+    $ eb deploy
+    Creating application version archive "app-0088-160717_223708".
+    Uploading mHealthPharma-api/app-0088-160717_223708.zip to S3. This may take a while.
+    Upload Complete.
+    INFO: Environment update is starting.                               
+    INFO: Deploying new version to instance(s).                         
+     -- Events -- (safe to Ctrl+C) Use "eb abort" to cancel the command.
+
+It will take a while to run, and you can follow the upload progress on the Elastic Beanstalk Dashboard.
+
+
+
 # Debugging Problems
 When a problem occurs you will usually only see limited information in the dashboard's _Recent Events_ section. To see the log output of your NodeJS application, click on the _Logs_ tab.
 
@@ -132,7 +161,7 @@ Keep in mind that there are two different types of errors:
 Clarifying the type of error first will save a lot of time.
 
 # Other Topics
-### Installing the AWC CLI
+### Installing the AWS CLI
 From http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html#eb-cli3-install-osx:
 
     $ brew install awsebcli
