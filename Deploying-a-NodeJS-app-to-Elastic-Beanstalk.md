@@ -1,19 +1,5 @@
-# Setting up a new EB Environment
-The instructions here assume the Elastic Beanstalk environment is already set up. To set up a new environment see [[Setting up Elastic Beanstalk]].
- 
-Assuming you already have an AWS Account... first, go to the Elastic Beanstalk management console.
 
-![2016-07-17_01-00-45](https://cloud.githubusercontent.com/assets/848697/16896043/3f10f306-4bba-11e6-90a9-b53b85fc27b0.png)
-
-![2016-07-17_00-53-07](https://cloud.githubusercontent.com/assets/848697/16896013/6cee80b4-4bb9-11e6-8ad1-c3855eedb0a1.png)
-
-Click on _New Application_ and proceed through the steps. A few things to note:
-
-1. Choose "Web Server environment" - we'll be accessing it over port 80.
-1. For _Environment Type_ choose _Load balancing, auto scaling_, so we can route external HTTP from port 80 to our Node app at port 3000 (or some other port).  
-1. Start with the sample application; you can replace it with your application once the servers are running.  
-1. Start without a database, and add one if required later.  
-
+The instructions here assume the Elastic Beanstalk environment for your application is already set up. To set up a new environment see [[Setting up Elastic Beanstalk]].
 
 
 # Preparing your Application
