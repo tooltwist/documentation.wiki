@@ -1,20 +1,50 @@
 
 The instructions here assume the Elastic Beanstalk environment for your application is already set up. To set up a new environment see [[Setting up Elastic Beanstalk]].
 
+Before doing anything here it is probably best to have a look around the Amazon Elastic Beanstalk Dashboard, which is probably somewhere like https://ap-southeast-1.console.aws.amazon.com/elasticbeanstalk/home?region=ap-southeast-1.
+
+![2016-07-17_01-00-45](https://cloud.githubusercontent.com/assets/848697/16896043/3f10f306-4bba-11e6-90a9-b53b85fc27b0.png)
+
+In particular, become familiar with the concepts
+- you can have multiple *applications*.  
+- each application can have multiple *environments*.
+- Environment names must be unique across all your applications.
+- The name used in the **Environment Url** (e.g. http://mhp-test.ap-southeast-1.elasticbeanstalk.com) will be unique across all EB users in your region.
+- **Application versions** are uploaded versions of the application, and can be deployed on any environment.
+
 
 # Preparing your Application
-Not much is required for a NodeJS project.
+A few files need to be added to tell EB how to deploy your application.
 
 1. Check you have an up to date `package.json`.
 
-1. Create a file `.ebextensions/loadbalancer-terminatehttps.config` with the following contents:
+1. Create `.elasticbeanstalk/config.yml` (update the application and environment names to those in the dashboard):
 
-        option_settings:  
-          aws:elb:listener:80:  
-            InstancePort: 3000  
-            InstanceProtocol: HTTP  
+        branch-defaults:
+          default:
+            environment: mhp-test
+            group_suffix: null
+          master:
+            environment: mhp-test
+        global:
+          application_name: mHealthPharma-api
+          default_ec2_keyname: phil-singapore
+          default_platform: Node.js
+          default_region: ap-southeast-1
+          profile: null
+          sc: null
 
-# Uploading the Application
+1. If your application has healthcheck URL other than just /, add a file named `.ebextensions/healthcheckurl.config`:
+
+        option_settings:
+          - namespace:  aws:elasticbeanstalk:application
+            option_name:  Application Healthcheck URL
+            value:  /echo/stuff
+
+
+1. Elastic Beanstalk uses a reverse proxy named **nginx** to map port 80 externally to port 300 (or other) on your NodeJS server. Sometime it does not get the mapping right (this seems to be the case if your application opens multiple ports). If you have that problem, see [[Updating the Nginx config in Elastic Beanstalk]].
+
+# Uploading the Application to Elastic Beanstalk
 Zip up the contents of the project folder, excluding .git*, node_modules, and any other files that aren't part of the application. Do not include the folder itself (i.e. the zip file should contain ./package.json, not ./myapp/package.json). For OSX, note the section on zipping files below.
 
 Once you have the zip file you can upload it to replace the running version of an application.
