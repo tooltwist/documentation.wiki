@@ -1,4 +1,6 @@
 # Setting up a new EB Environment
+The instructions here assume the Elastic Beanstalk environment is already set up. To set up a new environment see [[Setting up Elastic Beanstalk]].
+ 
 Assuming you already have an AWS Account... first, go to the Elastic Beanstalk management console.
 
 ![2016-07-17_01-00-45](https://cloud.githubusercontent.com/assets/848697/16896043/3f10f306-4bba-11e6-90a9-b53b85fc27b0.png)
