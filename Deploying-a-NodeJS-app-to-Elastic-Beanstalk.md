@@ -118,7 +118,7 @@ Once the Application has been upgraded you can jump directly to it's webpage by 
 
 ## Uploading with the AWS ClI
 
-To install the Command Line Interface on your machine see [[#Installing the AWS CLI]].
+To install the Command Line Interface on your machine see [Installing the AWS CLI](https://github.com/tooltwist/documentation/wiki/Deploying-a-NodeJS-app-to-Elastic-Beanstalk#installing-the-aws-cli).
 
 When the application/environment was created on Elastic Beanstalk, it should have been defined to us a "key pair", and the person creating that key pair would have downloaded a credentials file with a name such as `mHealthPharma.pem`. Before using the CLI to deploy you will need to do two things:
 
