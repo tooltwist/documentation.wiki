@@ -1,3 +1,5 @@
+These instructions show how to create a new Elastic Beanstalk application and/or environment. If you want to deploy to an existing environment see [[Deploying a NodeJS app to Elastic Beanstalk]].
+
 Assuming you already have an AWS Account... first, go to the Elastic Beanstalk management console.
 
 ![2016-07-17_01-00-45](https://cloud.githubusercontent.com/assets/848697/16896043/3f10f306-4bba-11e6-90a9-b53b85fc27b0.png)
@@ -53,21 +55,4 @@ Keep in mind that there are two different types of errors:
 1. Your application is not working.
 
 Clarifying the type of error first will save a lot of time.
-
-# Other Topics
-### Installing the AWC CLI
-From http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html#eb-cli3-install-osx:
-
-    $ brew install awsebcli
-
-### Creating a zip file
-Before deploying you need to create a zip file. Unfortunately the default zip operations on OSX place extra metadata files into the .zip file, and these cause problems for Elastic Beanstalk. To prevent this, use the following command to bundle your application (run in the project directory):
-
-    zip -r -X ~/Deskytop/myapp-2.zip .
-
-
-
-## References
-
-http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html
 
