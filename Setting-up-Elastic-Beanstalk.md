@@ -15,4 +15,8 @@ Click on _New Application_ and proceed through the steps. A few things to note:
 1. Start without a database, and add one if required later.  
 
 
+## Setting up Policies
 
+You'll wish to specify policies that allow developers and testers to deploy to some specific environments, but to prevent them having full admin access to the EC2 account. This page has some example policy definitions.
+
+http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ExamplePolicies_AEB.html
