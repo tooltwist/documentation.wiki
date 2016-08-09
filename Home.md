@@ -21,6 +21,8 @@
 
 NEW!  [[Docker-related Topics]]  
 
+NEW!  [[Multi-Tenanting and Reverse Proxies]]  
+
 [[Infrastructure |Infrastructure]], [[Infrastructure tests]].  
 
 technologies: [[gradle|Gradle for v8.4]],
