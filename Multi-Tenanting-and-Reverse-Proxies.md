@@ -19,6 +19,7 @@ An advantage and disadvantage of this approach is that multiple servers are used
 
 The biggest advantage of this approach for us, is that a ToolTwist-developed site can be used for multi-tenanting in this way without changes.
 
+See [[Multi-tenanting with a Reverse Proxy]] for details.
 
 
 ## Multi-Tenanting by Domain Name
@@ -30,17 +31,19 @@ In most cases a single ToolTwist webdesign project will be accessed, however bas
 
 While it is not recommended (are not properly tested), it is also possible to include multiple webdesign projects in the ttsvr webapp, and have the tenant map onto a specific project. Note however that there will be little or no isolation between the projects, posing a security risk if this function is used for anything more than basic static sites.
 
+See [[Guide-to-using-MultiTenantInterceptor]] for details.
+
 
 ## Multi-Tenanting by URL
 This approach uses a URL naming convention similar to 'Multi-Tenanting with a Reverse proxy' as described above, however it uses a single Tomcat instance, and no reverse proxy.
 
-As the request comes in, the site extracts the tenant part of the URL and saves it, where it can be used:
-1. Within the application, to determine the tenant id.
-2. To replace `/ttsvr/` with the tenant name everywhere that it occurs in a response.
-
-
 ![multi-tenanting-by-url](https://cloud.githubusercontent.com/assets/848697/17516680/7db5f74e-5e72-11e6-9057-5c7f7b9a5c46.png)
 
+As the request comes in, the site extracts the tenant part of the URL and saves it, where it can be used:
+1. Within the application, to determine the tenant id.
+2. To replace `/ttsvr/` with the tenant name in URLs (and anywhere else it occurs) in a response.
+
+See [[Guide-to-using-MultiTenantByUrl]] for details.
 
 
 
