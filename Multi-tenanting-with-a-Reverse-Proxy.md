@@ -136,3 +136,28 @@ The `AddOutputFilterByType` lines define the Filters to be applied for each mime
 
 - Once again, the URL prefix used on the backend server needs to be unique, because it will be substituted _anywhere_ it occurs in responses, not just in URLs. For ToolTwist we use `/ttsvr/`, but with other server environments (e.g. NodeJS) any unlikely string could be used. Using something like `ZIUUWHHA` would be ideal, because it's never going to be included in a normal web page or static files.
 
+- On a Linux machine you will need to enable the Apache modules before they can be used in the config file. (There's probably a few more than needed here)
+
+        a2enmod php7.0
+        a2enmod rewrite
+        a2enmod filter
+        a2enmod proxy_http
+        a2enmod proxy_html
+        a2enmod xml2enc
+        a2enmod deflate
+        a2enmod substitute
+
+
+### Test Harness
+We have a test harness that can be used to test various configurations.
+
+It runs Apache in a Docker container, and three back-end servers written in NodeJS to simulate the ToolTwist /ttsvr/ URLs. From a browser you can check that URLs are mapped correctly in HTML, CSS and Javascript files.
+
+See [https://github.com/tooltwist/reverse-proxy-test-harness](https://github.com/tooltwist/reverse-proxy-test-harness).
+
+
+### Useful links
+Apache module reference - http://httpd.apache.org/docs/current/mod  
+mod_proxy - http://httpd.apache.org/docs/current/mod/mod_proxy.html  
+mod_substitute - http://httpd.apache.org/docs/current/mod/mod_substitute.html  
+
