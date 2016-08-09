@@ -32,6 +32,13 @@ While it is not recommended (are not properly tested), it is also possible to in
 
 
 ## Multi-Tenanting by URL
+This approach uses a URL naming convention similar to 'Multi-Tenanting with a Reverse proxy' as described above, however it uses a single Tomcat instance, and no reverse proxy.
+
+As the request comes in, the site extracts the tenant part of the URL and saves it, where it can be used:
+1. Within the application, to determine the tenant id.
+2. To replace `/ttsvr/` with the tenant name everywhere that it occurs in a response.
+
+
 ![multi-tenanting-by-url](https://cloud.githubusercontent.com/assets/848697/17516680/7db5f74e-5e72-11e6-9057-5c7f7b9a5c46.png)
 
 
