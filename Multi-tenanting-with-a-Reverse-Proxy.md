@@ -11,7 +11,7 @@ There are several advantages to this approach:
 - The logical separation of the tenants is guaranteed (assuming they don't share databases, user sessions, etc).
 
 
-#### The Reverse Proxy
+### The Reverse Proxy
 We use Apache in this wiki page, but similar functionality is available in Nginx (pronounced "Engine-X") and other reverse proxies. The operations that need to be performed are:
 1. Routing the request to the appropriate back end.
 2. Converting the URL to something the back end understands.
@@ -26,7 +26,7 @@ For ToolTwist we use `/ttsvr/`, and this will be replaced whether it occurs in a
     </body>
 
 
-#### Apache 2.4
+### Apache 2.4 Config
 The following is an example Apache configuration used to route requests to two different backend servers, based upon whether the request URL matches `/au/...` or `/nz/...`.
 
 
@@ -105,6 +105,7 @@ The following is an example Apache configuration used to route requests to two d
     </VirtualHost>
 
 
+### Explanation
 The optional top part of the file allows Apache to serve up files as well, if they do not match one of the locations specified further down.
 
 	<Location "/au/">...</Location>
@@ -131,7 +132,7 @@ The `AddOutputFilterByType` lines define the Filters to be applied for each mime
 
 1. Deflate (compress) the response.
 
-#### Notes
+### Notes
 
 - Once again, the URL prefix used on the backend server needs to be unique, because it will be substituted _anywhere_ it occurs in responses, not just in URLs. For ToolTwist we use `/ttsvr/`, but with other server environments (e.g. NodeJS) any unlikely string could be used. Using something like `ZIUUWHHA` would be ideal, because it's never going to be included in a normal web page or static files.
 
