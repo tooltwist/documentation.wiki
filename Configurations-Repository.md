@@ -41,12 +41,12 @@ This is similar to dev, except that other Twist Resources projects may be run fr
 
 
 
-## Dockerizing an Application
+## Dockerizing the Application
 In this mode the application code is checked out and used to create a Docker image.
 
 ![2016-08-18-configs-dockerize](https://cloud.githubusercontent.com/assets/848697/17754147/c31cefba-6505-11e6-95bb-9a8ef42e3c5a.png)
 
-## Testing an Application
+## Testing the Application
 In test mode, all parts of the application are run inside Docker. Software used to perform the testing such as Selenium may also run in Docker.
 
 ![2016-08-18-configs-test](https://cloud.githubusercontent.com/assets/848697/17754153/c8135a5e-6505-11e6-9bbf-9981c1291e8c.png)
