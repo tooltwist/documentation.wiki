@@ -1,3 +1,6 @@
+## 2016 Topics
+[[Configurations Repository]]  
+
 ## The Tooltwist Designer / Web Design
 [[Installation|Installing ToolTwist CLI]], [[tutorials|Designer Tutorials]], [[standard widgets]], [[advanced|Designer Advanced Topics]].  
 
