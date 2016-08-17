@@ -21,17 +21,24 @@ With the move to use Docker throughout the application lifecycle - development, 
 ## Development Mode
 This is the standard development mode.
 
-![2016-08-18-configs-dev](https://cloud.githubusercontent.com/assets/848697/17754137/bc5fdb6a-6505-11e6-864f-3828d8d9464b.png)
+
+![2016-08-18-configs-dev](https://cloud.githubusercontent.com/assets/848697/17755122/b3fcb308-650a-11e6-89a8-a72b651ee3eb.png)
 
 The database, REDIS, SOLR, and any other support software is run in Docker containers on your local machine.
 
+
+## Standalone Designer Mode
+When only the ability to edit the Web Design is required, the ToolTwist CLI can be used to run the Designer in standalone mode.
+
+![2016-08-18-configs-cli](https://cloud.githubusercontent.com/assets/848697/17755136/c5944dba-650a-11e6-9770-0155aa4df0d9.png)
 
 ## Extended Development Mode
 This is similar to dev, except that other Twist Resources projects may be run from source code rather than in Docker.
 
 ***Please note: This mode should only ever be used for debugging. In normal circumstances, each project should be developed and tested independently, usually by a different teams.***
 
-![2016-08-18-configs-dev-all](https://cloud.githubusercontent.com/assets/848697/17754142/c06bea8c-6505-11e6-9001-2c477cbc007a.png)
+![2016-08-18-configs-dev-all](https://cloud.githubusercontent.com/assets/848697/17755129/bf68f72e-650a-11e6-898f-770802bc455f.png)
+
 
 
 ## Dockerizing an Application
@@ -46,4 +53,9 @@ In test mode, all parts of the application are run inside Docker. Software used 
 
 
 ## Staging and Production Configurations
+In production databases, caching and search is provided by Amazon services, so we don't need to run Docker images for these functions.
+
+The volumes used by the application containers are installed from the config server directly to the servers we use for ECS.
+
+![2016-08-18-configs-prod](https://cloud.githubusercontent.com/assets/848697/17755274/a5f32e30-650b-11e6-8695-4ea788d487aa.png)
 
