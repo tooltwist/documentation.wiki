@@ -1,7 +1,7 @@
 ## 2016 Topics
 [[Configurations Repository]]  
 [[Standard Machine Setup]]  
-[Full checkout into Eclipse](https://github.com/twistresources/drinkcircle-webdesign/wiki/Installing-for-development) including video.  
+[Full checkout into Eclipse](https://github.com/twistresources/drinkcircle-webdesign/wiki/Installing-for-development) (includes video)  
 
 ## The Tooltwist Designer / Web Design
 [[Installation|Installing ToolTwist CLI]], [[tutorials|Designer Tutorials]], [[standard widgets]], [[advanced|Designer Advanced Topics]].  
