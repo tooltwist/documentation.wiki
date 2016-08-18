@@ -8,3 +8,10 @@
 
     $ cd /Applications/Eclipse.app/Contents/Eclipse/plugins   (or wherever Eclipse has been installed)
     $ curl -O http://tooltwist.github.io/tooltwist-plugin/com.tooltwist.tooltwistPlugin_8.5.0.20160808.jar
+
+## Create standard directories
+
+    $ mkdir -p ~/Configs-special
+    $ sudo mkdir -p /Development
+    $ sudo chown `whoami` /Development
+
