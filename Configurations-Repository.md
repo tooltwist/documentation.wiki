@@ -26,6 +26,8 @@ This is the standard development mode.
 
 The database, REDIS, SOLR, and any other support software is run in Docker containers on your local machine.
 
+A video showing this install can be found [here](https://www.youtube.com/watch?v=TJKPFJMgt14) with a wiki [here](https://github.com/twistresources/drinkcircle-webdesign/wiki/Installing-for-development).
+
 
 ## Standalone Designer Mode
 When only the ability to edit the Web Design is required, the ToolTwist CLI can be used to run the Designer in standalone mode.
