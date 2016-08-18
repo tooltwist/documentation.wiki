@@ -11,7 +11,7 @@
 
 ## Create standard directories
 
-    $ mkdir -p ~/Configs-special
+    $ mkdir -p ~/Configs ~/Configs-special
     $ sudo mkdir -p /Development
     $ sudo chown `whoami` /Development
 
