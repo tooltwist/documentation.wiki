@@ -18,7 +18,7 @@ When switching to a project, the steps are:
 With the move to use Docker throughout the application lifecycle - development, testing, staging, production - we now need multiple configurations for each project. The following sections explain the common configurations.
 
 
-## Development Mode
+# Development Mode (dev)
 This is the standard development mode.
 
 
@@ -29,12 +29,12 @@ The database, REDIS, SOLR, and any other support software is run in Docker conta
 A video showing this install can be found [here](https://www.youtube.com/watch?v=TJKPFJMgt14) with a wiki [here](https://github.com/twistresources/drinkcircle-webdesign/wiki/Installing-for-development).
 
 
-## Standalone Designer Mode
+# Standalone Designer Mode (cli)
 When only the ability to edit the Web Design is required, the ToolTwist CLI can be used to run the Designer in standalone mode.
 
 ![2016-08-18-configs-cli](https://cloud.githubusercontent.com/assets/848697/17755136/c5944dba-650a-11e6-9770-0155aa4df0d9.png)
 
-## Extended Development Mode
+# Extended Development Mode (dev-all)
 This is similar to dev, except that other Twist Resources projects may be run from source code rather than in Docker.
 
 ***Please note: This mode should only ever be used for debugging. In normal circumstances, each project should be developed and tested independently, usually by a different teams.***
@@ -43,18 +43,18 @@ This is similar to dev, except that other Twist Resources projects may be run fr
 
 
 
-## Dockerizing the Application
+# Dockerizing the Application (dockerize)
 In this mode the application code is checked out and used to create a Docker image.
 
 ![2016-08-18-configs-dockerize](https://cloud.githubusercontent.com/assets/848697/17754147/c31cefba-6505-11e6-95bb-9a8ef42e3c5a.png)
 
-## Testing the Application
+# Testing the Application (test)
 In test mode, all parts of the application are run inside Docker. Software used to perform the testing such as Selenium may also run in Docker.
 
 ![2016-08-18-configs-test](https://cloud.githubusercontent.com/assets/848697/17754153/c8135a5e-6505-11e6-9bbf-9981c1291e8c.png)
 
 
-## Staging and Production Configurations
+# Staging and Production Configurations (prod)
 In production databases, caching and search is provided by Amazon services, so we don't need to run Docker images for these functions.
 
 The volumes used by the application containers are installed from the config server directly to the servers we use for ECS.
