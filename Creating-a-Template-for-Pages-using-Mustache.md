@@ -26,7 +26,7 @@ First we create a widget that will be shown as an option when creating new widge
           <description>Create a new page that uses the Mustache template language. See http://mustache.github.io for details.</description>
         </widget>
 
-Be sure to replace `myproject` with your project name, or some other widget name.
+  Be sure to replace `myproject` with your project name, or some other widget name.
 
 ### Create an invisible widget for cloning
 
@@ -157,24 +157,24 @@ Here we create a page widget that will be invisible (silent), but will be cloned
 
 1. Create the thumbnail in the widget directory.
 
-For example, as `.../.tooltwist/webdesign-projects/drinkcircle-webdesign/widgets/drinkcircle_pages/responsivePage_template/.scratch_philipcallender/THUMBNAIL.png`. If you don't have an image already, you can base it off this one:
+  For example, as `.../.tooltwist/webdesign-projects/drinkcircle-webdesign/widgets/drinkcircle_pages/responsivePage_template/.scratch_philipcallender/THUMBNAIL.png`. If you don't have an image already, you can base it off this one:
 
-![thumbnail](https://cloud.githubusercontent.com/assets/848697/17883765/14faa044-6947-11e6-83aa-dc60a313acd7.png)
-
-
+  ![thumbnail](https://cloud.githubusercontent.com/assets/848697/17883765/14faa044-6947-11e6-83aa-dc60a313acd7.png)
 
 
-### Kill, then restart the server
+
+
+### Step 3 - Kill, then restart the server
 
 There was been a bug in old versions of the Designer that prevented _Misc->Reload Cache_ from working properly.
 
 The workaround is to kill the Tomcat server and restart it from scratch. If you are using the CLI command (``tooltwist designer`) to run the Designer, press `control-C` to kill the server, then run the command again. If you are running the Designer from inside Eclipse, kill the server from the debug view, then restart it.
 
 
-### Finishing Up
+### Step 4 - Finishing Up
 Try creating new widgets from the `File->New...` menu using your new page option.
 
-Once you are sure it is running correctly, edit `conf.xml` for your `_template` widget and remove the comment from around `<widgetType>silent</widgetType>`. Save the file, kill the server and restart it again.
+Once you are sure it is running correctly, edit `conf.xml` for your `_template` widget and remove the comment from around `<widgetType>silent</widgetType>`. Save the file, kill the server. Next time you go into the Designer, your option to create a new page widget will be visible in `File->New...`, but the template will not be visible under the list of navpoints.
 
 # The Page Template
 
