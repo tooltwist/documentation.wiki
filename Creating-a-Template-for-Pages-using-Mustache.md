@@ -28,7 +28,7 @@ First we create a widget that will be shown as an option when creating new widge
 
   Be sure to replace `myproject` with your project name, or some other widget name.
 
-### Create an invisible widget for cloning
+### Step 2 - Create an invisible widget for cloning
 
 Here we create a page widget that will be invisible (silent), but will be cloned to form new pages.
 
@@ -176,7 +176,7 @@ Try creating new widgets from the `File->New...` menu using your new page option
 
 Once you are sure it is running correctly, edit `conf.xml` for your `_template` widget and remove the comment from around `<widgetType>silent</widgetType>`. Save the file, kill the server. Next time you go into the Designer, your option to create a new page widget will be visible in `File->New...`, but the template will not be visible under the list of navpoints.
 
-# The Page Template
+# Page Template Variables
 
 There are a few important parts to the page's `template/mustache`:
 
