@@ -180,9 +180,7 @@ Once you are sure it is running correctly, edit `conf.xml` for your `_template` 
 
 There are a few important parts to the page's `template/mustache`:
 
-1. In Designer mode, the page ___must not___ include any Javascript or CSS that will corrupt the Designer. The  _PAGE:DESIGNER_MODE_ variable can be used to determine the mode, as shown below.
-
-2. The content of the page, as defined using the Designer, is added using _PAGE:GENERATED_HTML_FOR_CHILD_. In the Designer this will be replaced with code to allow editing of the page. In production it gets replaced with the generated page layout.
+1. In Designer mode, the page ___must not___ include any Javascript or CSS that will corrupt the Designer. The  _DESIGNER_MODE_ variable can be used to determine the mode, as shown below.
 
 3. Code produced by any "Code Inserters" can be accessed via:
 
@@ -210,5 +208,5 @@ There are a few important parts to the page's `template/mustache`:
 
   These get displayed with a bright magenta title bar, followed by an area where other widgets can be dropped.
 
-![2016-08-23_15-58-10](https://cloud.githubusercontent.com/assets/848697/17884364/8518e202-694a-11e6-9b48-adfa71a88f8a.png)
+  ![2016-08-23_15-58-10](https://cloud.githubusercontent.com/assets/848697/17884364/8518e202-694a-11e6-9b48-adfa71a88f8a.png)
 --
