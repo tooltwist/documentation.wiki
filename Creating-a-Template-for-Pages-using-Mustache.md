@@ -9,9 +9,28 @@ When the user uses the _New..._ menu to create a new _Mustache Page_, the newly 
 
 # Steps
 
-### Create an invisible widget
+### Step 1 - The menu widget
 
-First we create a page widget that will be invisible (silent), but will be cloned to form new pages.
+First we create a widget that will be shown as an option when creating new widgets. For example:
+
+![2016-08-23_15-42-45](https://cloud.githubusercontent.com/assets/848697/17884008/5c8fec88-6948-11e6-929b-71604c966b62.png)
+
+1. To create this menu option, select `File->New...` and then `Mustache Widget`. Enter a new name, such as `myprojectPage_template`.
+
+1. Edit conf.xml:
+
+        <widget>
+          <widgetType>template</widgetType>
+          <linkedWidget>drinkcircle.pages.myprojectPage</linkedWidget>
+          <label>Drink Circle Page</label>
+          <description>Create a new page that uses the Mustache template language. See http://mustache.github.io for details.</description>
+        </widget>
+
+Be sure to replace `myproject` with your project name, or some other widget name.
+
+### Create an invisible widget for cloning
+
+Here we create a page widget that will be invisible (silent), but will be cloned to form new pages.
 
 1. Select `File->New...` and then `Mustache Widget`. Enter a new name, such as `myprojectPage`.
 
@@ -39,7 +58,7 @@ First we create a page widget that will be invisible (silent), but will be clone
           </editableSnippet>
         </widget>
 
-1. Create the page template
+1. Create `template.mustache`
 
         [[^PAGE:DESIGNER_MODE]]<!DOCTYPE html>
         <%@page contentType="text/html; charset=UTF-8"%>
@@ -106,11 +125,6 @@ First we create a page widget that will be invisible (silent), but will be clone
         [[&PAGE:topCode]]
         [[/PAGE:DESIGNER_MODE]]
 
-              [[#NOMORE]]
-              [[&PAGE:GENERATED_HTML_FOR_CHILD]]
-              [[/NOMORE]]
-
-
 
         [[#DESIGNER_MODE]]
         <div class="ttDesigner-region-label">before page</div>
@@ -141,38 +155,30 @@ First we create a page widget that will be invisible (silent), but will be clone
         </html>
         [[/PAGE:DESIGNER_MODE]]
 
+1. Create the thumbnail in the widget directory.
 
-### Create the 
+For example, as `.../.tooltwist/webdesign-projects/drinkcircle-webdesign/widgets/drinkcircle_pages/responsivePage_template/.scratch_philipcallender/THUMBNAIL.png`. If you don't have an image already, you can base it off this one:
 
-If you are currently working on the silent widget, the _<widgetType>_ element can be commented so it is shown in the Designer. When you finish working on the widget add that entry back, because you don't want users of the Designer trying to drag in onto a page.
-
-### The template widget
-This widget gets displayed in the _New..._ menu.
-
-    <widget>
-      <widgetType>template</widgetType>
-      <widgetClass>tooltwist.wbd.MustachePageWidget</widgetClass>
-      <linkedWidget>toolbox.mustachePage</linkedWidget>
-      <idWithinRootWidget>0</idWithinRootWidget>
-      <label>Mustache Page Widget</label>
-      <description>Create a new page that uses the Mustache template language. See http://mustache.github.io for details.</description>
-      <cell>
-    	<widget>
-    	  <widgetClass>tooltwist.wbd.GridWidget</widgetClass>
-    	  <idWithinRootWidget>1</idWithinRootWidget>
-    	  <linkedWidget>toolbox.grid</linkedWidget>
-    	  <cols>1</cols>
-    	  <rows>1</rows>
-    	  <align>center</align>
-    	  <valign>top</valign>
-    	</widget>
-      </cell>
-    </widget>
+![thumbnail](https://cloud.githubusercontent.com/assets/848697/17883765/14faa044-6947-11e6-83aa-dc60a313acd7.png)
 
 
-### The template for Mustache
 
-There are a few important parts to this template:
+
+### Kill, then restart the server
+
+There was been a bug in old versions of the Designer that prevented _Misc->Reload Cache_ from working properly.
+
+The workaround is to kill the Tomcat server and restart it from scratch. If you are using the CLI command (``tooltwist designer`) to run the Designer, press `control-C` to kill the server, then run the command again. If you are running the Designer from inside Eclipse, kill the server from the debug view, then restart it.
+
+
+### Finishing Up
+Try creating new widgets from the `File->New...` menu using your new page option.
+
+Once you are sure it is running correctly, edit `conf.xml` for your `_template` widget and remove the comment from around `<widgetType>silent</widgetType>`. Save the file, kill the server and restart it again.
+
+# The Page Template
+
+There are a few important parts to the page's `template/mustache`:
 
 1. In Designer mode, the page ___must not___ include any Javascript or CSS that will corrupt the Designer. The  _PAGE:DESIGNER_MODE_ variable can be used to determine the mode, as shown below.
 
@@ -195,6 +201,14 @@ There are a few important parts to this template:
 		PAGE:keywordMetatag  
 		PAGE:canonicalUrl  
 
-For an example template, look at ttWbd/widgets/toolbox/mustachePage/8.2/template.mustache.
+1. Drop area on the page can be added using the following code:
 
+        [[#DESIGNER_MODE]]
+        <div class="ttDesigner-region-label">before page</div>
+        [[/DESIGNER_MODE]]
+        [[&CHILD-FLOW-before-page]]
+
+  These get displayed with a bright magenta title bar, followed by an area where other widgets can be dropped.
+
+![2016-08-23_15-58-10](https://cloud.githubusercontent.com/assets/848697/17884364/8518e202-694a-11e6-9b48-adfa71a88f8a.png)
 --
