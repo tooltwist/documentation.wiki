@@ -15,3 +15,7 @@
     $ sudo mkdir -p /Development
     $ sudo chown `whoami` /Development
 
+## Install Golang
+
+See http://www.slideshare.net/giancosta86/goclipse-setup-tutorial-42134918
+
