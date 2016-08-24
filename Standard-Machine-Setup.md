@@ -19,3 +19,11 @@
 
 See http://www.slideshare.net/giancosta86/goclipse-setup-tutorial-42134918
 
+Create a directory named `/Development/gopath`, and set the following in your `.bashrc` or `.bash_profile`:
+
+    # Go
+    export GOROOT="/usr/local/go"
+    export PATH=$PATH:$GOROOT/bin
+    export GOPATH="/Development/gopath"
+    export PATH=$PATH:$GOPATH/bin
+
