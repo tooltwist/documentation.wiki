@@ -3,11 +3,7 @@
 
 ## Volumes
 
-We use Docker volumes to provide the configuration to each container. We place these in
-
-/volumes-for-apps/***<project-name>***/***mode***/***<sub-project-name>***/site-conf
-
-where _mode_ is devel, stage, prod, etc.
+We use Docker volumes to provide the configuration to each container. We place these in _/volumes-for-apps/**project-name**/**mode**/**<sub-project-name>**/site-conf_ where _mode_ is devel, stage, prod, etc.
 
 For example, the _Drinkcircle_ project uses TEA, Crowdhound and TTAuth2 so needs these volumes on each EC2 instance in the Cluster:
 
