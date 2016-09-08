@@ -1,6 +1,26 @@
 ## Starting a new Cluster
 <https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/firstRun>
 
+## Volumes
+
+We use Docker volumes to provide the configuration to each container. We place these in
+
+/volumes-for-apps/***<project-name>***/***mode***/***<sub-project-name>***/site-conf
+
+where _mode_ is devel, stage, prod, etc.
+
+For example, the _Drinkcircle_ project uses TEA, Crowdhound and TTAuth2 so needs these volumes on each EC2 instance in the Cluster:
+
+    $ cd /volumes-for-apps/crowdhound/staging
+    $ ls -la
+    total 0
+    drwxr-xr-x  4 philipcallender  staff  136 Aug 16 23:26 crowdhound
+    drwxr-xr-x  4 philipcallender  staff  136 Aug 16 23:26 drinkcircle
+    drwxr-xr-x  3 philipcallender  staff  102 Aug 16 23:26 tea
+    drwxr-xr-x  3 philipcallender  staff  102 Aug 16 23:26 ttauth2
+
+You may notice that this is the same structure as the volumes folder provided by the development configs (e.g. ~/Configs/drinkcircle/dev/volumes). We download the configs used by ECS from _configs.tooltwist.com_.
+
 
 ## Repository
 Create a repository for your Docker images, using the _Create Repository_ button on the _Repositories_ page.
