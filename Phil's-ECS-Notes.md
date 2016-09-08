@@ -1,6 +1,10 @@
 # Pulling private docker images
-To get private images from Docker Hub, see <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html>.
+To get private images from Docker Hub, see [here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html).
 
+I added functions to my `.bashrc` file, to make it easy to log in to the ECS servers. Unfortunately the IP addresses are baked in, and will need to be updated if they change.
+
+    function login-ecs-dev-1 { ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.179.188.206 ; }
+    function login-ecs-dev-2 { ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.254.192.1 ; }
 
 
 # Older Notes (may be obsolete)
