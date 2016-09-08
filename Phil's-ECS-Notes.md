@@ -1,4 +1,15 @@
-#### Debugging
+## Starting a new Cluster
+<https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/firstRun>
+
+
+## Repository
+Create a repository for your Docker images, using the _Create Repository_ button on the _Repositories_ page.
+
+![2016-09-08_20-18-49](https://cloud.githubusercontent.com/assets/848697/18349068/c3788480-7601-11e6-8cba-bcf6842da703.png)
+
+Follow the instructions, and copy the login commands into the 
+
+## Debugging
 Unfortunately debugging ECS is not straightforward. Here a few links:
 
 http://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html
