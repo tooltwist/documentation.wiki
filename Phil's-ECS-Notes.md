@@ -17,6 +17,13 @@ For example, the _Drinkcircle_ project uses TEA, Crowdhound and TTAuth2 so needs
 
 You may notice that this is the same structure as the volumes folder provided by the development configs (e.g. ~/Configs/drinkcircle/dev/volumes). We download the configs used by ECS from _configs.tooltwist.com_.
 
+Before the volumes can be downloaded, you need to install git:
+
+    $ sudo yum install git
+
+and set your git permissions:
+
+    zzzz
 
 ## Repository
 Create a repository for your Docker images, using the _Create Repository_ button on the _Repositories_ page.
