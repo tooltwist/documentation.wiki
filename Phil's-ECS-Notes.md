@@ -1,3 +1,9 @@
+# Pulling private docker images
+To get private images from Docker Hub, see <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html>.
+
+
+
+# Older Notes (may be obsolete)
 These are my notes while experimenting with Amazon ECS.
 
 Documentation Start Point: http://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html - obsolete?
