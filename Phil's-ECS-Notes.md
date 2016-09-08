@@ -1,10 +1,23 @@
-# Pulling private docker images
-To get private images from Docker Hub, see [here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html).
+#### Debugging
+Unfortunately debugging ECS is not straightforward. Here a few links:
+
+http://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html
+
+https://convox.com/blog/ecs-challenges/
+
+#### Shortcuts
+Most debugging of ECS involves logging on to the EC2 Instances.  
+
+To log in, you'll need to install a file ~/.ssh/phil-singapore.pem.  
 
 I added functions to my `.bashrc` file, to make it easy to log in to the ECS servers. Unfortunately the IP addresses are baked in, and will need to be updated if they change.
 
     function login-ecs-dev-1 { ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.179.188.206 ; }
     function login-ecs-dev-2 { ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.254.192.1 ; }
+
+#### Pulling private docker images
+My tasks would not run up tasks using images from hub.docker.com. To make this possible I added Docker credentials to `/etc/ecs/ecs.config`. see [here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html) for details.
+
 
 
 # Older Notes (may be obsolete)
