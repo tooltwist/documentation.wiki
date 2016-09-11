@@ -11,12 +11,12 @@ The ports used for Docker containers take the form _\<process id\>\<suffix\>_, w
 > 14 - search (SOLR, Elastic Search)  
 >  
 > ***Services***  
-> 15 - TTAuth  
-> 16 - Crowdhound  
-> 17 - TEA  
+> 21 - TTAuth  
+> 22 - Crowdhound  
+> 23 - TEA  
 
 > ***Testing & Monitoring***  
-> 20 - Selenium  
-> 21 - Prometheus monitoring  
+> 30 - Selenium  
+> 31 - Prometheus monitoring  
 
 For example the database port (11) for project _Drinkcircle_ (523) is _52311_.
