@@ -1,15 +1,22 @@
-Every project has a unique project Id, which we'll call PID (not to be confused with a Unix Process ID).
+The ports used for Docker containers take the form _\<process id\>\<suffix\>_, where _suffix_ is one of the following:
 
-Port numbers used in Docker take the PID as a prefix followed by a suffix:
+***Application***  
+00 - web site  
+05 - API  
 
-**Infrastructure**  
-11 - database
-12 - database web interface
-13 - cache (REDIS, Elastic Cache)
-14 - search (SOLR, Elastic Search)
-15 - TTAuth
-16 - Crowdhound
-17 - TEA
+***Infrastructure***  
+11 - database  
+12 - database web interface  
+13 - cache (REDIS, Elastic Cache)  
+14 - search (SOLR, Elastic Search)  
 
-20 - Prometheus monitoring
-21 - Selenium
+***Services***  
+15 - TTAuth  
+16 - Crowdhound  
+17 - TEA  
+
+***Testing & Monitoring***  
+20 - Selenium  
+21 - Prometheus monitoring  
+
+For example the database port (11) for project _Drinkcircle (523) is _52311_.
