@@ -1,13 +1,37 @@
 ## Starting a new Cluster
 <https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/firstRun>
 
+## New EC2 Instance
+
+Unfortunately we can't (yet) use autoscaling to create new instances as required, because the following steps need to be performed when a new instance is created.
+
+1. Let the instance access configs.tooltwist.com, by adding it's IP address to the security group's [whitelist]( https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:search=vpc-configserver-elb;sort=groupId).
+
+1. Checkout the standard scripts
+
+    cd ${HOME}
+    git clone http://production@configs.tooltwist.com/r/ttutil.git
+
+1. Update ~/.bash_profile
+
+    # Standard utilities
+    . ~/ttutil/bashrc
+
+  Log off and back on again.
+
+1. For each project, create the volumes.
+
+    sudo mkdir /Configs-prod
+    cd /Configs-prod
+    git clone http://production@configs.tooltwist.com/r/prod/drinkcircle.git
+
 ## Volumes
 
 We use Docker volumes to provide the configuration to each container. We place these in _/volumes-for-apps/_**project-name**_/_**mode**_/_**sub-project-name**_/site-conf_ where _mode_ is devel, stage, prod, etc.
 
 For example, the _Drinkcircle_ project uses TEA, Crowdhound and TTAuth2 so needs these volumes on each EC2 instance in the Cluster:
 
-    $ cd /volumes-for-apps/crowdhound/staging
+    $ cd /Configs-prod/crowdhound/staging
     $ ls -la
     total 0
     drwxr-xr-x  4 philipcallender  staff  136 Aug 16 23:26 crowdhound
