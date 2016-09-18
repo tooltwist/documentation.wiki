@@ -9,21 +9,25 @@ Unfortunately we can't (yet) use autoscaling to create new instances as required
 
 1. Checkout the standard scripts
 
-    cd ${HOME}  
-    git clone http://production@configs.tooltwist.com/r/ttutil.git  
+        cd ${HOME}  
+        git clone http://production@configs.tooltwist.com/r/ttutil.git  
 
 1. Update ~/.bash_profile
 
-    # Standard utilities  
-    . ~/ttutil/bashrc  
+        # Standard utilities  
+        . ~/ttutil/bashrc  
 
   Log off and back on again.
 
 1. For each project, create the volumes.
 
-    sudo mkdir /Configs-prod  
-    cd /Configs-prod  
-    git clone http://production@configs.tooltwist.com/r/prod/drinkcircle.git  
+        sudo mkdir /Configs-prod  
+        cd /Configs-prod  
+        git clone http://production@configs.tooltwist.com/r/prod/drinkcircle.git  
+
+1. Install the shared file system
+
+        s3fs-fuse
 
 ## Volumes
 
