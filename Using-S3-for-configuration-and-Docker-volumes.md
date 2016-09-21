@@ -103,14 +103,30 @@ In some cases the instance cannot be stopped without being terminated (deleted).
     yum install -y aws-cli
     aws s3 cp s3://ecs-devel-b-configs/ecs.config /etc/ecs/ecs.config
     
-    # Install s3fs and mount the S3 bucket
+    # Install s3fs
+    if [ ! -e /usr/local/bin/s3fs ] ; then
+        yum -y install automake fuse fuse-devel gcc-c++ git libcurl-devel libxml2-devel make openssl-devel
+        git clone https://github.com/s3fs-fuse/s3fs-fuse.git
+        cd s3fs-fuse
+        ./autogen.sh
+        ./configure
+        make
+        sudo make install
+    fi
+
+    # Mount the S3 bucket
+    echo <MYIDENTITY>:<MYCREDENTIAL>  > /etc/passwd-s3fs
+    chmod 600 /etc/passwd-s3fs
+    mkdir -p /Configs-prod
+
+    /usr/local/bin/s3fs <BUCKET_NAME> /Configs-prod
     
     # Create a marker file, so we know it ran
     date >> /tmp/user-data-was-run
 
     
     
-Start, or restart the server
+Once the instance has started, the S3 bucket should be mounted at `/Configs-prod`.
 
 # References
 
@@ -121,3 +137,6 @@ Start, or restart the server
 <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html>
 
 <https://www.jacksoncage.se/posts/2013/04/08/Sync-files-to-S3-on-Mac-OS-X/>
+
+<https://github.com/s3fs-fuse/s3fs-fuse>
+
