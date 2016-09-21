@@ -73,6 +73,22 @@ This script can be run every time the config is changed.
 
 # Mounting the S3 bucket into new instances
 
+### Allow the EC2 instances to access the S3 bucket
+
+Open the Identity and Access Management (IAM) console at https://console.aws.amazon.com/iam/.
+
+- In the navigation pane, choose Roles.
+
+- Choose the IAM role you use for your container instances (this role is likely titled ecsInstanceRole). For more information, see Amazon ECS Container Instance IAM Role.
+
+- Under Managed Policies, choose Attach Policy.
+
+- On the Attach Policy page, type S3 into the Filter field to narrow the policy results.
+
+- Check the box to the left of the AmazonS3ReadOnlyAccess or AmazonS3FullAccess policy and click Attach Policy.
+
+### Mounting at Server startup
+
 Now that we've placed all the files we require into our S3 bucket, we now need to use them in each of the EC2 instances in our cluster. At the time an EC2 instance starts a script referred to as ___User Data___ is run - we will use this to copy ecs.config into it's standard location on the instance, and to then mount the S3 bucket so it can be used to provide volumes for the Docker containers.
 
 User Data is defined against each EC2 instance. You can define this when the instance is first defined, or you can modify an existing instance after you have stopped the instance.
