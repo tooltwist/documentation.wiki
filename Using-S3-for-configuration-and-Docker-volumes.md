@@ -79,9 +79,9 @@ User Data is defined against each EC2 instance. You can define this when the ins
 
 ![2016-09-22_00-44-46](https://cloud.githubusercontent.com/assets/848697/18720631/4bc74fee-805f-11e6-96f0-3c840fb743a4.png)
 
+In some cases the instance cannot be stopped without being terminated (deleted). In this case a new instance will need to be created.
 
     #!/bin/bash
-    echo ECS_CLUSTER=devel-B >> /etc/ecs/ecs.config
     
     # Install ECS config from S3 bucket
     yum install -y aws-cli
