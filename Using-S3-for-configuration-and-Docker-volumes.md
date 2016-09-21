@@ -1,12 +1,22 @@
+# Creating the S3 bucket
 
-#### Syncing configs from your local machine
+## 1. Create an S3 bucket
 
-See <https://www.jacksoncage.se/posts/2013/04/08/Sync-files-to-S3-on-Mac-OS-X/>.
+## 2. Syncing configs from your local machine
+
+We use a utility named __s3cmd__ to sync a local folder with the remote S3 bucket.
+
+Install s3cmd on your machine as shown [here](https://www.jacksoncage.se/posts/2013/04/08/Sync-files-to-S3-on-Mac-OS-X/).
+
+## 3. We place scripts to sync using s3cmd in ~/Config-prod/Clusters/<clustername>. These scripts sync the production configs for just the projects that are used in the cluster.
+
+
+# Mounting the S3 bucket into new instances
 
 
 
 
-#### References
+# References
 
 <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html>
 
