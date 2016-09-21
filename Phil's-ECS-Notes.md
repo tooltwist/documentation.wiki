@@ -3,6 +3,8 @@
 
 ## New EC2 Instance
 
+Creating a new instance: http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html
+
 Unfortunately we can't (yet) use autoscaling to create new instances as required, because the following steps need to be performed when a new instance is created.
 
 1. Let the instance access configs.tooltwist.com, by adding it's IP address to the [security group whitelist]( https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:search=vpc-configserver-elb;sort=groupId).
