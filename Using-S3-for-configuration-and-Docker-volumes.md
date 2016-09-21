@@ -30,6 +30,7 @@ If it is not already installed, install s3cmd with [these instructions](https://
 
 Create an configuration file for ECS, named `ecs.config`. This file will be used to pass our Docker credentials to the ECS agent so it is able to download our private Dockerhub images.
 
+    ECS_CLUSTER=<clustername>
     ECS_ENGINE_AUTH_TYPE=dockercfg
     ECS_ENGINE_AUTH_DATA={"https://index.docker.io/v1/":{"auth":"zq212MzEXAMPLE7o6T25Dk0i","email":"email@example.com"}}
 
