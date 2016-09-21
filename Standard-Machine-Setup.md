@@ -27,3 +27,6 @@ Create a directory named `/Development/gopath`, and set the following in your `.
     export GOPATH="/Development/gopath"
     export PATH=$PATH:$GOPATH/bin
 
+## Install Amazon AWS Plugin (optional)
+
+<http://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/setup-install.html>
