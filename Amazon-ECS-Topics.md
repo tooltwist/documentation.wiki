@@ -1,13 +1,15 @@
 
 
+
+Step 1 - [[Using S3 for configuration and Docker volumes]]  
+
+Step 2 - [[Create a new Cluster]]
+
+Step 3 - [[Setting up a new instance]]  
+
+
+### Older stuff
+
 [[Phil's ECS Notes]]  
 
-
-[[Setting up a new instance]]  
-
-[[Creating our standard AMI]]  
-
-[[Using S3 for configuration and Docker volumes]]  
-
-[[Syncing S3 with your local machine]]  
 
