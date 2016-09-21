@@ -55,8 +55,24 @@ Create a script to sync using s3cmd in `sync.sh`. This should sync the ecs.confi
     # Project configs
     s3cmd sync --delete-removed ~/Configs-prod/drinkcircle/prod ${BUCKET}/Configs-prod/drinkcircle/prod/
 
+Now run the script:
+
+    $ chmod +x sync.sh
+    $ ./sync.sh 
+    WARNING: Module python-magic is not available. Guessing MIME types based on file extensions.
+    'ecs.config' -> 's3://ecs-devel-b-configs/ecs.config'  [1 of 1]
+     161 of 161   100% in    0s   457.46 B/s  done
+    Done. Uploaded 161 bytes in 1.0 seconds, 161.00 B/s. Copied 0 files saving 0 bytes transfer.
+    WARNING: Module python-magic is not available. Guessing MIME types based on file extensions.
+    ...
+
+This script can be run every time the config is changed.
+
+
 
 # Mounting the S3 bucket into new instances
+
+Now that we've placed all the files we require into our S3 bucket, we now need to use them in each of the EC2 instances in our cluster.
 
 
 
