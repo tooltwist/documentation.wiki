@@ -1,4 +1,5 @@
-### Allow the EC2 instances to access the S3 bucket
+(This step only need to be performed once for each ECS account)
+
 
 Open the Identity and Access Management (IAM) console at https://console.aws.amazon.com/iam/.
 
