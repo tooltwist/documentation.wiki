@@ -26,7 +26,7 @@ https://ap-southeast-1.console.aws.amazon.com/console/home?region=ap-southeast-1
 
 We use a utility named __s3cmd__ to sync a local folder with the remote S3 bucket.
 
-If it is not already installed, install s3cmd with [these instructions](https://www.jacksoncage.se/posts/2013/04/08/Sync-files-to-S3-on-Mac-OS-X/).
+If it is not already installed on your local machine, install s3cmd with [these instructions](https://www.jacksoncage.se/posts/2013/04/08/Sync-files-to-S3-on-Mac-OS-X/).
 
 ### 4. Create a config directory for the cluster
 
