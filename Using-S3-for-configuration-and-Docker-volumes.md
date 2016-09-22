@@ -13,15 +13,18 @@ We can also update the S3 bucket from a local machine using a command named ___s
 
 # Prepare the S3 bucket
 
-### 1. Create an S3 bucket
+### 1. Check that you have all the production configs required pulled from http://configs.tooltwist.com into `~/Configs-prod/<projectname>`.
 
-### 2. Install s3cmd
+### 2. Create an S3 bucket
+
+
+### 3. Install s3cmd
 
 We use a utility named __s3cmd__ to sync a local folder with the remote S3 bucket.
 
 If it is not already installed, install s3cmd with [these instructions](https://www.jacksoncage.se/posts/2013/04/08/Sync-files-to-S3-on-Mac-OS-X/).
 
-### 3. Create a config directory for the cluster
+### 4. Create a config directory for the cluster
 
     mkdir -p ~/Configs-prod/Cluster/<clustername>
     cd ~/Configs-prod/Cluster/<clustername>
@@ -39,7 +42,7 @@ You can get the strings above by using `docker login` to set your local credenti
 Below we'll configure the EC2 instances to install this file from the S3 bucket, onto the instance, at the time the server starts. At this point however we are just creating the file, so we can sync it onto the S3 bucket.
 
 
-### 3. Sync configs from your local machine
+### 5. Sync configs from your local machine
 
 Create a script to sync using s3cmd in `sync.sh`. This should sync the ecs.config file, and also each of the production config directories for the projects that will be run in the cluster (but not other projects).
 
@@ -67,7 +70,7 @@ Now run the script:
     WARNING: Module python-magic is not available. Guessing MIME types based on file extensions.
     ...
 
-This script can be run every time the config is changed.
+Later, this script can be run every time any of the production configs are changed.
 
 
 
