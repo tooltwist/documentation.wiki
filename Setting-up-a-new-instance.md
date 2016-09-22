@@ -7,9 +7,8 @@ Now that we've placed all the files we require into our S3 bucket, we now need t
 
 User Data is defined against each EC2 instance. You can define this when the instance is first defined, or you can modify an existing instance after you have stopped the instance.
 
-![2016-09-22_00-44-46](https://cloud.githubusercontent.com/assets/848697/18720631/4bc74fee-805f-11e6-96f0-3c840fb743a4.png)
 
-In some cases the instance cannot be stopped without being terminated (deleted). In this case a new instance will need to be created.
+## Defining 'User Data'
 
     #!/bin/bash
     
@@ -41,6 +40,18 @@ In some cases the instance cannot be stopped without being terminated (deleted).
     
     
 Once the instance has started, the S3 bucket should be mounted at `/Configs-prod`.
+
+
+# Defining User Data fro an existing instance
+
+This may, or may not be possible - an instance must be stopped in order to re-define the user data, and some instances are set up so that they are terminated (deleted) as soon as the instance stops.
+
+If it is possible in your configuration, this is where to do it...
+
+
+![2016-09-22_00-44-46](https://cloud.githubusercontent.com/assets/848697/18720631/4bc74fee-805f-11e6-96f0-3c840fb743a4.png)
+
+
 
 # References
 
