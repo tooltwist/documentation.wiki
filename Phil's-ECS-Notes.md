@@ -1,6 +1,3 @@
-## Starting a new Cluster
-<https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/firstRun>
-
 ## New EC2 Instance
 
 Creating a new instance: http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html
