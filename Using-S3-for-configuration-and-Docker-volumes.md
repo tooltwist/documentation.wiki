@@ -13,10 +13,14 @@ We can also update the S3 bucket from a local machine using a command named ___s
 
 # Prepare the S3 bucket
 
-### 1. Check that you have all the production configs required pulled from http://configs.tooltwist.com into `~/Configs-prod/<projectname>`.
+### 1. Update your machine
+Check that you have all the production configs required pulled from http://configs.tooltwist.com into `~/Configs-prod/<projectname>`.
 
 ### 2. Create an S3 bucket
 
+https://ap-southeast-1.console.aws.amazon.com/console/home?region=ap-southeast-1#
+
+![2016-09-22_13-33-04](https://cloud.githubusercontent.com/assets/848697/18737924/67a4c600-80c9-11e6-833e-1aae4325ec8a.png)
 
 ### 3. Install s3cmd
 
