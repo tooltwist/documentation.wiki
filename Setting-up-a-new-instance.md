@@ -1,11 +1,14 @@
-# Mounting the S3 bucket into new instances
+We follow the instructions provided by Amazon.
+
+<http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html>  
 
 
-### Mounting at Server startup
+***Except...***
 
-Now that we've placed all the files we require into our S3 bucket, we now need to use them in each of the EC2 instances in our cluster. At the time an EC2 instance starts a script referred to as ___User Data___ is run - we will use this to copy ecs.config into it's standard location on the instance, and to then mount the S3 bucket so it can be used to provide volumes for the Docker containers.
 
-User Data is defined against each EC2 instance. You normally specify the user data when the instance is first defined.
+In step 10, use the _User Data_ as described below.
+
+
 
 
 ## Defining 'User Data'
@@ -32,14 +35,24 @@ User Data is defined against each EC2 instance. You normally specify the user da
     chmod 600 /etc/passwd-s3fs
     mkdir -p /Configs-prod
 
-    /usr/local/bin/s3fs <BUCKET_NAME> /Configs-prod
+    /usr/local/bin/s3fs <BUCKET_NAME> /Configs
     
     # Create a marker file, so we know it ran
     date >> /tmp/user-data-was-run
 
     
-    
-Once the instance has started, the S3 bucket should be mounted at `/Configs-prod`.
+Once the instance has started, the S3 bucket should be mounted at `/Configs`.
+
+
+
+
+
+### Mounting at Server startup
+
+Now that we've placed all the files we require into our S3 bucket, we now need to use them in each of the EC2 instances in our cluster. At the time an EC2 instance starts a script referred to as ___User Data___ is run - we will use this to copy ecs.config into it's standard location on the instance, and to then mount the S3 bucket so it can be used to provide volumes for the Docker containers.
+
+User Data is defined against each EC2 instance. You normally specify the user data when the instance is first defined.
+
 
 
 # Defining User Data fro an existing instance
@@ -54,6 +67,8 @@ If it is possible in your configuration, this is where to do it...
 
 
 # References
+
+<https://github.com/tooltwist/documentation/wiki/Setting-up-a-new-instance#defining-user-data>  
 
 <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html>
 
