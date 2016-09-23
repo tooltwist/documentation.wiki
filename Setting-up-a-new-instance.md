@@ -3,15 +3,19 @@ We follow the instructions provided by Amazon.
 <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html>  
 
 
-***Except...***
+***Important!***
+
+For step 10, Click on _Advanced Details_ and enter the _User Data_ as described below.
+
+![2016-09-23_11-07-01](https://cloud.githubusercontent.com/assets/848697/18773124/c615a2ee-817e-11e6-88a9-8afa3d27dae4.png)
+
+At the time the EC2 instance starts this ___User Data___ script is run. In our case we will use this script to:
+1. Copy ecs.config into it's standard location on the instance, where it can be read the the ECS agent.
+2. Mount the S3 bucket so it can be used to provide volumes for the Docker containers.
 
 
-In step 10, use the _User Data_ as described below.
 
-
-
-
-## Defining 'User Data'
+## User Data
 
     #!/bin/bash
     
@@ -43,21 +47,9 @@ In step 10, use the _User Data_ as described below.
     
 Once the instance has started, the S3 bucket should be mounted at `/Configs`.
 
+# Defining User Data for an existing instance
 
-
-
-
-### Mounting at Server startup
-
-Now that we've placed all the files we require into our S3 bucket, we now need to use them in each of the EC2 instances in our cluster. At the time an EC2 instance starts a script referred to as ___User Data___ is run - we will use this to copy ecs.config into it's standard location on the instance, and to then mount the S3 bucket so it can be used to provide volumes for the Docker containers.
-
-User Data is defined against each EC2 instance. You normally specify the user data when the instance is first defined.
-
-
-
-# Defining User Data fro an existing instance
-
-This may, or may not be possible - an instance must be stopped in order to re-define the user data, and some instances are set up so that they are terminated (deleted) as soon as the instance stops.
+This may or may not be possible, as an instance must be stopped in order to re-define the user data, and some instances are set up so that they are terminated (deleted) as soon as the instance stops.
 
 If it is possible in your configuration, this is where to do it...
 
