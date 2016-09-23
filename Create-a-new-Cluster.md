@@ -1,13 +1,6 @@
-You have a choice when creating a new cluster:
+This is the easiest part of the process.
 
-1. Use the _First Run Wizard_
+On the ECS Dashboard press the _Create Cluster_ button.
 
-2. Create the Cluster yourself from the ECS Dashboard. In this case you will need to create each of the instances manually.
+![2016-09-23_10-24-10](https://cloud.githubusercontent.com/assets/848697/18772253/f21f3e38-8177-11e6-8907-c12c142e3421.png)
 
-
-
-
-Creating a new instance: http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html
-
-
-1. On the page ZZZZ, in the Advanced section, enter user data as described [here](https://github.com/tooltwist/documentation/wiki/Setting-up-a-new-instance#defining-user-data)
