@@ -17,7 +17,7 @@ We can also update the S3 bucket from a local machine using a command named ___s
 Check that you have the production configs for all the applications that will be run on the cluster, pulled from http://configs.tooltwist.com into `~/Configs/<projectname>` and `~/Configs-prod/<projectname>`.
 
 ### 2. Create an S3 bucket
-Create an S3 bucket named *ecs-\<projectname\>-\<mode\>*, where mode is one of **dev**, **sit**, **stage**, or **prod**.
+Create an S3 bucket named *ecs-\<clustername\>-\<mode\>*, where mode is one of **dev**, **sit**, **stage**, or **prod**.
 
 https://ap-southeast-1.console.aws.amazon.com/console/home?region=ap-southeast-1#
 
