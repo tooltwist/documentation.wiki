@@ -19,9 +19,14 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
 
     #!/bin/bash
     
+    AWS_IDENTITY=AKIAxxxxxxxxxxxxxxxx
+    AWS_CREDENTIAL=xxxxxxxxxxxxxxxxxxxxxxxxxxxx+xxxxxxxxxxx
+    S3_BUCKET_NAME=ecs-xxxx-dev
+
+
     # Install ECS config from S3 bucket
     yum install -y aws-cli
-    aws s3 cp s3://<BUCKET_NAME>/ecs.config /etc/ecs/ecs.config
+    aws s3 cp s3://${S3_BUCKET_NAME}/ecs.config /etc/ecs/ecs.config
     
     # Install s3fs
     if [ ! -e /usr/local/bin/s3fs ] ; then
@@ -35,11 +40,11 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
     fi
 
     # Mount the S3 bucket
-    echo <MYIDENTITY>:<MYCREDENTIAL>  > /etc/passwd-s3fs
+    echo ${AWS_IDENTITY}:${AWS_CREDENTIAL}  > /etc/passwd-s3fs
     chmod 600 /etc/passwd-s3fs
     mkdir -p /Configs
 
-    /usr/local/bin/s3fs <BUCKET_NAME> /Configs
+    /usr/local/bin/s3fs ${S3_BUCKET_NAME} /Configs
     
     # Create a marker file, so we know it ran
     date >> /tmp/user-data-was-run
