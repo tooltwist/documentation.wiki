@@ -15,7 +15,7 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
 
 
 
-## User Data
+#### User Data
 
     #!/bin/bash
     
@@ -45,7 +45,19 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
     date >> /tmp/user-data-was-run
 
     
-Once the instance has started, the S3 bucket should be mounted at `/Configs`.
+Once the instance has started the Instances page will be show. **Set the instance name immediately**.
+
+![2016-09-23_12-21-59](https://cloud.githubusercontent.com/assets/848697/18774120/67f61cca-8188-11e6-8734-e06434dde172.png)
+
+Take the Public IP of the instance and login using
+
+    ssh -i ~/.ssh/phil-singapore ec2-user@xxx.xxx.xxx.xxx
+
+The S3 bucket should be mounted at `/Configs`.
+
+
+
+
 
 # Defining User Data for an existing instance
 
