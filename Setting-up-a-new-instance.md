@@ -21,7 +21,7 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
     
     # Install ECS config from S3 bucket
     yum install -y aws-cli
-    aws s3 cp s3://ecs-devel-b-configs/ecs.config /etc/ecs/ecs.config
+    aws s3 cp s3://<BUCKET_NAME>/ecs.config /etc/ecs/ecs.config
     
     # Install s3fs
     if [ ! -e /usr/local/bin/s3fs ] ; then
@@ -37,7 +37,7 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
     # Mount the S3 bucket
     echo <MYIDENTITY>:<MYCREDENTIAL>  > /etc/passwd-s3fs
     chmod 600 /etc/passwd-s3fs
-    mkdir -p /Configs-prod
+    mkdir -p /Configs
 
     /usr/local/bin/s3fs <BUCKET_NAME> /Configs
     
