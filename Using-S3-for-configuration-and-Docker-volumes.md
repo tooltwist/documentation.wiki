@@ -51,11 +51,13 @@ Below we'll configure the EC2 instances to install this file from the S3 bucket,
 
 ### 5. Save to the config server  
 
+Create a repo for this cluster at <http://configs.tooltwist.com> with the name `ecs-clusters/<CLUSTER-NAME>` and upload this new directory.
+
     git init
     git add .
     git commit -m "Initial config"
-
-Create a repo for this cluster at <http://configs.tooltwist.com> and upload this new directory.
+    git remote add origin http://admin@configs.tooltwist.com/r/ecs-clusters/<CLUSTER-NAME>.git
+    git push -u origin master
 
 ### 5. Sync configs from your local machine
 
