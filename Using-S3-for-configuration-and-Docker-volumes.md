@@ -14,7 +14,7 @@ We can also update the S3 bucket from a local machine using a command named ___s
 # Prepare the S3 bucket
 
 ### 1. Update your machine
-Check that you have all the production configs required pulled from http://configs.tooltwist.com into `~/Configs-prod/<projectname>`.
+Check that you have the production configs for all the applications that will be run on the cluster, pulled from http://configs.tooltwist.com into `~/Configs/<projectname>` and `~/Configs-prod/<projectname>`.
 
 ### 2. Create an S3 bucket
 Create an S3 bucket named *ecs-\<projectname\>-\<mode\>*, where mode is one of **dev**, **sit**, **stage**, or **prod**.
