@@ -32,8 +32,10 @@ If it is not already installed on your local machine, install s3cmd with [these 
 
 ### 4. Create a config directory for the cluster
 
-    mkdir -p ~/Configs-prod/Cluster/<clustername>
-    cd ~/Configs-prod/Cluster/<clustername>
+    mkdir -p ~/Configs/Clusters/<clustername>
+    cd ~/Configs/Clusters/<clustername>
+
+> Note: Use `~/Configs-prod` for a staging or production cluster.
 
 ### 4. Dockerhub credentials
 
@@ -47,6 +49,13 @@ You can get the strings above by using `docker login` to set your local credenti
 
 Below we'll configure the EC2 instances to install this file from the S3 bucket, onto the instance, at the time the server starts. At this point however we are just creating the file, so we can sync it onto the S3 bucket.
 
+### 5. Save to the config server  
+
+    git init
+    git add .
+    git commit -m "Initial config"
+
+Create a repo for this cluster at <http://configs.tooltwist.com> and upload this new directory.
 
 ### 5. Sync configs from your local machine
 
