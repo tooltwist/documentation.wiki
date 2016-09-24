@@ -74,17 +74,16 @@ Take the Public IP from the EC2 instance page and login using
         # By default we limit the number of open files per container
         OPTIONS="--default-ulimit nofile=1024000:1024000"
 
-  Restart Docker to pick up this new value:
+  Restart Docker to pick up the new value, and confirm it with these commands:
 
         $ sudo service docker restart
         Stopping docker:                                           [  OK  ]
-        Starting docker:	.                                  [  OK  ]
+        Starting docker:	                                   [  OK  ]
         
         $ docker start ecs-agent    
 
-
-### Setting up the Security Group
-
+        $ docker run busybox sh -c "ulimit -n"
+        1024000   <-- This value should be updated
 
 
 
