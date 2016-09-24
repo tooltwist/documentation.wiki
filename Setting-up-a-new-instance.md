@@ -15,7 +15,7 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
 
 
 
-#### User Data
+### User Data
 
     #!/bin/bash
     
@@ -54,17 +54,41 @@ Once the instance has started the Instances page will be show. **Set the instanc
 
 ![2016-09-23_12-21-59](https://cloud.githubusercontent.com/assets/848697/18774120/67f61cca-8188-11e6-8734-e06434dde172.png)
 
-Take the Public IP of the instance and login using
+
+### Initial Login  
+Take the Public IP from the EC2 instance page and login using
 
     ssh -i ~/.ssh/phil-singapore ec2-user@xxx.xxx.xxx.xxx
 
-The S3 bucket should be mounted at `/Configs`.
+1. The S3 bucket should be mounted at `/Configs`. If it is not, then try running the commands from the User Data manually.
+
+2. You will need to update the ulimit for the server (the maximum number of files open), as this limitation passes through to Docker containers and may prevent some applications from running.  Edit `/etc/sysconfig/docker` and change the following line as shown below:
+
+        # The max number of open files for the daemon itself, and all
+        # running containers.  The default value of 1048576 mirrors the value
+        # used by the systemd service unit.
+        DAEMON_MAXFILES=1048576
+        
+        # Additional startup options for the Docker daemon, for example:
+        # OPTIONS="--ip-forward=true --iptables=true"
+        # By default we limit the number of open files per container
+        OPTIONS="--default-ulimit nofile=1024000:1024000"
+
+  Restart Docker to pick up this new value:
+
+        $ sudo service docker restart
+        Stopping docker:                                           [  OK  ]
+        Starting docker:	.                                  [  OK  ]
+        
+        $ docker start ecs-agent    
+
+
+### Setting up the Security Group
 
 
 
 
-
-# Defining User Data for an existing instance
+### Defining User Data for an existing instance
 
 This may or may not be possible, as an instance must be stopped in order to re-define the user data, and some instances are set up so that they are terminated (deleted) as soon as the instance stops.
 
