@@ -17,6 +17,8 @@ Step 3 - [[Setting up a new instance]]
 
 
 
+### Debugging  
+<http://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html>
 
 ### Older stuff
 
