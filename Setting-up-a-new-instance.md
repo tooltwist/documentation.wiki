@@ -3,9 +3,7 @@ We follow the instructions provided by Amazon.
 <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html>  
 
 
-***Important!***
-
-For step 10, Click on _Advanced Details_ and enter the _User Data_ as described below.
+***Important!!!*** - for step 10, click on _Advanced Details_ and enter the _User Data_ as described below.
 
 ![2016-09-23_11-07-01](https://cloud.githubusercontent.com/assets/848697/18773124/c615a2ee-817e-11e6-88a9-8afa3d27dae4.png)
 
