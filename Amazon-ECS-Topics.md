@@ -12,6 +12,8 @@ Step 2 - [[Create a new Cluster]]
 
 Step 3 - [[Setting up a new instance]]  
 
+Step 4 - [[Testing a new Cluster / Instance]]  
+
 
 ### Defining Tasks and Services
 
