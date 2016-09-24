@@ -1,7 +1,7 @@
 You can quickly test a cluster and instance by running up a task containing the ToolTwist website.
 
 
-## Define `ttsite`
+## Define a task for `ttsite`
 If it's not already defined, create a new task definition for `ttsite`, using this JSON definition:
 
     {
@@ -60,8 +60,6 @@ To access this site you will need to add you IP address to the whitelist for the
 
 ![2016-09-24_18-52-52](https://cloud.githubusercontent.com/assets/848697/18808950/aeb96340-82a2-11e6-9e12-e7e881c078f5.png)
 
-***IMPORTANT!!!***  
-Remember to remove your IP address from the security group once you have finished testing.
 
 
 ## View the Website  
