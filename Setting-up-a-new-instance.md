@@ -62,7 +62,11 @@ Take the Public IP from the EC2 instance page and login using
 
 1. The S3 bucket should be mounted at `/Configs`. If it is not, then try running the commands from the User Data manually.
 
-2. You will need to update the ulimit for the server (the maximum number of files open), as this limitation passes through to Docker containers and may prevent some applications from running.  Edit `/etc/sysconfig/docker` and change the following line as shown below:
+1. Check the server is up to date
+
+        sudo yum install -y
+
+1. You will need to update the ulimit for the server (the maximum number of files open), as this limitation passes through to Docker containers and may prevent some applications from running.  Edit `/etc/sysconfig/docker` and change the following line as shown below:
 
         # The max number of open files for the daemon itself, and all
         # running containers.  The default value of 1048576 mirrors the value
