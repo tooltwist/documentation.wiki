@@ -17,7 +17,9 @@ Step 4 - [[Testing a new Cluster / Instance]]
 
 ### Defining Tasks and Services
 
+[[Defining an ECS task]]  
 
+[[Setting up an ELB for ECS]]  
 
 ### Debugging  
 <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html>
