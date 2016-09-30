@@ -15,6 +15,8 @@ At the time the EC2 instance starts this ___User Data___ script is run. In our c
 
 ### User Data
 
+If you are adding an instance to an existing cluster you can copy the User Data from an existing instance. If not then modify the following:
+
     #!/bin/bash
     
     AWS_IDENTITY=AKIAxxxxxxxxxxxxxxxx
