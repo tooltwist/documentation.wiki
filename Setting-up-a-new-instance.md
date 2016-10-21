@@ -39,12 +39,17 @@ If you are adding an instance to an existing cluster you can copy the User Data 
         sudo make install
     fi
 
-    # Mount the S3 bucket
+    # Set up credentials to access the S3 bucket
     echo ${AWS_IDENTITY}:${AWS_CREDENTIAL}  > /etc/passwd-s3fs
     chmod 600 /etc/passwd-s3fs
-    mkdir -p /Configs
 
-    /usr/local/bin/s3fs ${S3_BUCKET_NAME} /Configs
+    # Mount the S3 bucket
+    rm -rf /Configs-s3; mkdir /Configs-s3
+    /usr/local/bin/s3fs ${S3_BUCKET_NAME} /Configs-s3
+
+    # Periodically sync from s3 to the volumes
+    rm -rf /Configs; mkdir /Configs
+    (while true ; do rsync -a /Configs-s3/ /Configs/ ; date > /tmp/sync-configs-timestamp ; sleep 120 ; done) &
     
     # Create a marker file, so we know it ran
     date >> /tmp/user-data-was-run
