@@ -22,7 +22,8 @@ Step 4 - [[Testing a new Cluster / Instance]]
 [[Setting up an ELB for ECS]]  
 
 ### Debugging  
-<http://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html>
+<http://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html>  
+[[Removing unused Docker containers and images]]  
 
 ### Older stuff
 
