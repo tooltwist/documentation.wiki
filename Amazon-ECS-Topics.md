@@ -23,10 +23,11 @@ Step 4 - [[Testing a new Cluster / Instance]]
 
 ### Debugging  
 <http://docs.aws.amazon.com/AmazonECS/latest/developerguide/troubleshooting.html>  
+
 [[Removing unused Docker containers and images]]  
+
+[[ECS problems - ulimits]]  
 
 ### Older stuff
 
 [[Phil's ECS Notes]]  
-
-
