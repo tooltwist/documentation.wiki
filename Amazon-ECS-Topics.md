@@ -31,3 +31,6 @@ Step 4 - [[Testing a new Cluster / Instance]]
 ### Older stuff
 
 [[Phil's ECS Notes]]  
+
+### Amazon CLI
+[[Amazon CLI for ECS Notes]]  
