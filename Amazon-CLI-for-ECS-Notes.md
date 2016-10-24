@@ -33,9 +33,7 @@ CLI Reference:
 http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html
 
 
-Choose a cluster:
 
-    ecs-cli configure --region ap-southeast-1 --access-key AKIAJ33UO6OIJSG55EPQ --secret-key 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 --cluster dc-practise
 
 View what is running:
 
@@ -46,3 +44,21 @@ View what is running:
     8a1050f9-9e4c-42e8-b2e9-c8156012046e/curia        RUNNING  54.179.168.225:62322->4000/tcp                                dc-practise-task:6
     8a1050f9-9e4c-42e8-b2e9-c8156012046e/drinkcircle  RUNNING  54.179.168.225:62300->8080/tcp                                dc-practise-task:6
 
+
+#### Clusters
+
+    $ aws ecs list-clusters
+
+#### Tasks
+
+List running tasks:
+
+    $ aws ecs list-tasks --cluster dc-practise
+
+Register a task:
+
+    $ aws ecs register-task-definition --cli-input-json file://`pwd`/t1.json ; echo $?
+
+Latest version:
+
+    $ aws ecs list-task-definitions | grep mininal-junk | tail +1
