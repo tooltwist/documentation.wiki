@@ -35,16 +35,6 @@ http://docs.aws.amazon.com/cli/latest/reference/ecs/index.html
 
 
 
-View what is running:
-
-    $ ecs-cli ps
-    Name                                              State    Ports                                                         TaskDefinition
-    8a1050f9-9e4c-42e8-b2e9-c8156012046e/ttauth2      RUNNING  54.179.168.225:62321->9090/tcp                                dc-practise-task:6
-    8a1050f9-9e4c-42e8-b2e9-c8156012046e/tea          RUNNING  54.179.168.225:62323->3000/tcp                                dc-practise-task:6
-    8a1050f9-9e4c-42e8-b2e9-c8156012046e/curia        RUNNING  54.179.168.225:62322->4000/tcp                                dc-practise-task:6
-    8a1050f9-9e4c-42e8-b2e9-c8156012046e/drinkcircle  RUNNING  54.179.168.225:62300->8080/tcp                                dc-practise-task:6
-
-
 #### Clusters
 
     $ aws ecs list-clusters
