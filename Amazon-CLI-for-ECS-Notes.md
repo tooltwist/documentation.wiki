@@ -1,9 +1,24 @@
-See http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_CLI.html
+## Beware of old documentation
+
+![2016-10-25_03-28-23](https://cloud.githubusercontent.com/assets/848697/19660670/51c1d554-9a63-11e6-8f06-873426b927e1.png)
+
+
+## Getting started
+
+See http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html
+
+## Useful commands
 
 Install:
 
     $ sudo curl -o /usr/local/bin/ecs-cli https://s3.amazonaws.com/amazon-ecs-cli/ecs-cli-darwin-amd64-latest
     $ sudo chown philipcallender /usr/local/bin/ecs-cli
+
+
+CLI Reference:
+
+http://docs.aws.amazon.com/cli/latest/reference/ecs/
+
 
 Choose a cluster:
 
