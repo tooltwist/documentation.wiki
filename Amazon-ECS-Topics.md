@@ -32,5 +32,8 @@ Step 4 - [[Testing a new Cluster / Instance]]
 
 [[Phil's ECS Notes]]  
 
-### Amazon CLI
+### Other Notes
 [[Amazon CLI for ECS Notes]]  
+[[Extra Account setup steps]]  
+[[ECS setup with Cloudformation]]  
+[[Centralising logs with Cloudwatch]]  
