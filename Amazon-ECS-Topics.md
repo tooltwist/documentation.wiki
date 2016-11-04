@@ -48,10 +48,49 @@ _Note: This won't be needed if the previous step has been updated to create an i
 The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Please follow the following rules, under punishment of death!
 
   a) Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
+
   b) ___Remove this entry when you are finished, within the same day.___
 
-Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers.
+  Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers.
 
+  7. Verify that the S3 bucket has been mounted correctly:
+
+        $ ls -l /CONFIGS_S3_BUCKET/ /Scripts/ /Volumes/
+        /CONFIGS_S3_BUCKET:
+        total 1
+        ---------- 1 root root 182 Nov  4 03:33 ecs.config
+        
+        /Scripts/:
+        total 0
+        
+        /Volumes/:
+        total 0
+
+  8. Check that Docker and the ECS agent are running:
+
+        $ docker ps
+        CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
+        b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
+
+  9. On the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), select the cluster and confirm that the instance is visible on the _Instances_ tab.
+
+#### Step 4 - Add a task to the cluster
+
+1. Run CloudFormation script `ttcf-4-add-task-to-cluster`.  
+
+        Stack name: clustername-4
+dbAccessLocation: ignore this
+ecsSecurityGroup: clustername-2-ecsSecurityGroup-xxxx
+NeedCache, NeedDB, NeedSearch: up to you...
+TaskName: the name of the project, as stored in configs.tooltwist.com (eg. drinkcircle)
+
+2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*clustername*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-a9-ttsite.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
+
+3. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
+
+zzzz
+
+2. Check that the cluster was created on the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters).
 
 
 # Old Instructions
