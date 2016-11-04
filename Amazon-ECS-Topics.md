@@ -29,10 +29,28 @@ _Note: This won't be needed if the previous step has been updated to create an i
 
 1. Run CloudFormation script `ttcf-3-add-instance-to-cluster`.
 
-        Stack name: *clustername-3*.
+        Stack name: clustername-3.
         EcsSecurityGroup: clustername-2-ecsSecurityGroup
         InstanceType: usually t2.medium or larger
         KeyName: choose an SSH key pair you have on your local machine (e.g. phil-singapore).
+
+2. Check the instance status on the [Instances page](https://ap-southeast-1.console.aws.amazon.com/ec2/home?region=ap-southeast-1#Instances:sort=instanceId).
+
+3. Click on the instance, then in the lower part of the page take note of the Public IP.
+
+4. Click on the security group (something like _clustername-2-escSecurityGroup-xxxxx).
+
+5. On the security group page, on the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP". You should now be able to log into the EC2 instance from your command line, with a command like this:
+
+        ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
+
+6. ***IMPORTANT***
+The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Please follow the following rules, under punishment of death!
+
+  a) Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
+  b) ___Remove this entry when you are finished, within the same day.___
+
+Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers.
 
 
 
