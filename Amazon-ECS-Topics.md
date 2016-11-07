@@ -80,11 +80,11 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
 1. Run CloudFormation script `ttcf-4-add-task-to-cluster`.  
 
-        Stack name: clustername-4
-dbAccessLocation: ignore this
-ecsSecurityGroup: clustername-2-ecsSecurityGroup-xxxx
-NeedCache, NeedDB, NeedSearch: up to you...
-TaskName: the name of the project, as stored in configs.tooltwist.com (eg. drinkcircle)
+        Stack name: clustername-4  
+        dbAccessLocation: ignore this  
+        ecsSecurityGroup: clustername-2-ecsSecurityGroup-xxxx  
+        NeedCache, NeedDB, NeedSearch: up to you...  
+        TaskName: the name of the project, as stored in configs.tooltwist.com (eg. drinkcircle)  
 
 2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*clustername*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-a9-ttsite.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
 
