@@ -19,7 +19,7 @@
 
 #### Step 2 - Create the Cluster
 
-1. Run CloudFormation script `ttcf-2-cluster`. For the stack name, use *clustername-2*.
+1. Run CloudFormation script `ttcf-2-create-cluster`. For the stack name, use *clustername-2*.
 
 2. Check that the cluster was created on the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters).
 
