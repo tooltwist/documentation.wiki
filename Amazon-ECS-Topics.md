@@ -36,15 +36,19 @@ _Note: This won't be needed if the previous step has been updated to create an i
 
 2. Check the instance status on the [Instances page](https://ap-southeast-1.console.aws.amazon.com/ec2/home?region=ap-southeast-1#Instances:sort=instanceId).
 
-3. Click on the instance, then in the lower part of the page take note of the Public IP.
+3. On the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), select the cluster and confirm that the instance is visible on the _Instances_ tab.
 
-4. Click on the security group (something like _clustername-2-escSecurityGroup-xxxxx).
+4. Click on the instance, then in the lower part of the page take note of the Public IP.
 
-5. On the security group page, on the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP". You should now be able to log into the EC2 instance from your command line, with a command like this:
+#### Step 3b (optional)
+
+1. Click on the security group (something like _clustername-2-escSecurityGroup-xxxxx).
+
+2. On the security group page, on the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP". You should now be able to log into the EC2 instance from your command line, with a command like this:
 
         ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
 
-6. ***IMPORTANT***
+3. ***IMPORTANT***
 The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Please follow the following rules, under punishment of death!
 
   a) Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
@@ -53,7 +57,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
   Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers.
 
-  7. Verify that the S3 bucket has been mounted correctly:
+4. Verify that the S3 bucket has been mounted correctly:
 
         $ ls -l /CONFIGS_S3_BUCKET/ /Scripts/ /Volumes/
         /CONFIGS_S3_BUCKET:
@@ -66,13 +70,11 @@ The ability to log directly into the server is ***only*** a temporary measure, w
         /Volumes/:
         total 0
 
-  8. Check that Docker and the ECS agent are running:
+5. Check that Docker and the ECS agent are running:
 
         $ docker ps
         CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
         b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
-
-  9. On the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), select the cluster and confirm that the instance is visible on the _Instances_ tab.
 
 #### Step 4 - Add a task to the cluster
 
