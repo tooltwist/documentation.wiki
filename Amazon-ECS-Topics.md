@@ -40,7 +40,7 @@ _Note: This won't be needed if the previous step has been updated to create an i
 
 3. On the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), select the cluster and confirm that the instance is visible on the _Instances_ tab.
 
-#### Step 3b - Temporary login to the instance
+#### Step 4 - Temporary login to the instance
 
 ***IMPORTANT***
 The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
@@ -77,7 +77,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
         CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
         b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
 
-#### Step 4 - Add a task to the cluster
+#### Step 5 - Add a task to the cluster
 
 1. Run CloudFormation script `ttcf-4-add-task-to-cluster`.  
 
@@ -91,6 +91,9 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
 3. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
+
+#### Step 6 - Add a task to the cluster
+
 4. On you local machine, prepare /Development/Cluster/_clustername_/_taskname_, and:
 
     i) sync the Scripts and Volumes to the S3 bucket.  
@@ -98,7 +101,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
   These can be done by running the numbered scripts.
 
-#### Step 5 - Initialize the database, etc
+#### Step 7 - Initialize the database, etc
 
     $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.251.181.13  
     Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.bras1.syd7.internode.on.net  
@@ -135,14 +138,9 @@ The ability to log directly into the server is ***only*** a temporary measure, w
       "core":"crowdhound"}  
 
 
-#### Step 5 - Start the task in ECS
+#### Step 8 - Start the task in ECS
 
-On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
-
-
-#### Step 6 - Add the Application Load Balancer (ALB)
-
-1. Run CloudFormation script `ttcf-4-add-task-to-cluster`.  
+1. On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
 
 2. (optional) Go to the security group for the instance and whitelist your IP address to the port used by the application on the instance (the host port used in the Docker mapping, such as 62322 for crowdhound). You should then be able to access the application from your browser, using the instance's IP address and that port.
 
@@ -151,8 +149,31 @@ On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?re
 The exact url will depend upon your application.
 
 
-#### Step 7 - Allow the ELB to access the ECS containers
-Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
+#### Step 9 - Add the Application Load Balancer (ALB)
+
+1. Run CloudFormation script `new-ttcf-6-add-elb-for-task`.  
+
+2. Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
+
+
+#### Step 10 - Start the task as a service
+
+1. Stop the previous task
+
+2. Start the task as a service
+
+
+
+## Gotchas
+
+1. If the healthcheck requires a container to be initialized in order to return 200, it can run into a restart loop. When the healthcheck fails a few times, the service is shut down then restarted. If you can't get the container initialized fast enough the container will be repeatedly shut down.
+
+  For example, when SOLR is run as a Docker container a "core" usually needs to be defined or the healthcheck will fail.
+
+  If this is happening, you will see the status of the instances on the _Target Groups_ toggling between `initialize` and `draining`. The short-term solution is to increase the interval and number of retries for the healthcheck.
+
+  In general, the solution must be to use containers that do not need to be loaded after restart, as Amazon may restart a container or service at any time.
+
 
 
 
