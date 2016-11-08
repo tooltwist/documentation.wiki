@@ -77,9 +77,9 @@ The ability to log directly into the server is ***only*** a temporary measure, w
         CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
         b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
 
-### Step 5 - Add a task to the cluster
+### Step 5 - Add a task to the ECS cluster
 
-1. Run CloudFormation script `ttcf-4-add-task-to-cluster`.  
+1. Run CloudFormation script `ttcf-5-add-task-to-cluster`.  
 
         Stack name: clustername-4  
         dbAccessLocation: ignore this  
@@ -92,9 +92,9 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 3. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
 
-### Step 6 - Add a task to the cluster
+### Step 6 - Load the task definitions and configs
 
-4. On you local machine, prepare /Development/Cluster/_clustername_/_taskname_, and:
+1. For each application, on you local machine prepare /Development/Cluster/_clustername_/_taskname_:
 
     i) sync the Scripts and Volumes to the S3 bucket.  
     ii) register the task with ECS.
@@ -151,7 +151,7 @@ The exact url will depend upon your application.
 
 ### Step 9 - Add the Application Load Balancer (ALB)
 
-1. Run CloudFormation script `new-ttcf-6-add-elb-for-task`.  
+1. Run CloudFormation script `ttcf-9-add-elb-for-task`.  
 
 2. Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
 
@@ -179,7 +179,21 @@ Remove all inbound rules from the ECS Security Group that allow access from the 
 
   In general, the solution must be to use containers that do not need to be loaded after restart, as Amazon may restart a container or service at any time.
 
+2. When debugging, work from the inside out:  
 
+  - On the EC2 instance, run
+
+        **/Script/_clustername_/healthcheck**
+
+  - In the ECS Security Group, open the port for the Docker container from your IP address, and call the container directly from your browser, using the IP address of the instance. For example:
+
+        http://1.2.3.4:32322/api/healthcare
+
+  - Test the app through the load balancer, using the domain name of the ALB, and port 80. For example:
+
+        http://ttcf-a5-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com/api/healthcare
+
+  The first two steps can be performed with the task running as a task. The last requires a service.
 
 
 
