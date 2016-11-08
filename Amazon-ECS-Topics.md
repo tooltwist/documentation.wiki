@@ -1,8 +1,7 @@
-# New Instructions
-## Setting up with Amazon Cloud Formation
+# Setting up with Amazon Cloud Formation
 In the following instructions, we'll create a cluster named _myCluster_ and a task named _myTask_.
 
-#### Step 1 - Create the ECS Cluster and it's S3 Bucket
+### Step 1 - Create the ECS Cluster and it's S3 Bucket
 
 1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template `ttcf-1-create-cluster`. For the stack name, use *myCluster-1*. Skip over the 2nd page (Options).
 
@@ -12,7 +11,7 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
   The _Resources_ tab on the stack's page shows what was created during the stack creation.
 
-#### Step 2 - Add an initial cluster config to the S3 Bucket
+### Step 2 - Add an initial cluster config to the S3 Bucket
 
 1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need to top directory, but not the task directories within it.
 
@@ -25,7 +24,7 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
   Sometimes this gives a long error message "An unexpected error has occurred.... etc". This is usually a network related error and resolves if you try a few times.
 
 
-#### Step 3 - Add an EC2 instance to the Cluster
+### Step 3 - Add an EC2 instance to the Cluster
 
 _Note: This won't be needed if the previous step has been updated to create an initial instance._
 
@@ -40,7 +39,8 @@ _Note: This won't be needed if the previous step has been updated to create an i
 
 3. On the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), select the cluster and confirm that the instance is visible on the _Instances_ tab.
 
-#### Step 4 - Temporary login to the instance
+
+### Step 4 - Temporary login to the instance
 
 ***IMPORTANT***
 The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
