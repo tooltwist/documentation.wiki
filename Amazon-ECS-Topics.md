@@ -77,7 +77,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
         CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
         b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
 
-#### Step 5 - Add a task to the cluster
+### Step 5 - Add a task to the cluster
 
 1. Run CloudFormation script `ttcf-4-add-task-to-cluster`.  
 
@@ -92,7 +92,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 3. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
 
-#### Step 6 - Add a task to the cluster
+### Step 6 - Add a task to the cluster
 
 4. On you local machine, prepare /Development/Cluster/_clustername_/_taskname_, and:
 
@@ -101,7 +101,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
   These can be done by running the numbered scripts.
 
-#### Step 7 - Initialize the database, etc
+### Step 7 - Initialize the database, etc
 
     $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.251.181.13  
     Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.bras1.syd7.internode.on.net  
@@ -138,7 +138,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
       "core":"crowdhound"}  
 
 
-#### Step 8 - Start the task in ECS
+### Step 8 - Start the task in ECS
 
 1. On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
 
@@ -149,19 +149,24 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 The exact url will depend upon your application.
 
 
-#### Step 9 - Add the Application Load Balancer (ALB)
+### Step 9 - Add the Application Load Balancer (ALB)
 
 1. Run CloudFormation script `new-ttcf-6-add-elb-for-task`.  
 
 2. Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
 
 
-#### Step 10 - Start the task as a service
+### Step 10 - Start the task as a service
 
 1. Stop the previous task
 
 2. Start the task as a service
 
+
+### Step 11 - Clean Up
+
+*** Super Important ***  
+Remove all inbound rules from the ECS Security Group that allow access from the outside.
 
 
 ## Gotchas
@@ -176,13 +181,6 @@ The exact url will depend upon your application.
 
 
 
-
-
-
-
-zzzz
-
-2. Check that the cluster was created on the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters).
 
 
 # Old Instructions
