@@ -40,7 +40,7 @@ _Note: This won't be needed if the previous step has been updated to create an i
 
 4. Click on the instance, then in the lower part of the page take note of the Public IP.
 
-#### Step 3b (optional)
+#### Step 3b - Temporary login to the instance (optional)
 
 1. Click on the security group (something like _clustername-2-escSecurityGroup-xxxxx).
 
@@ -89,6 +89,73 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*clustername*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-a9-ttsite.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
 
 3. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
+
+4. On you local machine, prepare /Development/Cluster/_clustername_/_taskname_, and:
+
+    i) sync the Scripts and Volumes to the S3 bucket.  
+    ii) register the task with ECS.
+
+  These can be done by running the numbered scripts.
+
+5. Start the task in ECS.
+
+On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
+
+6. Initialize the database, etc
+
+    $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.251.181.13
+    Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.bras1.syd7.internode.on.net
+    
+       __|  __|  __|
+       _|  (   \__ \   Amazon ECS-Optimized Amazon Linux AMI 2016.09.a
+     ____|\___|____/
+    
+    ...
+    [ec2-user@ip-172-31-1-118 ~]$ sudo su
+    [root@ip-172-31-1-118 ec2-user]# cd /Scripts/crowdhound/
+    [root@ip-172-31-1-118 crowdhound]# bash db-init 
+    CMD=docker run -i --rm mysql mysql -h ttcf-a7-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com -u root -pM0use123
+    ...
+    
+    [root@ip-172-31-1-118 crowdhound]# bash db-load
+    CMD=docker run -i --rm mysql mysql -h ttcf-a7-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com -u root -pM0use123
+    mysql: [Warning] Using a password on the command line interface can be insecure.
+    
+    [root@ip-172-31-1-118 crowdhound]# docker ps
+    CONTAINER ID        IMAGE                                        COMMAND                  CREATED             STATUS              PORTS                     NAMES
+    ...
+    c5b97e6565ed        solr                                         "docker-entrypoint.sh"   ...
+    ...
+
+    
+    [root@ip-172-31-1-118 crowdhound]# bash solr-init c5b97e6565ed
+    Creating core for Curia...
+    $ docker exec c5b97e6565ed /bin/bash -c "cd /opt/solr; bin/solr create -c crowdhound"
+    
+    Copying configuration to new core instance directory:
+    /opt/solr/server/solr/crowdhound
+    
+    Creating new core 'crowdhound' using command:
+    http://localhost:8983/solr/admin/cores?action=CREATE&name=crowdhound&instanceDir=crowdhound
+    
+    {
+      "responseHeader":{
+        "status":0,
+        "QTime":1560},
+      "core":"crowdhound"}
+
+
+
+
+
+6. (optional) Go to the security group for the instance and whitelist your IP address to the port used by the application on the instance (the host port used in the Docker mapping, such as 62322 for crowdhound). you should then be able to access the application from your browser, using the instance's IP address and that port.
+
+  For example: http://54.251.181.13:62322/api/healthcheck
+
+The exact url will depend upon your application.
+
+
+
 
 zzzz
 
