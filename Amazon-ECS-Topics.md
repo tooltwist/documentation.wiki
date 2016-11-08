@@ -1,27 +1,29 @@
 # New Instructions
 ## Setting up with Amazon Cloud Formation
-#### Step 1 - Create the S3 bucket for the Cluster
+In the following instructions, we'll create a cluster named _myCluster_ and a task named _myTask_.
 
-1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template `ttcf-1-create-s3-bucket`. For the stack name, use *clustername-1*. Skip over the 2nd page (Options).
+#### Step 1 - Create the ECS Cluster and it's S3 Bucket
 
-  This will create a bucket named something like `ttcf-a9-configs`. You can check the cluster has been created on the [S3 Buckets page](https://console.aws.amazon.com/s3/home?region=ap-southeast-1#).
+1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template `ttcf-1-create-cluster`. For the stack name, use *myCluster-1*. Skip over the 2nd page (Options).
+
+  This will create a bucket named something like `ttcf-myCluster-configs`. You can check the cluster has been created on the [S3 Buckets page](https://console.aws.amazon.com/s3/home?region=ap-southeast-1#).
+
+  You can check the cluster was created on the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters).
 
   The _Resources_ tab on the stack's page shows what was created during the stack creation.
 
-2. Create /Development/Cluster/*clusterName*, copying from another cluster.
+#### Step 2 - Add an initial cluster config to the S3 Bucket
 
-3. Edit SETENV to set the parameters, _carefully_, then load the ecs.config file into the S3 bucket.
+1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need to top directory, but not the task directories within it.
+
+2. Edit SETENV and set the parameters _carefully_. **Make sure you update the S3 bucket's name.**
+
+3. Load the ecs.config file into the S3 bucket:
 
         ./sync-ecs.config
 
   Sometimes this gives a long error message "An unexpected error has occurred.... etc". This is usually a network related error and resolves if you try a few times.
 
-
-#### Step 2 - Create the Cluster
-
-1. Run CloudFormation script `ttcf-2-create-cluster`. For the stack name, use *clustername-2*.
-
-2. Check that the cluster was created on the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters).
 
 #### Step 3 - Add an EC2 instance to the Cluster
 
@@ -38,26 +40,25 @@ _Note: This won't be needed if the previous step has been updated to create an i
 
 3. On the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), select the cluster and confirm that the instance is visible on the _Instances_ tab.
 
-4. Click on the instance, then in the lower part of the page take note of the Public IP.
-
 #### Step 3b - Temporary login to the instance (optional)
 
-1. Click on the security group (something like _clustername-2-escSecurityGroup-xxxxx).
-
-2. On the security group page, on the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP". You should now be able to log into the EC2 instance from your command line, with a command like this:
-
-        ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
-
-3. ***IMPORTANT***
-The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Please follow the following rules, under punishment of death!
+***IMPORTANT***
+The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
 
   a) Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
 
   b) ___Remove this entry when you are finished, within the same day.___
 
-  Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers.
 
-4. Verify that the S3 bucket has been mounted correctly:
+1. Click on the instance, then in the lower part of the page take note of the Public IP.
+
+2. Click on the security group (something like _clustername-2-escSecurityGroup-xxxxx).
+
+3. On the security group page, on the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP". You should now be able to log into the EC2 instance from your command line, with a command like this:
+
+        ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
+
+5. Verify that the S3 bucket has been mounted correctly:
 
         $ ls -l /CONFIGS_S3_BUCKET/ /Scripts/ /Volumes/
         /CONFIGS_S3_BUCKET:
