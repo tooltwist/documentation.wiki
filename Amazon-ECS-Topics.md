@@ -103,56 +103,50 @@ On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?re
 
 6. Initialize the database, etc
 
-    $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.251.181.13
-    Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.bras1.syd7.internode.on.net
+    $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.251.181.13  
+    Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.bras1.syd7.internode.on.net  
+    ...  
     
-       __|  __|  __|
-       _|  (   \__ \   Amazon ECS-Optimized Amazon Linux AMI 2016.09.a
-     ____|\___|____/
-    
-    ...
-    [ec2-user@ip-172-31-1-118 ~]$ sudo su
-    [root@ip-172-31-1-118 ec2-user]# cd /Scripts/crowdhound/
-    [root@ip-172-31-1-118 crowdhound]# bash db-init 
-    CMD=docker run -i --rm mysql mysql -h ttcf-a7-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com -u root -pM0use123
-    ...
-    
-    [root@ip-172-31-1-118 crowdhound]# bash db-load
-    CMD=docker run -i --rm mysql mysql -h ttcf-a7-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com -u root -pM0use123
-    mysql: [Warning] Using a password on the command line interface can be insecure.
-    
-    [root@ip-172-31-1-118 crowdhound]# docker ps
-    CONTAINER ID        IMAGE                                        COMMAND                  CREATED             STATUS              PORTS                     NAMES
-    ...
-    c5b97e6565ed        solr                                         "docker-entrypoint.sh"   ...
-    ...
+    [ec2-user@ip-172-31-1-118 ~]$ sudo su  
+    [root@ip-172-31-1-118 ec2-user]# cd /Scripts/crowdhound/  
+    [root@ip-172-31-1-118 crowdhound]# bash db-init  
+    ...  
+      
+    [root@ip-172-31-1-118 crowdhound]# bash db-load  
+    ...  
+      
+    [root@ip-172-31-1-118 crowdhound]# docker ps  
+    CONTAINER ID        IMAGE                                        COMMAND                  ...
+    c5b97e6565ed        solr                                         "docker-entrypoint.sh"   ...  
+    ...  
+      
+      
+    [root@ip-172-31-1-118 crowdhound]# bash solr-init c5b97e6565ed  
+    Creating core for Curia...  
+    $ docker exec c5b97e6565ed /bin/bash -c "cd /opt/solr; bin/solr create -c crowdhound"  
+      
+    Copying configuration to new core instance directory:  
+    /opt/solr/server/solr/crowdhound  
+      
+    Creating new core 'crowdhound' using command:  
+    http://localhost:8983/solr/admin/cores?action=CREATE&name=crowdhound&instanceDir=crowdhound  
+      
+    {  
+      "responseHeader":{  
+        "status":0,  
+        "QTime":1560},  
+      "core":"crowdhound"}  
 
-    
-    [root@ip-172-31-1-118 crowdhound]# bash solr-init c5b97e6565ed
-    Creating core for Curia...
-    $ docker exec c5b97e6565ed /bin/bash -c "cd /opt/solr; bin/solr create -c crowdhound"
-    
-    Copying configuration to new core instance directory:
-    /opt/solr/server/solr/crowdhound
-    
-    Creating new core 'crowdhound' using command:
-    http://localhost:8983/solr/admin/cores?action=CREATE&name=crowdhound&instanceDir=crowdhound
-    
-    {
-      "responseHeader":{
-        "status":0,
-        "QTime":1560},
-      "core":"crowdhound"}
-
-
-
-
-
-6. (optional) Go to the security group for the instance and whitelist your IP address to the port used by the application on the instance (the host port used in the Docker mapping, such as 62322 for crowdhound). you should then be able to access the application from your browser, using the instance's IP address and that port.
+7. (optional) Go to the security group for the instance and whitelist your IP address to the port used by the application on the instance (the host port used in the Docker mapping, such as 62322 for crowdhound). you should then be able to access the application from your browser, using the instance's IP address and that port.
 
   For example: http://54.251.181.13:62322/api/healthcheck
 
 The exact url will depend upon your application.
+
+8. Allow the ELB to access the ECS containers
+Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
+
+
 
 
 
