@@ -1,5 +1,5 @@
 # Setting up with Amazon Cloud Formation
-In the following instructions, we'll create a cluster named _myCluster_ and a task named _myTask_.
+In the following instructions, we'll create a cluster named _myCluster_ and a task named _myTask_. As you follow these instructions, replace these names with a real cluster name and the project name used in the configs repo.
 
 ### Step 1 - Create the ECS Cluster and it's S3 Bucket
 
@@ -28,7 +28,7 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
 _Note: This won't be needed if the previous step has been updated to create an initial instance._
 
-1. Run CloudFormation script `ttcf-3-add-instance-to-cluster`.
+1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-3-add-instance-to-cluster`.
 
         Stack name: clustername-3.
         EcsSecurityGroup: clustername-2-ecsSecurityGroup
@@ -79,9 +79,9 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
 ### Step 5 - Add a task to the ECS cluster
 
-1. Run CloudFormation script `ttcf-5-add-task-to-cluster`.  
+1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-5-add-task-to-cluster`.  
 
-        Stack name: clustername-4  
+        Stack name: clustername-5  
         dbAccessLocation: ignore this  
         ecsSecurityGroup: clustername-2-ecsSecurityGroup-xxxx  
         NeedCache, NeedDB, NeedSearch: up to you...  
@@ -151,7 +151,7 @@ The exact url will depend upon your application.
 
 ### Step 9 - Add the Application Load Balancer (ALB)
 
-1. Run CloudFormation script `ttcf-9-add-elb-for-task`.  
+1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-9-add-alb-for-task`.  
 
 2. Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
 
