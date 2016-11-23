@@ -3,7 +3,7 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
 ### Step 1 - Create the ECS Cluster and it's S3 Bucket
 
-1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template `ttcf-1-create-cluster`. For the stack name, use *myCluster-1*. Skip over the 2nd page (Options).
+1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-1-create-cluster`. For the stack name, use *myCluster-1*. Skip over the 2nd page (Options).
 
   This will create a bucket named something like `ttcf-myCluster-configs`. You can check the cluster has been created on the [S3 Buckets page](https://console.aws.amazon.com/s3/home?region=ap-southeast-1#).
 
