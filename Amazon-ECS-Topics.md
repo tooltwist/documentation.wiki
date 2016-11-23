@@ -50,9 +50,10 @@ The ability to log directly into the server is ***only*** a temporary measure, w
   b) ___Remove this entry when you are finished, within the same day.___
 
 
+
 1. Click on the instance, then in the lower part of the page take note of the Public IP.
 
-2. Click on the security group (something like _clustername-2-escSecurityGroup-xxxxx).
+2. Click on the security group (something like myclustername-1-escSecurityGroup-xxxxx).
 
 3. On the security group page, on the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP". You should now be able to log into the EC2 instance from your command line, with a command like this:
 
