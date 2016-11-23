@@ -84,18 +84,18 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
         Stack name: clustername-5  
         dbAccessLocation: ignore this  
-        ecsSecurityGroup: clustername-2-ecsSecurityGroup-xxxx  
+        ecsSecurityGroup: clustername-1-ecsSecurityGroup-xxxx  
         NeedCache, NeedDB, NeedSearch: up to you...  
         TaskName: the name of the project, as stored in configs.tooltwist.com (eg. drinkcircle)  
 
-2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*clustername*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-a9-ttsite.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
+2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*mycluster*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-a9-ttsite.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
 
 3. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
 
 ### Step 6 - Load the task definitions and configs
 
-1. For each application, on you local machine prepare /Development/Cluster/_clustername_/_taskname_:
+1. For each application, on your local machine prepare /Development/Cluster/_clustername_/_taskname_:
 
     i) sync the Scripts and Volumes to the S3 bucket.  
     ii) register the task with ECS.
