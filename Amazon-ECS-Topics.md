@@ -167,11 +167,9 @@ The exact url will depend upon your application.
 ### Step 11 - CloudSearch
 If your application uses SOLR for searching, it should use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a SOLR Docker container won't work, because if the application needs to restart the task the search data will not be indexed. Cloudsearch provides a fully managed and backed-up service.
 
-CloudSearch is set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_myCluster_.
+CloudSearch is set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_myCluster_. Creating the domain takes a while. Once created you will need to define the fields that will be indexed.
 
-Creating the domain takes a while. Once created you will need to define the fields that will be indexed.
-
-Note that the source required to use Cloudsearch is simpliar to, but different, the the SOLR api. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
+Note that the source required to use Cloudsearch is similar to, but different, to the SOLR api. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
 
 
 ### Step 12 - Clean Up
