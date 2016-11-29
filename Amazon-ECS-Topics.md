@@ -85,12 +85,14 @@ The ability to log directly into the server is ***only*** a temporary measure, w
         Stack name: clustername-5  
         dbAccessLocation: ignore this  
         ecsSecurityGroup: clustername-1-ecsSecurityGroup-xxxx  
-        NeedCache, NeedDB, NeedSearch: up to you...  
+        NeedCache, NeedDB: up to you...  
         TaskName: the name of the project, as stored in configs.tooltwist.com (eg. drinkcircle)  
 
-2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*mycluster*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-a9-ttsite.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
+2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*mycluster*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-mycluster-mytask.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
 
-3. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
+3. If your application uses REDIS for search, it will use [ElastiCache](https://aws.amazon.com/elasticache/) when run on ECS. The ElastiCache domain should be visible on the [ElastiCache/REDIS Dashboard](https://ap-southeast-1.console.aws.amazon.com/elasticache/home?region=ap-southeast-1#redis:), with a name like _ttcf-mycluster-mytask_. If you click on the domain name, the next page will show you the _Endpoint_ used as the hostname to access the cache (e.g. ttcf-mycluster-mytask.i07nfr.0001.apse1.cache.amazonaws.com).
+
+4. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
 
 ### Step 6 - Load the task definitions and configs
@@ -162,12 +164,6 @@ The exact url will depend upon your application.
 1. Stop the previous task
 
 2. Start the task as a service
-
-
-
-### Step 11 - ElastiCache
-If your application uses REDIS, it will use [ElastiCache](https://aws.amazon.com/elasticache/) when run on Amazon.
-
 
 
 
