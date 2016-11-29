@@ -95,7 +95,16 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 4. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
 
-### Step 6 - Load the task definitions and configs
+
+### Step 6 - CloudSearch
+If your application uses SOLR for searching, it should use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a SOLR Docker container won't work, because if the application needs to restart the task the search data will not be indexed. Cloudsearch provides a fully managed and backed-up service.
+
+CloudSearch is set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_myCluster_. Creating the domain takes a while. Once created you will need to define the fields that will be indexed.
+
+Note that the source required to use Cloudsearch is similar to, but different, to the SOLR api. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
+
+
+### Step 7 - Load the task definitions and configs
 
 1. For each application, on your local machine prepare /Development/Cluster/_clustername_/_taskname_:
 
@@ -104,7 +113,8 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 
   These can be done by running the numbered scripts.
 
-### Step 7 - Initialize the database, etc
+
+### Step 8 - Initialize the database, etc
 
     $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.251.181.13  
     Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.bras1.syd7.internode.on.net  
@@ -141,7 +151,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
       "core":"crowdhound"}  
 
 
-### Step 8 - Start the task in ECS
+### Step 9 - Start the task in ECS
 
 1. On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
 
@@ -152,30 +162,21 @@ The ability to log directly into the server is ***only*** a temporary measure, w
 The exact url will depend upon your application.
 
 
-### Step 9 - Add the Application Load Balancer (ALB)
+### Step 10 - Add the Application Load Balancer (ALB)
 
-1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-9-add-alb-for-task`.  
+1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-10-add-alb-for-task`.  
 
 2. Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
 
 
-### Step 10 - Start the task as a service
+### Step 11 - Start the task as a service
 
 1. Stop the previous task
 
 2. Start the task as a service
 
 
-
-### Step 12 - CloudSearch
-If your application uses SOLR for searching, it should use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a SOLR Docker container won't work, because if the application needs to restart the task the search data will not be indexed. Cloudsearch provides a fully managed and backed-up service.
-
-CloudSearch is set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_myCluster_. Creating the domain takes a while. Once created you will need to define the fields that will be indexed.
-
-Note that the source required to use Cloudsearch is similar to, but different, to the SOLR api. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
-
-
-### Step 13 - Clean Up
+### Step 12 - Clean Up
 
 *** Super Important ***  
 Remove all inbound rules from the ECS Security Group that allow access from the outside.
