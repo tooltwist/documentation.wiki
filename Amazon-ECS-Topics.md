@@ -9,23 +9,25 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
   For the stack name, use *myCluster-1*. Skip over the 2nd page (Options).
 
-  This will create a bucket named something like `ttcf-myCluster-configs`.
+1. Once the stack has been created, you can use the links on the _Outputs_ section to check that the cluster and S3 bucket have been created.
 
-2. Once the stack has been created, Copy the text from the _Outputs_ tab, which will include 
-
-You can check the cluster has been created on the [S3 Buckets page](https://console.aws.amazon.com/s3/home?region=ap-southeast-1#).
-
-  You can check the cluster was created on the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters).
-
-  The _Resources_ tab on the stack's page shows what was created during the stack creation.
+1. Copy the text from the _Outputs_ tab, which you will save in the next step. 
 
 ### Step 2 - Add an initial cluster config to the S3 Bucket
 
 1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need the top directory, but not the task directories within it.
 
-1. Save the Outputs copied in the previous section into a file named 'stack-outputs'. 
+1. Save the Outputs copied in the previous section into a file named 'stack-outputs.tab'.  
 
-2. Edit SETENV and set the parameters _carefully_. **Make sure you update the S3 bucket's name.**
+
+        $ cat >> stack-outputs.tab
+        ClusterURL	https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters/xxx/containerInstances	ECS Cluster URL
+        S3Bucket	ttcf-xxx-configs	S3 bucket
+        Cluster	xxx	ECS Cluster
+        S3BucketURL	https://console.aws.amazon.com/s3/home?region=ap-southeast-1#&bucket=ttcf-xxx-configs	S3 bucket URL
+        (press <Ctrl-D> to finish)
+
+2. Edit SETENV and set the parameters carefully. ***Make sure you update the S3 bucket's name.***
 
 3. Load the ecs.config file into the S3 bucket:
 
@@ -35,8 +37,6 @@ You can check the cluster has been created on the [S3 Buckets page](https://cons
 
 
 ### Step 3 - Add an EC2 instance to the Cluster
-
-_Note: This won't be needed if the previous step has been updated to create an initial instance._
 
 1. Run CloudFormation script  
 
