@@ -9,7 +9,11 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
   For the stack name, use *myCluster-1*. Skip over the 2nd page (Options).
 
-  This will create a bucket named something like `ttcf-myCluster-configs`. You can check the cluster has been created on the [S3 Buckets page](https://console.aws.amazon.com/s3/home?region=ap-southeast-1#).
+  This will create a bucket named something like `ttcf-myCluster-configs`.
+
+2. Once the stack has been created, Copy the text from the _Outputs_ tab, which will include 
+
+You can check the cluster has been created on the [S3 Buckets page](https://console.aws.amazon.com/s3/home?region=ap-southeast-1#).
 
   You can check the cluster was created on the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters).
 
@@ -17,7 +21,9 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
 ### Step 2 - Add an initial cluster config to the S3 Bucket
 
-1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need to top directory, but not the task directories within it.
+1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need the top directory, but not the task directories within it.
+
+1. Save the Outputs copied in the previous section into a file named 'stack-outputs'. 
 
 2. Edit SETENV and set the parameters _carefully_. **Make sure you update the S3 bucket's name.**
 
@@ -32,7 +38,9 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
 _Note: This won't be needed if the previous step has been updated to create an initial instance._
 
-1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-3-add-instance-to-cluster`.
+1. Run CloudFormation script  
+
+  `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-3-add-instance-to-cluster`.
 
         Stack name: clustername-3.
         EcsSecurityGroup: clustername-2-ecsSecurityGroup
