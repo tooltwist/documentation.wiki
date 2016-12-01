@@ -215,7 +215,7 @@ The exact url will depend upon your application.
 
 1. Got to https://drive.google.com/drive/u/0/folders/0ByzEB7u5S7PbNVBjODh6MkFMdDg?ths=true and copy the `Cluster xxx` spreadsheet to a file matching your cluster's name and open the spreadsheet.
 
-2. Select _File->Import_ and import your file stack-outputs.tab.
+2. Select _File->Import_ and upload stack-outputs.tab with the "Replace current sheet" option.
 
 3. Share this spreadsheet as required so developers can use the ECS Configuration for their task.
 
