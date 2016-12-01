@@ -133,11 +133,13 @@ To add temporary access:
 
 
 ### Step 6 - CloudSearch
-If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be repeatedly restarted. Initialising the SOLR container by hand won't work because ECS may restart the container at any time.
+If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be killed and restarted, fail again, restart again, etc.
 
-Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_myCluster_. Creating the domain takes a while. Once created you will need to define the fields that will be indexed.
+Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_clustername_-_taskname_. Creating the domain takes a while.
 
-Note that the source required to use Cloudsearch is similar to, but different, to the SOLR api. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
+The best way to define the fields to be indexed is to create a small JSON file containing an example document record.
+
+Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
 
 
 ### Step 7 - Load the task definitions and configs
