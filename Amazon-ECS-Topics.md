@@ -17,7 +17,7 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
 
 1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need the top directory, but not the task directories within it.
 
-1. Save the Outputs copied in the previous section into a file named 'stack-outputs.tab'.  
+1. Save the Outputs copied in the previous section into a file named 'stack-outputs.tab'.   
 
 
         $ cat >> stack-outputs.tab
@@ -47,10 +47,11 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
         InstanceType: usually t2.medium or larger
         KeyName: choose an SSH key pair you have on your local machine (e.g. phil-singapore).
 
-2. Append the outputs section to `stack-outputs.tab`.
+2. Append the outputs section to `stack-outputs.tab`, but type in a newline and "INSTANCE" by hand to separate the sections.
 
         $ cat >> stack-outputs.tab 
         
+        INSTANCE
         ecsSecurityGroupUrl	https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-        1#SecurityGroups:search=xxx-1-ecsSecurityGroup-15CCB1YYQQ43C;sort=groupId	Instance Security Group URL
         ecsSecurityGroup	xxx-1-ecsSecurityGroup-15CCB1YYQQ43C	Instance Security Group
         instance	i-2d46aeac	EC2 Instance
@@ -112,14 +113,29 @@ To add temporary access:
 
 3. If your application uses REDIS for search, it will use [ElastiCache](https://aws.amazon.com/elasticache/) when run on ECS. The ElastiCache domain should be visible on the [ElastiCache/REDIS Dashboard](https://ap-southeast-1.console.aws.amazon.com/elasticache/home?region=ap-southeast-1#redis:), with a name like _ttcf-mycluster-mytask_. If you click on the domain name, the next page will show you the _Endpoint_ used as the hostname to access the cache (e.g. ttcf-mycluster-mytask.i07nfr.0001.apse1.cache.amazonaws.com).
 
+
 4. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
+
+
+1. Append the outputs section for this stack to `stack-outputs.tab`, but type in a newline and "TASK" by hand to separate the sections.
+
+        $ cat >> stack-outputs.tab 
+        
+        TASK
+        dbPort	3306	Database host
+        appDomain	ttcf-xxx-alb-crowdhound-1063185692.ap-southeast-1.elb.amazonaws.com	Application endpoint
+        cacheHost	ttcf-xxx-crowdhound.i07nfr.0001.apse1.cache.amazonaws.com	Cache host
+        logGroup	ttcf-xxx-ecs-crowdhound	Log group
+        dbHost	ttcf-xxx-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com	Database host
+        cachePort	6379	Cache host
+        (press <Ctrl-D> to finish)
 
 
 
 ### Step 6 - CloudSearch
-If your application uses SOLR for searching, it should use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a SOLR Docker container won't work, because if the application needs to restart the task the search data will not be indexed. Cloudsearch provides a fully managed and backed-up service.
+If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be repeatedly restarted. Initialising the SOLR container by hand won't work because ECS may restart the container at any time.
 
-CloudSearch is set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_myCluster_. Creating the domain takes a while. Once created you will need to define the fields that will be indexed.
+Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_myCluster_. Creating the domain takes a while. Once created you will need to define the fields that will be indexed.
 
 Note that the source required to use Cloudsearch is similar to, but different, to the SOLR api. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
 
