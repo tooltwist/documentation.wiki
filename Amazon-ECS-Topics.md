@@ -47,31 +47,39 @@ In the following instructions, we'll create a cluster named _myCluster_ and a ta
         InstanceType: usually t2.medium or larger
         KeyName: choose an SSH key pair you have on your local machine (e.g. phil-singapore).
 
-2. Check the instance status on the [Instances page](https://ap-southeast-1.console.aws.amazon.com/ec2/home?region=ap-southeast-1#Instances:sort=instanceId).
+2. Append the outputs section to `stack-outputs.tab`.
 
-3. On the [ECS Clusters page](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), select the cluster and confirm that the instance is visible on the _Instances_ tab.
+        $ cat >> stack-outputs.tab 
+        
+        ecsSecurityGroupUrl	https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-        1#SecurityGroups:search=xxx-1-ecsSecurityGroup-15CCB1YYQQ43C;sort=groupId	Instance Security Group URL
+        ecsSecurityGroup	xxx-1-ecsSecurityGroup-15CCB1YYQQ43C	Instance Security Group
+        instance	i-2d46aeac	EC2 Instance
+        ipaddr	52.221.224.173	Instance IP Address
+        instanceUrl	https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#Instances:search=i-2d46aeac;sort=instanceId	Instance Security Group URL
+        (press <Ctrl-D> to finish)
 
 
 ### Step 4 - Temporary login to the instance
 
 ***IMPORTANT***
-The ability to log directly into the server is ***only*** a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
+The ability to log directly into the server is only a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
 
   a) Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
 
   b) ___Remove this entry when you are finished, within the same day.___
 
 
+To add temporary access:
 
-1. Click on the instance, then in the lower part of the page take note of the Public IP.
+1. Click on the _ecsSecurityGroupUrl_ link in the outputs of the previous step.
 
-2. Click on the security group (something like myclustername-1-escSecurityGroup-xxxxx).
+1. On the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP".
 
-3. On the security group page, on the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP". You should now be able to log into the EC2 instance from your command line, with a command like this:
+1. You should now be able to log into the EC2 instance from your command line, with a command like this:
 
         ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
 
-5. Verify that the S3 bucket has been mounted correctly:
+1. Verify that the S3 bucket has been mounted correctly:
 
         $ ls -l /CONFIGS_S3_BUCKET/ /Scripts/ /Volumes/
         /CONFIGS_S3_BUCKET:
@@ -84,7 +92,7 @@ The ability to log directly into the server is ***only*** a temporary measure, w
         /Volumes/:
         total 0
 
-5. Check that Docker and the ECS agent are running:
+1. Check that Docker and the ECS agent are running:
 
         $ docker ps
         CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
