@@ -109,13 +109,7 @@ To add temporary access:
         NeedCache, NeedDB: up to you...  
         TaskName: the name of the project, as stored in configs.tooltwist.com (eg. drinkcircle)  
 
-2. The database will now be created and can be seen on the [Databases page](https://ap-southeast-1.console.aws.amazon.com/rds/home?region=ap-southeast-1#dbinstances:) with the name ttcf-*mycluster*-ecs-*taskname*. Click on the database, and take note of the _EndPoint_ (eg.  ttcf-mycluster-mytask.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com).
-
-3. If your application uses REDIS for search, it will use [ElastiCache](https://aws.amazon.com/elasticache/) when run on ECS. The ElastiCache domain should be visible on the [ElastiCache/REDIS Dashboard](https://ap-southeast-1.console.aws.amazon.com/elasticache/home?region=ap-southeast-1#redis:), with a name like _ttcf-mycluster-mytask_. If you click on the domain name, the next page will show you the _Endpoint_ used as the hostname to access the cache (e.g. ttcf-mycluster-mytask.i07nfr.0001.apse1.cache.amazonaws.com).
-
-
-4. You should now be able to see log files from any containers for this task from the [CloudWatch page](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
-
+1. This will create the database and REDIS cache as required. It will also create the Application Load Balancer (ALB) and log files from the tasks's Docker containers will be forwarded to [CloudWatch](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
 1. Append the outputs section for this stack to `stack-outputs.tab`, but type in a newline and "TASK" by hand to separate the sections.
 
@@ -132,16 +126,6 @@ To add temporary access:
 
 
 
-### Step 6 - CloudSearch
-If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be killed and restarted, fail again, restart again, etc.
-
-Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_clustername_-_taskname_. Creating the domain takes a while.
-
-The best way to define the fields to be indexed is to create a small JSON file containing an example document record.
-
-Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
-
-
 ### Step 7 - Load the task definitions and configs
 
 1. For each application, on your local machine prepare /Development/Cluster/_clustername_/_taskname_:
@@ -153,9 +137,22 @@ Note that the source required to use Cloudsearch is similar to, but different, t
 
 
 ### Step 8 - Initialize the database, etc
+Database initialisation is performed from the EC2 instance, using scripts you edit in the cluster/task config directory (ie. in /Development/Cluster/_clustername_/_taskname_).
 
-    $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@54.251.181.13  
-    Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.bras1.syd7.internode.on.net  
+This directory can contain various useful scripts, for example for
+
+- to run a healthcheck from the command line
+- to initialise the database schema
+- to load the database
+- to access the REDIS cache
+- to load the search engine
+
+The exact scripts required will depend upon your application - you will need to create and update them to suit your needs. Each time you make changes, sync them to the S3 bucket and wait a few minutes for them to propagate through to the EC2 instance(s).
+
+The following are example commands used to initialise the database and search engine.
+
+    $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4  
+    Last login: Mon Nov  7 23:32:26 2016 from ppp121-44-67-215.xxxxx.xxxx.internode.on.net  
     ...  
     
     [ec2-user@ip-172-31-1-118 ~]$ sudo su  
@@ -170,7 +167,6 @@ Note that the source required to use Cloudsearch is similar to, but different, t
     CONTAINER ID        IMAGE                                        COMMAND                  ...
     c5b97e6565ed        solr                                         "docker-entrypoint.sh"   ...  
     ...  
-      
       
     [root@ip-172-31-1-118 crowdhound]# bash solr-init c5b97e6565ed  
     Creating core for Curia...  
@@ -189,7 +185,18 @@ Note that the source required to use Cloudsearch is similar to, but different, t
       "core":"crowdhound"}  
 
 
-### Step 9 - Start the task in ECS
+
+### Step 6 - CloudSearch
+If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be killed and restarted, fail again, restart again, etc.
+
+Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_clustername_-_taskname_. Creating the domain takes a while.
+
+The best way to define the fields to be indexed is to create a small JSON file containing an example document record.
+
+Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
+
+
+### Step 9 - Start the application _as a task_
 
 1. On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
 
@@ -207,7 +214,7 @@ The exact url will depend upon your application.
 2. Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
 
 
-### Step 11 - Start the task as a service
+### Step 11 - Start the application _as a service_
 
 1. Stop the previous task
 
