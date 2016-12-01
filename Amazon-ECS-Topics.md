@@ -195,6 +195,13 @@ The exact url will depend upon your application.
 
 2. Start the task as a service
 
+### Step 11 - Save the config information
+
+1. Got to https://drive.google.com/drive/u/0/folders/0ByzEB7u5S7PbNVBjODh6MkFMdDg?ths=true and copy the `Cluster xxx` spreadsheet to a file matching your cluster's name and open the spreadsheet.
+
+2. Select _File->Import_ and import your file stack-outputs.tab.
+
+3. Share this spreadsheet as required so developers can use the ECS Configuration for their task.
 
 ### Step 12 - Clean Up
 
