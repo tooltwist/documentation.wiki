@@ -159,33 +159,14 @@ The following are example commands used to initialise the database and search en
     
     [ec2-user@ip-172-31-1-118 ~]$ sudo su  
     [root@ip-172-31-1-118 ec2-user]# cd /Scripts/crowdhound/  
-    [root@ip-172-31-1-118 crowdhound]# bash db-init  
+    [root@ip-172-31-1-118 crowdhound]# bash db-init
+    CMD=docker run -i --rm mysql mysql -h ttcf-xxx-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com -u root -pM0use123  
     ...  
       
     [root@ip-172-31-1-118 crowdhound]# bash db-load  
+    CMD=docker run -i --rm mysql mysql -h ttcf-xxx-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com -u < Dump20161102.sql
     ...  
-      
-    [root@ip-172-31-1-118 crowdhound]# docker ps  
-    CONTAINER ID        IMAGE                                        COMMAND                  ...
-    c5b97e6565ed        solr                                         "docker-entrypoint.sh"   ...  
-    ...  
-      
-    [root@ip-172-31-1-118 crowdhound]# bash solr-init c5b97e6565ed  
-    Creating core for Curia...  
-    $ docker exec c5b97e6565ed /bin/bash -c "cd /opt/solr; bin/solr create -c crowdhound"  
-      
-    Copying configuration to new core instance directory:  
-    /opt/solr/server/solr/crowdhound  
-      
-    Creating new core 'crowdhound' using command:  
-    http://localhost:8983/solr/admin/cores?action=CREATE&name=crowdhound&instanceDir=crowdhound  
-      
-    {  
-      "responseHeader":{  
-        "status":0,  
-        "QTime":1560},  
-      "core":"crowdhound"}  
-
+    
 
 
 ### Step 6 - CloudSearch
