@@ -149,6 +149,8 @@ This directory can contain various useful scripts, for example for
 
 The exact scripts required will depend upon your application - you will need to create and update them to suit your needs. Each time you make changes, sync them to the S3 bucket and wait a few minutes for them to propagate through to the EC2 instance(s).
 
+Bear in mind that the EC2 instance is unlikely to have client software installed to communicate with the database or REDIS. The easiest approach is to use a temporary docker container to configure and load these back ends - the official _mysql_ and _redis_ images from Docker hub work just fine. See the default scripts for an example.
+
 The following are example commands used to initialise the database and search engine.
 
     $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4  
