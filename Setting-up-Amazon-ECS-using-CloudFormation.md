@@ -35,18 +35,19 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
 1. Save the Outputs copied in the previous section into a file named 'stack-output.tab'.   
 
         $ cat >> stack-output.tab
-        ClusterURL	https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters/xxx/containerInstances	ECS Cluster URL
-        S3Bucket	ttcf-xxx-configs	S3 bucket
-        Cluster	xxx	ECS Cluster
-        S3BucketURL	https://console.aws.amazon.com/s3/home?region=ap-southeast-1#&bucket=ttcf-xxx-configs	S3 bucket URL
+        PAGES		1.0.
+        S3Bucket	ttcf-xytz-configs	2.3 - S3 bucket
+        ...
         (press <Ctrl-D> to finish)
 
 
 1. Go to https://drive.google.com/drive/u/0/folders/0ByzEB7u5S7PbNVBjODh6MkFMdDg?ths=true and create a new Google Sheet with the name _Cluster \<your-cluster-name\>_.
 
-Select File->Import and upload stack-outputs.tab with the "Replace current sheet" option, and "Convert text to numbers and dates" set to No.
+  Select File->Import and upload stack-outputs.tab with the "Replace current sheet" option, and "Convert text to numbers and dates" set to No.  
 
-Share this spreadsheet as required so developers can use the ECS Configuration for their task.
+  Sort the spreadsheet by column C.  
+
+  Share this spreadsheet as required so developers can use the ECS Configuration for their task.  
 
 
 ## Step 3 - Add an EC2 instance to the Cluster
