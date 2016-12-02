@@ -178,6 +178,7 @@ After creating the Cloudsearch cluster, manually update the task tab on your spr
 
 1. Follow the numbered scripts to set the configuration and upload the files to the S3 bucket and ECS. Check the values in SETENV carefully, setting them from your spreadsheet.
 
+1. The config and script changes take a few minutes to propagate through to the EC2 instance(s). The `viewConfigs` command from your spreadsheet can be used to check.
 
 ## Step 8 - Initialize the database, etc
 Database initialisation is performed from the EC2 instance, using scripts you edit in the cluster/task config directory (ie. in /Development/Cluster/_clustername_/_taskname_).
