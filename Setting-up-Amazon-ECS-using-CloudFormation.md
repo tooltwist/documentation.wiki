@@ -87,7 +87,9 @@ Important: Try to keep the cluster name short - three or four characters is good
 ***IMPORTANT***  
 The ability to log directly into the server is only a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
 
-- Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
+- Only ever have one IP address whitelisted.
+
+- If an IP address is already whitelisted, overwrite it.  
 
 - ___Remove this entry when you are finished, within the same day.___
 
