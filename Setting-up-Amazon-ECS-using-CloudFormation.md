@@ -57,8 +57,8 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
 
   `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-3-add-instance-to-cluster`
 
-        Stack name: \>clustername\>-instance-1.
-        EcsSecurityGroup: \<clustername\>-ecsSecurityGroup
+        Stack name: <clustername>-instance-1.
+        EcsSecurityGroup: <clustername>-ecsSecurityGroup
         InstanceType: usually t2.medium or larger
         KeyName: choose an SSH key pair you have on your local machine (e.g. phil-singapore).
 
@@ -67,11 +67,9 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
         $ cat >> stack-outputs-instance-1.tab 
         
         INSTANCE
-        ecsSecurityGroupUrl	https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-        1#SecurityGroups:search=xxx-1-ecsSecurityGroup-15CCB1YYQQ43C;sort=groupId	Instance Security Group URL
-        ecsSecurityGroup	xxx-1-ecsSecurityGroup-15CCB1YYQQ43C	Instance Security Group
-        instance	i-2d46aeac	EC2 Instance
-        ipaddr	52.221.224.173	Instance IP Address
-        instanceUrl	https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#Instances:search=i-2d46aeac;sort=instanceId	Instance Security Group URL
+        healthCheck2	http://52.221.251.14:PORT/api/healthcheck	Healthcheck example 2
+        temporaryLogin	ssh -i ~/.ssh/phil-singapore.pem ec2-user@...
+        ...
         (press <Ctrl-D> to finish)
 
   Load this file into the previous Google sheet, on a new tab named _Instance 1_.
