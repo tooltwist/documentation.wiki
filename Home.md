@@ -27,7 +27,7 @@
 
 [[Docker-related Topics]]
 
-[[Setting up Amazon ECS]]  NEW!!!
+[[Setting up Amazon ECS using CloudFormation]]  - December 2nd 2016
 
 [[Setting up Amazon ECS (Old Version)]]
 
