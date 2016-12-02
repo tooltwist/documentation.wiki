@@ -179,7 +179,51 @@ The best way to define the fields to be indexed is to create a small JSON file c
 Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
 
 
-### Step 9 - Start the application _as a task_
+### Step 9 - Starting the application
+
+The first time, it is probably best to start the application progressively, as there are a lot of moving parts. If you try to start everything straight away you will probably get a load balancer health check that fails, with little information about what is actually wrong. Using a series of health checks, you can check that each piece is working correctly before you add more complexity to the picture.
+
+![ecs-healthchecks](https://cloud.githubusercontent.com/assets/848697/20820852/64520520-b879-11e6-9760-731584103b13.png)
+
+Initially start the application as an ECS Task using the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), and run health checks hc1 and hc2. Once these pass, shut down the task and start the application as an ECS service.
+
+#### hc1 - health check from within the EC2 instance  
+This checks that the application is working correctly within it's Docker container. Here's the typical steps:
+
+    $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
+    $ sudo su
+    # cd /Scripts/crowdhound
+    # bash hc1
+
+If the output contains an error, go to the Cloudwatch application logs and solve the problem before proceeding.
+
+#### hc2 - healthcheck from outside (optional)  
+This check can be run from your local machine's command line, or from your browser. First however, you will need to modify the ecsSecurityGroup for your cluster to allow access from the outside, to your docker container's port.
+
+![2016-12-02_10-37-18](https://cloud.githubusercontent.com/assets/848697/20821391/0c3a8a0c-b87d-11e6-98a6-e0a8630dd723.png)
+
+You should then be able to access the healthcheck from your browser using the internal Docker port number and the EC2 instance's IP address, with a URL similar to `http://1.2.3.4:12345/api/healthcheck`. You can similarly call it from the command line:
+
+    $ curl -v http://1.2.3.4:12345/api/healthcheck
+
+
+***Important: remove the open port from the security group as soon as you are finished.***
+
+#### hc3 - the ALB's healthcheck  
+This is the healthcheck performed by the Application Load Balancer. Go to the _Target Group_ page for your cluster/task and check the status.
+
+![2016-12-02_10-47-35](https://cloud.githubusercontent.com/assets/848697/20821376/f4d54712-b87c-11e6-8852-c159134fa963.png)
+
+If the `hc1` health check passed but the target group cannot call the same health check, then either it is checking the wrong endpoint (check the _Healthcheck_ tab), or else the security groups configuration is preventing the ALB from communicating with the EC2 instance. Check the configuration of the ecsSecurityGroup for your cluster allows access from the albSecurityGroup for the cluster/task. For example:
+
+![2016-12-02_10-37-37](https://cloud.githubusercontent.com/assets/848697/20821392/0ef7a4be-b87d-11e6-8364-a47ec81f673d.png)
+
+#### hc4 - external application healthcheck  
+This involves running the healthcheck through the standard application endpoint, through the load balancer, on it's normal port (i.e. 80 or 443). For example, `ttcf-xxx-alb-crowdhound-1063185692.ap-southeast-1.elb.amazonaws.com/api/healthcheck`. If this healthcheck passes, then you application is available to the outside world.
+
+
+
+
 
 1. On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
 
