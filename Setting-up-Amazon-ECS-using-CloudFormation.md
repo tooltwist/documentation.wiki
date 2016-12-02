@@ -23,7 +23,8 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
         $ cd /Development/Cluster/<clustername>
         $ curl -# https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/skeleton-cluster.tar.gz | tar xvz
 
-2. Edit SETENV and set the parameters carefully. ***Make sure you update the S3 bucket's name.***
+2. Edit SETENV and set the parameters carefully. ***Make sure you update the S3 bucket's name***. You can get the DOCKER_AUTH and DOCKER_EMAIL values by using `docker login` to set your local credentials, then run `cat ~/.docker/config.json`. More details can be [found here](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/private-auth.html), but don't use the format with username and password in the file.
+
 
 3. Load the ecs.config file into the S3 bucket:
 
