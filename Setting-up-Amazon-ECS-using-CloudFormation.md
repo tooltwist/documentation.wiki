@@ -23,6 +23,15 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
         $ cd /Development/Cluster/<clustername>
         $ curl -# https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/skeleton-cluster.tar.gz | tar xvz
 
+2. Edit SETENV and set the parameters carefully. ***Make sure you update the S3 bucket's name.***
+
+3. Load the ecs.config file into the S3 bucket:
+
+        ./sync-ecs.config
+
+  Sometimes this gives a long error message "An unexpected error has occurred.... etc". This is usually a network related error and resolves if you try a few times.
+
+
 1. Save the Outputs copied in the previous section into a file named 'stack-output.tab'.   
 
         $ cat >> stack-output.tab
@@ -32,13 +41,12 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
         S3BucketURL	https://console.aws.amazon.com/s3/home?region=ap-southeast-1#&bucket=ttcf-xxx-configs	S3 bucket URL
         (press <Ctrl-D> to finish)
 
-2. Edit SETENV and set the parameters carefully. ***Make sure you update the S3 bucket's name.***
 
-3. Load the ecs.config file into the S3 bucket:
+1. Go to https://drive.google.com/drive/u/0/folders/0ByzEB7u5S7PbNVBjODh6MkFMdDg?ths=true and create a new Google Sheet with the name _Cluster \<your-cluster-name\>_.
 
-        ./sync-ecs.config
+Select File->Import and upload stack-outputs.tab with the "Replace current sheet" option, and "Convert text to numbers and dates" set to No.
 
-  Sometimes this gives a long error message "An unexpected error has occurred.... etc". This is usually a network related error and resolves if you try a few times.
+Share this spreadsheet as required so developers can use the ECS Configuration for their task.
 
 
 ## Step 3 - Add an EC2 instance to the Cluster
