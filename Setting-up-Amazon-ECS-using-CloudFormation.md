@@ -4,6 +4,7 @@ In the following instructions we set up an ECS environment using [Amazon Cloud F
 We'll create a cluster named _myCluster_ and a task named _myTask_. As you follow these instructions, replace these names with a real cluster name and the project name used in the configs repo.
 
 ## Step 1 - Create the ECS Cluster and it's S3 Bucket
+Important: Try to keep the cluster name short - three or four characters is good.  
 
 1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template  
 
@@ -111,11 +112,12 @@ To add temporary access:
         /Volumes/:
         total 0
 
-## Step 5 - Add a task to the ECS cluster
+## Step 5 - Add a task to the ECS cluster  
+Important: the length of the cluster name and the task name should not be more than 5 charaters.
 
 1. Run CloudFormation script  
 
-`https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-5-add-task-to-cluster`  
+  `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-5-add-task-to-cluster`  
 
         Stack name: clustername-<taskname>  
         dbAccessLocation: ignore this  
@@ -139,7 +141,7 @@ To add temporary access:
         cachePort	6379	Cache host
         (press <Ctrl-D> to finish)
 
-Add a new tab to your Google sheet and load these details.
+  Add a new tab to your Google sheet and load these details.
 
 
 ## Step 6 - Load the task definitions and configs
