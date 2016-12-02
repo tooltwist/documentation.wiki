@@ -25,13 +25,13 @@
 
 ## DevOps
 
-NEW!  [[Docker-related Topics]]  
+[[Docker-related Topics]]
 
-NEW!  [[Amazon ECS Topics]]  
+[[Setting up Amazon ECS]]  NEW!!!
 
 [[Setting up Amazon ECS (Old Version)]]
 
-NEW!  [[Multi-Tenanting and Reverse Proxies]]  
+[[Multi-Tenanting and Reverse Proxies]]
 
 [[Infrastructure |Infrastructure]], [[Infrastructure tests]].  
 
