@@ -3,7 +3,7 @@ In the following instructions we set up an ECS environment using [Amazon Cloud F
 
 We'll create a cluster named _myCluster_ and a task named _myTask_. As you follow these instructions, replace these names with a real cluster name and the project name used in the configs repo.
 
-### Step 1 - Create the ECS Cluster and it's S3 Bucket
+## Step 1 - Create the ECS Cluster and it's S3 Bucket
 
 1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template  
 
@@ -15,7 +15,7 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
 
 1. Copy the text from the _Outputs_ tab, which you will save in the next step. 
 
-### Step 2 - Add an initial cluster config to the S3 Bucket
+## Step 2 - Add an initial cluster config to the S3 Bucket
 
 1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need the top directory, but not the task directories within it.
 
@@ -38,7 +38,7 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
   Sometimes this gives a long error message "An unexpected error has occurred.... etc". This is usually a network related error and resolves if you try a few times.
 
 
-### Step 3 - Add an EC2 instance to the Cluster
+## Step 3 - Add an EC2 instance to the Cluster
 
 1. Run CloudFormation script  
 
@@ -62,7 +62,7 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
         (press <Ctrl-D> to finish)
 
 
-### Step 4 - Temporary login to the instance
+## Step 4 - Temporary login to the instance
 
 ***IMPORTANT***
 The ability to log directly into the server is only a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
@@ -101,7 +101,7 @@ To add temporary access:
         CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
         b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
 
-### Step 5 - Add a task to the ECS cluster
+## Step 5 - Add a task to the ECS cluster
 
 1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-5-add-task-to-cluster`.  
 
@@ -128,7 +128,7 @@ To add temporary access:
 
 
 
-### Step 7 - Load the task definitions and configs
+## Step 6 - Load the task definitions and configs
 
 1. For each application, on your local machine prepare /Development/Cluster/_clustername_/_taskname_:
 
@@ -138,7 +138,7 @@ To add temporary access:
   These can be done by running the numbered scripts.
 
 
-### Step 8 - Initialize the database, etc
+## Step 7 - Initialize the database, etc
 Database initialisation is performed from the EC2 instance, using scripts you edit in the cluster/task config directory (ie. in /Development/Cluster/_clustername_/_taskname_).
 
 This directory can contain various useful scripts, for example for
@@ -171,7 +171,7 @@ The following are example commands used to initialise the database and search en
     
 
 
-### Step 6 - CloudSearch
+## Step 8 - CloudSearch
 If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be killed and restarted, fail again, restart again, etc.
 
 Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_clustername_-_taskname_. Creating the domain takes a while.
@@ -181,7 +181,7 @@ The best way to define the fields to be indexed is to create a small JSON file c
 Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
 
 
-### Step 9 - Starting the application
+## Step 9 - Starting the application
 
 The first time, it is probably best to start the application progressively, as there are a lot of moving parts. If you try to start everything straight away you will probably get a load balancer health check that fails, with little information about what is actually wrong. Using a series of health checks, you can check that each piece is working correctly before you add more complexity to the picture.
 
@@ -189,7 +189,7 @@ The first time, it is probably best to start the application progressively, as t
 
 Initially start the application as an ECS Task using the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters), and run health checks hc1 and hc2. Once these pass, shut down the task and start the application as an ECS service.
 
-#### hc1 - health check from within the EC2 instance  
+### hc1 - health check from within the EC2 instance  
 This checks that the application is working correctly within it's Docker container. Here's the typical steps:
 
     $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
@@ -199,7 +199,7 @@ This checks that the application is working correctly within it's Docker contain
 
 If the output contains an error, go to the Cloudwatch application logs and solve the problem before proceeding.
 
-#### hc2 - healthcheck from outside (optional)  
+### hc2 - healthcheck from outside (optional)  
 This check can be run from your local machine's command line, or from your browser. First however, you will need to modify the ecsSecurityGroup for your cluster to allow access from the outside, to your docker container's port.
 
 ![2016-12-02_10-37-18](https://cloud.githubusercontent.com/assets/848697/20821391/0c3a8a0c-b87d-11e6-98a6-e0a8630dd723.png)
@@ -211,7 +211,7 @@ You should then be able to access the healthcheck from your browser using the in
 
 ***Important***: _remove the open port from the security group as soon as you are finished._
 
-#### hc3 - the load balancer healthcheck
+### hc3 - the load balancer healthcheck
 This is the healthcheck performed by the Application Load Balancer. For this health check and `hc4` the application must be running as a service.
 
 Go to the _Target Group_ page for your cluster/task and check the status.
@@ -222,11 +222,11 @@ If the `hc1` health check passed but the target group cannot call the same healt
 
 ![2016-12-02_10-37-37](https://cloud.githubusercontent.com/assets/848697/20821392/0ef7a4be-b87d-11e6-8364-a47ec81f673d.png)
 
-#### hc4 - external application healthcheck  
+### hc4 - external application healthcheck  
 This involves running the healthcheck through the standard application endpoint, through the load balancer, on it's normal port (i.e. 80 or 443). For example, `ttcf-xxx-alb-crowdhound-1063185692.ap-southeast-1.elb.amazonaws.com/api/healthcheck`. If this healthcheck passes, then you application is available to the outside world.
 
 
-### Step 10 - Save the config information
+## Step 10 - Save the config information
 
 1. Got to https://drive.google.com/drive/u/0/folders/0ByzEB7u5S7PbNVBjODh6MkFMdDg?ths=true and copy the `Cluster xxx` spreadsheet to a file matching your cluster's name and open the spreadsheet.
 
@@ -234,10 +234,12 @@ This involves running the healthcheck through the standard application endpoint,
 
 3. Share this spreadsheet as required so developers can use the ECS Configuration for their task.
 
-### Step 11 - Clean Up
+## Step 11 - Clean Up
 
-*** Super Important ***  
-Remove all inbound rules from the ECS Security Group that allow access from the outside.
+*** This is Super Important ***  
+1. Remove all inbound rules from the ECS Security Group that allow access from the outside.
+
+2. Check that the database does not have unrestricted access.
 
 
 ## Gotchas
@@ -254,6 +256,6 @@ Remove all inbound rules from the ECS Security Group that allow access from the 
 
 
 
-### Other Notes
+## Other Notes
 [[Amazon CLI for ECS Notes]]  
 [[Centralising logs with Cloudwatch]]  
