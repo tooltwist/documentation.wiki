@@ -113,19 +113,22 @@ To add temporary access:
 
 ## Step 5 - Add a task to the ECS cluster
 
-1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-5-add-task-to-cluster`.  
+1. Run CloudFormation script  
 
-        Stack name: clustername-5  
+`https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-5-add-task-to-cluster`  
+
+        Stack name: clustername-<taskname>  
         dbAccessLocation: ignore this  
-        ecsSecurityGroup: clustername-1-ecsSecurityGroup-xxxx  
+        ecsSecurityGroup: <clustername>-ecsSecurityGroup-xxxx  
         NeedCache, NeedDB: up to you...  
         TaskName: the name of the project, as stored in configs.tooltwist.com (eg. drinkcircle)  
+        Subnets and Vpc: I use the entries with an IP address 172.*
 
 1. This will create the database and REDIS cache as required. It will also create the Application Load Balancer (ALB) and log files from the tasks's Docker containers will be forwarded to [CloudWatch](https://ap-southeast-1.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-1#logs:).
 
 1. Append the outputs section for this stack to `stack-outputs.tab`, but type in a newline and "TASK" by hand to separate the sections.
 
-        $ cat >> stack-outputs.tab 
+        $ cat >> stack-outputs-<taskname>.tab 
         
         TASK
         dbPort	3306	Database host
@@ -136,6 +139,7 @@ To add temporary access:
         cachePort	6379	Cache host
         (press <Ctrl-D> to finish)
 
+Add a new tab to your Google sheet and load these details.
 
 
 ## Step 6 - Load the task definitions and configs
