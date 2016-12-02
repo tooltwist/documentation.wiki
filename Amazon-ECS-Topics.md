@@ -207,10 +207,12 @@ You should then be able to access the healthcheck from your browser using the in
     $ curl -v http://1.2.3.4:12345/api/healthcheck
 
 
-***Important: remove the open port from the security group as soon as you are finished.***
+***Important***: _remove the open port from the security group as soon as you are finished._
 
-#### hc3 - the ALB's healthcheck  
-This is the healthcheck performed by the Application Load Balancer. Go to the _Target Group_ page for your cluster/task and check the status.
+#### hc3 - the load balancer healthcheck
+This is the healthcheck performed by the Application Load Balancer. For this health check and `hc4` the application must be running as a service.
+
+Go to the _Target Group_ page for your cluster/task and check the status.
 
 ![2016-12-02_10-47-35](https://cloud.githubusercontent.com/assets/848697/20821376/f4d54712-b87c-11e6-8852-c159134fa963.png)
 
@@ -222,32 +224,7 @@ If the `hc1` health check passed but the target group cannot call the same healt
 This involves running the healthcheck through the standard application endpoint, through the load balancer, on it's normal port (i.e. 80 or 443). For example, `ttcf-xxx-alb-crowdhound-1063185692.ap-southeast-1.elb.amazonaws.com/api/healthcheck`. If this healthcheck passes, then you application is available to the outside world.
 
 
-
-
-
-1. On the [ECS Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) select your cluster. On the `Tasks` tab press _Run New Task_ and select the previously uploaded task and run it with one instance.
-
-2. (optional) Go to the security group for the instance and whitelist your IP address to the port used by the application on the instance (the host port used in the Docker mapping, such as 62322 for crowdhound). You should then be able to access the application from your browser, using the instance's IP address and that port.
-
-  For example: http://54.251.181.13:62322/api/healthcheck
-
-The exact url will depend upon your application.
-
-
-### Step 10 - Add the Application Load Balancer (ALB)
-
-1. Run CloudFormation script `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-10-add-alb-for-task`.  
-
-2. Go to the [Security Group page](https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#SecurityGroups:sort=groupId) and enter the cluster id in the search field. You should then see three security groups, for database, ECS and the load balancer. Take the ID from the database security group (e.g. a7-4-ALBSecurityGroup-VCPFF9Q43AE2) and add it as an input to the ECS group for ports 0-65000.
-
-
-### Step 11 - Start the application _as a service_
-
-1. Stop the previous task
-
-2. Start the task as a service
-
-### Step 11 - Save the config information
+### Step 10 - Save the config information
 
 1. Got to https://drive.google.com/drive/u/0/folders/0ByzEB7u5S7PbNVBjODh6MkFMdDg?ths=true and copy the `Cluster xxx` spreadsheet to a file matching your cluster's name and open the spreadsheet.
 
@@ -255,7 +232,7 @@ The exact url will depend upon your application.
 
 3. Share this spreadsheet as required so developers can use the ECS Configuration for their task.
 
-### Step 12 - Clean Up
+### Step 11 - Clean Up
 
 *** Super Important ***  
 Remove all inbound rules from the ECS Security Group that allow access from the outside.
