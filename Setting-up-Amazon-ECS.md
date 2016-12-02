@@ -1,5 +1,7 @@
 # Setting up with Amazon Cloud Formation
-In the following instructions, we'll create a cluster named _myCluster_ and a task named _myTask_. As you follow these instructions, replace these names with a real cluster name and the project name used in the configs repo.
+In the following instructions we set up an ECS environment using [Amazon Cloud Formation](https://aws.amazon.com/cloudformation/). This tool uses scripts to create servers, security groups, databases, load balancers, etc in a fast and repeatable way.
+
+We'll create a cluster named _myCluster_ and a task named _myTask_. As you follow these instructions, replace these names with a real cluster name and the project name used in the configs repo.
 
 ### Step 1 - Create the ECS Cluster and it's S3 Bucket
 
