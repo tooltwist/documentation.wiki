@@ -55,16 +55,16 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
 
 1. Run CloudFormation script  
 
-  `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-3-add-instance-to-cluster`.
+  `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-3-add-instance-to-cluster`
 
-        Stack name: clustername-3.
-        EcsSecurityGroup: clustername-2-ecsSecurityGroup
+        Stack name: \>clustername\>-instance-1.
+        EcsSecurityGroup: \<clustername\>-ecsSecurityGroup
         InstanceType: usually t2.medium or larger
         KeyName: choose an SSH key pair you have on your local machine (e.g. phil-singapore).
 
-2. Append the outputs section to `stack-outputs.tab`, but type in a newline and "INSTANCE" by hand to separate the sections.
+2. Save the outputs for this stack to `stack-outputs-instance-1.tab`.
 
-        $ cat >> stack-outputs.tab 
+        $ cat >> stack-outputs-instance-1.tab 
         
         INSTANCE
         ecsSecurityGroupUrl	https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-        1#SecurityGroups:search=xxx-1-ecsSecurityGroup-15CCB1YYQQ43C;sort=groupId	Instance Security Group URL
@@ -74,6 +74,7 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
         instanceUrl	https://ap-southeast-1.console.aws.amazon.com/ec2/v2/home?region=ap-southeast-1#Instances:search=i-2d46aeac;sort=instanceId	Instance Security Group URL
         (press <Ctrl-D> to finish)
 
+  Load this file into the previous Google sheet, on a new tab named _Instance 1_.
 
 ## Step 4 - Temporary login to the instance
 
