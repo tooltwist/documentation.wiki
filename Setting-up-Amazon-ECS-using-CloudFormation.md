@@ -76,27 +76,31 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
 
 ## Step 4 - Temporary login to the instance
 
-***IMPORTANT***
+***IMPORTANT***  
 The ability to log directly into the server is only a temporary measure, while you confirm the set up. Despite the security provided by RSA encryption and authentication, we must consider SSH to be a weak point for hackers. Please follow the following rules, under punishment of death!
 
-  a) Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
+- Only ever have one IP address whitelisted. If one is already there, you should overwrite it.  
 
-  b) ___Remove this entry when you are finished, within the same day.___
+- ___Remove this entry when you are finished, within the same day.___
 
 
 To add temporary access:
 
-1. Click on the _ecsSecurityGroupUrl_ link in the outputs of the previous step.
+1. Click on the `ecsSecurityGroupPage` link in your spreadsheet.
 
 1. On the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP".
 
-1. You should now be able to log into the EC2 instance from your command line, with a command like this:
+1. You should now be able to log into the EC2 instance from your command line, using the `temporaryLogin` command.
 
-        ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4
+1. Check that Docker and the ECS agent are running using the `dockerPs` command in the spreadsheet:
 
-1. Verify that the S3 bucket has been mounted correctly:
+        $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4 docker ps
+        CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
+        b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
 
-        $ ls -l /CONFIGS_S3_BUCKET/ /Scripts/ /Volumes/
+1. Verify that the S3 bucket has been mounted correctly by using the `viewConfigs` command:
+
+        $ ssh -i ~/.ssh/phil-singapore.pem ec2-user@1.2.3.4 ls -l /CONFIGS_S3_BUCKET /Scripts /Volumes
         /CONFIGS_S3_BUCKET:
         total 1
         ---------- 1 root root 182 Nov  4 03:33 ecs.config
@@ -106,12 +110,6 @@ To add temporary access:
         
         /Volumes/:
         total 0
-
-1. Check that Docker and the ECS agent are running:
-
-        $ docker ps
-        CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS               NAMES
-        b733865597db        amazon/amazon-ecs-agent:latest   "/agent"            22 minutes ago      Up 22 minutes                           ecs-agent
 
 ## Step 5 - Add a task to the ECS cluster
 
