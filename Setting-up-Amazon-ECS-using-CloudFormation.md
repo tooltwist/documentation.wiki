@@ -256,6 +256,4 @@ Remove all inbound rules from the ECS Security Group that allow access from the 
 
 ### Other Notes
 [[Amazon CLI for ECS Notes]]  
-[[Extra Account setup steps]]  
-[[ECS setup with Cloudformation]]  
 [[Centralising logs with Cloudwatch]]  
