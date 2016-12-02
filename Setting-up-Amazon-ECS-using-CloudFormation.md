@@ -9,20 +9,23 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
 
   `https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/ttcf-1-create-cluster`
 
-  For the stack name, use *myCluster-1*. Skip over the 2nd page (Options).
+  For the stack name, use the name of your cluster. Skip over the 2nd page (Options).
 
 1. Once the stack has been created, you can use the links on the _Outputs_ section to check that the cluster and S3 bucket have been created.
 
 1. Copy the text from the _Outputs_ tab, which you will save in the next step. 
 
-## Step 2 - Add an initial cluster config to the S3 Bucket
+## Step 2 - Add a config for the cluster to the S3 Bucket
 
-1. Create `/Development/Cluster/myCluster`, copying from another cluster. At this stage you need the top directory, but not the task directories within it.
+1. Create _/Development/Cluster/_***clustername*** using a skeleton config.
 
-1. Save the Outputs copied in the previous section into a file named 'stack-outputs.tab'.   
+        $ mkdir -p /Development/Cluster/<clustername>
+        $ cd /Development/Cluster/<clustername>
+        $ curl https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/skeleton-cluster.tar.gz | tar zvz
 
+1. Save the Outputs copied in the previous section into a file named 'stack-output.tab'.   
 
-        $ cat >> stack-outputs.tab
+        $ cat >> stack-output.tab
         ClusterURL	https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters/xxx/containerInstances	ECS Cluster URL
         S3Bucket	ttcf-xxx-configs	S3 bucket
         Cluster	xxx	ECS Cluster
