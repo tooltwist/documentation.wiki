@@ -21,7 +21,7 @@ We'll create a cluster named _myCluster_ and a task named _myTask_. As you follo
 
         $ mkdir -p /Development/Cluster/<clustername>
         $ cd /Development/Cluster/<clustername>
-        $ curl https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/skeleton-cluster.tar.gz | tar zvz
+        $ curl -# https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/skeleton-cluster.tar.gz | tar xvz
 
 1. Save the Outputs copied in the previous section into a file named 'stack-output.tab'.   
 
