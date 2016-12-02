@@ -248,21 +248,7 @@ Remove all inbound rules from the ECS Security Group that allow access from the 
 
   In general, the solution must be to use containers that do not need to be loaded after restart, as Amazon may restart a container or service at any time.
 
-2. When debugging, work from the inside out:  
-
-  - On the EC2 instance, run
-
-        **/Script/_clustername_/healthcheck**
-
-  - In the ECS Security Group, open the port for the Docker container from your IP address, and call the container directly from your browser, using the IP address of the instance. For example:
-
-        http://1.2.3.4:32322/api/healthcare
-
-  - Test the app through the load balancer, using the domain name of the ALB, and port 80. For example:
-
-        http://ttcf-a5-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com/api/healthcare
-
-  The first two steps can be performed with the task running as a task. The last requires a service.
+2. When debugging, work from the inside out, using the healthcheck step described above.
 
 
 
