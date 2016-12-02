@@ -166,7 +166,20 @@ Important: the length of the cluster name and the task name should not be more t
 
 1. Follow the numbered scripts to set the configuration and upload the files to the S3 bucket and ECS. Check the values in SETENV carefully, setting them from your spreadsheet. The SOLR_HOST and SOLR_PORT values can be ignored for now.
 
-## Step 7 - Initialize the database, etc
+
+## Step 7 - CloudSearch
+If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be killed and restarted, fail again, restart again, etc.
+
+Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_clustername_-_taskname_. Creating the domain takes a while.
+
+The best way to define the fields to be indexed is to create a small JSON file containing an example document record.
+
+Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
+
+After creating the Cloudsearch cluster, manually update the task tab on your spreadsheet with the search and doc endpoints.
+
+
+## Step 8 - Initialize the database, etc
 Database initialisation is performed from the EC2 instance, using scripts you edit in the cluster/task config directory (ie. in /Development/Cluster/_clustername_/_taskname_).
 
 This directory can contain various useful scripts, for example for
@@ -197,16 +210,6 @@ The following are example commands used to initialise the database and search en
     CMD=docker run -i --rm mysql mysql -h ttcf-xxx-crowdhound.clcuugpfmr3s.ap-southeast-1.rds.amazonaws.com -u < Dump20161102.sql
     ...  
     
-
-
-## Step 8 - CloudSearch
-If your application uses SOLR for searching, you will need to use [CloudSearch](https://aws.amazon.com/cloudsearch/) in the ECS environment. Using a Docker container for SOLR won't work, because when the application starts the SOLR core will not be initialised, the healthcheck will fail, and the container will be killed and restarted, fail again, restart again, etc.
-
-Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_clustername_-_taskname_. Creating the domain takes a while.
-
-The best way to define the fields to be indexed is to create a small JSON file containing an example document record.
-
-Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
 
 
 ## Step 9 - Starting the application
