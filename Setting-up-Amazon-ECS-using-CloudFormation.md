@@ -261,6 +261,7 @@ This involves running the healthcheck through the standard application endpoint,
 ## Step 10 - Clean Up
 
 *** This is Super Important ***  
+
 1. Remove all inbound rules from the ECS Security Group that allow access from the outside.
 
 2. Check that the database does not have unrestricted access.
