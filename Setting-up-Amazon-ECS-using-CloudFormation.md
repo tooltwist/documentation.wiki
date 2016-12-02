@@ -3,6 +3,13 @@ In the following instructions we set up an ECS environment using [Amazon Cloud F
 
 We'll create a cluster named _myCluster_ and a task named _myTask_. As you follow these instructions, replace these names with a real cluster name and the project name used in the configs repo.
 
+There are three main phases in these instructions:
+
+- In steps 1 to 4 we create a cluster and provision it with one or more EC2 instances.  
+- In steps 5 to 9 we add a task (application) to the cluster. These steps can be repeated to ad multiple tasks to the cluster.  
+- Step 10 is _very_ important, as this is where we close of security risks to the cluster.  
+
+
 ## Step 1 - Create the ECS Cluster and it's S3 Bucket
 Important: Try to keep the cluster name short - three or four characters is good.  
 
@@ -146,13 +153,18 @@ Important: the length of the cluster name and the task name should not be more t
 
 ## Step 6 - Load the task definitions and configs
 
-1. For each application, on your local machine prepare /Development/Cluster/_clustername_/_taskname_:
+1. Create a directory to contain the task's definition, config files and scripts. The config files will be loaded up to the S3 bucket, from where they will be installed onto the EC2 instance(s) into /Volumes so they can be accessed by your application's Docker containers. The scripts will similarly get installed to /Scripts on the EC2 instance(s). The task definition will be uploaded to ECS, allowing your application to be run as an ECS task or an ECS service.
 
-    i) sync the Scripts and Volumes to the S3 bucket.  
-    ii) register the task with ECS.
+  We create the initial directory from a skeleton:
 
-  These can be done by running the numbered scripts.
+        $ mkdir -p /Development/Cluster/<custername>/<taskname>
+        $ cd /Development/Cluster/<custername>/<taskname>
+        $ curl -# https://s3-ap-southeast-1.amazonaws.com/ttcf-templates/skeleton-task-crowdhound.tar.gz | tar xvz
 
+  (I'll add a skeleton for ToolTwist applications soon)
+
+
+1. Follow the numbered scripts to set the configuration and upload the files to the S3 bucket and ECS. Check the values in SETENV carefully, setting them from your spreadsheet. The SOLR_HOST and SOLR_PORT values can be ignored for now.
 
 ## Step 7 - Initialize the database, etc
 Database initialisation is performed from the EC2 instance, using scripts you edit in the cluster/task config directory (ie. in /Development/Cluster/_clustername_/_taskname_).
@@ -242,15 +254,7 @@ If the `hc1` health check passed but the target group cannot call the same healt
 This involves running the healthcheck through the standard application endpoint, through the load balancer, on it's normal port (i.e. 80 or 443). For example, `ttcf-xxx-alb-crowdhound-1063185692.ap-southeast-1.elb.amazonaws.com/api/healthcheck`. If this healthcheck passes, then you application is available to the outside world.
 
 
-## Step 10 - Save the config information
-
-1. Got to https://drive.google.com/drive/u/0/folders/0ByzEB7u5S7PbNVBjODh6MkFMdDg?ths=true and copy the `Cluster xxx` spreadsheet to a file matching your cluster's name and open the spreadsheet.
-
-2. Select _File->Import_ and upload stack-outputs.tab with the "Replace current sheet" option.
-
-3. Share this spreadsheet as required so developers can use the ECS Configuration for their task.
-
-## Step 11 - Clean Up
+## Step 10 - Clean Up
 
 *** This is Super Important ***  
 1. Remove all inbound rules from the ECS Security Group that allow access from the outside.
