@@ -156,7 +156,7 @@ If your application uses SOLR for searching, you will need to use [CloudSearch](
 
 Cloudsearch provides a fully managed and backed-up service. CloudSearch can be set up manually from the [Cloudsearch Dashboard](https://ap-southeast-1.console.aws.amazon.com/cloudsearch/home?region=ap-southeast-1). Use the domain name ecs-_clustername_-_taskname_. Creating the domain takes a while.
 
-The best way to define the fields to be indexed is to create a small JSON file containing an example document record.
+The best way to define the fields to be indexed is to create a small JSON file containing an example document record. Copy `example-search-document.json` to a new file and modify it to represent the data of your application.
 
 Note that the source required to use Cloudsearch is similar to, but different, to the SOLR API. The _crowdhound_ project can provide an example of how documents can be loaded, updated and searched. For details of the API see [here](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/CloudSearchDomain.html#search-property).
 
