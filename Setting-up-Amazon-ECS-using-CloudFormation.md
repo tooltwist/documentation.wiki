@@ -279,6 +279,13 @@ This involves running the healthcheck through the standard application endpoint,
 
 2. When debugging, work from the inside out, using the healthcheck step described above.
 
+## Deleting a cluster
+A cluster and it's tasks are deleted by deleting the Cloudformation stacks in the reverse order they were created. Before doing this however, several manual steps are required.
+
+1. Stop any services running on the cluster.
+1. Go to the `ecsSecurityGroup` and remove any Inbound rule from an albSecurityGroup.  
+1. Empty the S3 bucket for the cluster.
+
 
 
 ## Other Notes
