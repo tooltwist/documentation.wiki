@@ -96,9 +96,7 @@ The ability to log directly into the server is only a temporary measure, while y
 
 To add temporary access:
 
-1. Click on the `ecsSecurityGroupPage` link in your spreadsheet.
-
-1. On the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP".
+1. Click on the `ecsSecurityGroupPage` link in your spreadsheet. On the _Inbound_ tab, press edit. Add a temporary rule for SSH with the source as "My IP".
 
 1. You should now be able to log into the EC2 instance from your command line, using the `temporaryLogin` command.
 
