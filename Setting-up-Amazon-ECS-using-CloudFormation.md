@@ -11,7 +11,7 @@ There are three main phases in these instructions:
 
 
 ## Step 1 - Create the ECS Cluster and it's S3 Bucket
-Important: Try to keep the cluster name short - three or four characters is good.  
+***Important: Keep the cluster name short - three or four characters is good.***  
 
 1. Go to the [Cloudformation page](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks?filter=active>) and create a new bucket using template  
 
