@@ -246,6 +246,12 @@ You should then be able to access the healthcheck from your browser using the in
 ### hc3 - the load balancer healthcheck
 This is the healthcheck performed by the Application Load Balancer. For this health check and `hc4` the application must be running as a service.
 
+1. Press _Add Service_ on the Services tab on the Cluster's dashboard page.
+1. As you start the service press the _Configure ELB_ button.
+1. Set _ELB Name_ to ttcf-_cluster_-alb-_taskname_.
+1. Select the container for your application (i.e. not REDIS), then press Save to start the service.
+1. Go to your ECS security group, and add an input rule with _Port Range_ as `0 - 65000` and _Source_ as the alb for your task. It's not obvious, but if you type the name of your task into the source it will provide a list of security groups.
+
 Go to the _Target Group_ page for your cluster/task and check the status.
 
 ![2016-12-02_10-47-35](https://cloud.githubusercontent.com/assets/848697/20821376/f4d54712-b87c-11e6-8852-c159134fa963.png)
