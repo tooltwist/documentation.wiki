@@ -1,3 +1,6 @@
+## 2017 Topics
+[[Configs, Projects, and Clusters]]
+
 ## 2016 Topics
 [[Configurations Repository]]  
 [[Standard Machine Setup]]  
