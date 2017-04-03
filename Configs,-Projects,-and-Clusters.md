@@ -1,5 +1,5 @@
 
-The following diagrams provide a high level description of the various config files we use at Twist Resources.
+The following diagrams provide a high level description of the various config files we use at Twist Resources. More details can be found at [[Configurations Repository]].
 
 # Development
 
