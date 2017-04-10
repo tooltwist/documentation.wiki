@@ -18,11 +18,11 @@ Before starting, you'll need these technologies installed on your machine:
 
 2. Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
 
-    localRepo=/Users/kelvin.santos/Development/gradle-repo
+    localRepo=/Development/gradle-repo
 
-    PROPERTY_LOCAL_REPOSITORY=file://Users/kelvin.santos/Development/gradle-repo
+    PROPERTY_LOCAL_REPOSITORY=file://Development/gradle-repo
 
-    PROPERTY_TOOLTWIST_REPOSITORY=file://Users/kelvin.santos/Development/tooltwist-repo
+    PROPERTY_TOOLTWIST_REPOSITORY=file://Development/tooltwist-repo
 
 #### Unzip ToolTwist
 
