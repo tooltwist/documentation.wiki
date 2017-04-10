@@ -14,7 +14,7 @@ Before starting, you'll need these technologies installed on your machine:
 1. Unzip the tooltwist repository files into a directory on your own machine, or on a shared drive for use by all developers.
 
     $ cd ~/Development
-    $ unzip tooltwist-repo-8.5.0.zip
+    $ unzip tooltwist-8.5.0.zip
 
 1. Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
 
