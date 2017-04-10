@@ -14,7 +14,7 @@ Before starting, you'll need these technologies installed on your machine:
 1. Unzip the tooltwist repository files into a directory on your own machine, or on a shared drive for use by all developers.
 
     $ cd ~/Development
-    $ unzip tooltwist-repo-8.3.1.zip
+    $ unzip tooltwist-repo-8.5.0.zip
 
 1. Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
 
@@ -26,7 +26,7 @@ Before starting, you'll need these technologies installed on your machine:
 #### Install Eclipse
 1. Install a standard J2EE version of Eclipse. While preparing this wiki page we used `eclipse-jee-kepler-SR1-macosx-cocoa-x86_64.tar` on OSX and installed it at `~/Tools/eclipse-kepler`.
 
-2. Start Eclipse, and create a new workspace, for example at `~/Development/Tooltwist-8.3.1`.
+2. Start Eclipse, and create a new workspace, for example at `~/Development/Tooltwist-8.5.0`.
 
 3. If you wish to use Github, instructions can be found [here](http://eclipse.github.com). You might need to use `Help->Eclipse Marketplace->Installed` update EGIT first.
 
@@ -43,7 +43,7 @@ Before starting, you'll need these technologies installed on your machine:
 
 #### Some Housekeeping
 
-    $ cd $HOME/Development/Tooltwist-8.3.1
+    $ cd $HOME/Development/Tooltwist-8.5.0
     $ mkdir site-conf/bin
     $ mkdir webdesign/config
     $ mkdir config_plugin
@@ -75,7 +75,7 @@ Before starting, you'll need these technologies installed on your machine:
 
 #### Create configuration files
 
-    $ export TOOLTWIST_HOME=$HOME/Development/Tooltwist-8.3.1/site-conf
+    $ export TOOLTWIST_HOME=$HOME/Development/Tooltwist-8.5.0/site-conf
     $ mkdir -p $TOOLTWIST_HOME/conf
 
 You then need to create these config files:
@@ -86,32 +86,32 @@ You then need to create these config files:
  [example logback.xml](https://github.com/tooltwist/documentation/wiki/Example-logback.xml-for-v8.3)  
 - $TOOLTWIST_HOME/conf/tooltwist.xml  
  [example tooltwist.xml](https://github.com/tooltwist/documentation/wiki/Example-tooltwist.xml-for-v8.3) - don't forget to change 'myproject' to the name of your project.  
-- $HOME/Development/Tooltwist-8.3.1/webdesign/config/wbd/wbd.conf  
+- $HOME/Development/Tooltwist-8.5.0/webdesign/config/wbd/wbd.conf  
  [example wbd.conf](https://github.com/tooltwist/documentation/wiki/Example-wbd.conf-for-v8.3)  
 
 
 Extract config files from the tooltwist jars. (This may not be needed in the next release).
 
-    $ mkdir ~/Development/Tooltwist-8.3.1/tooltwist
-    $ cd ~/Development/Tooltwist-8.3.1/tooltwist
+    $ mkdir ~/Development/Tooltwist-8.5.0/tooltwist
+    $ cd ~/Development/Tooltwist-8.5.0/tooltwist
     $ jar xvf ~/Development/gradle-repo/com/tooltwist/tooltwist/8.3/tooltwist-8.3.jar META-INF/tooltwist/
     $ mv META-INF/tooltwist/* .
     $ rm -r META-INF
 
-    $ mkdir ~/Development/Tooltwist-8.3.1/ttStd
-    $ cd ~/Development/Tooltwist-8.3.1/ttStd
+    $ mkdir ~/Development/Tooltwist-8.5.0/ttStd
+    $ cd ~/Development/Tooltwist-8.5.0/ttStd
     $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttStd/8.3/ttStd-8.3.jar META-INF/tooltwist/
     $ mv META-INF/tooltwist/* .
     $ rm -r META-INF
 
-    $ mkdir ~/Development/Tooltwist-8.3.1/ttWbd
-    $ cd ~/Development/Tooltwist-8.3.1/ttWbd
+    $ mkdir ~/Development/Tooltwist-8.5.0/ttWbd
+    $ cd ~/Development/Tooltwist-8.5.0/ttWbd
     $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttWbd/8.3/ttWbd-8.3.jar META-INF/tooltwist/
     $ mv META-INF/tooltwist/* .
     $ rm -r META-INF
 
-    $ mkdir ~/Development/Tooltwist-8.3.1/ttsec-standaloneDesigner
-    $ cd ~/Development/Tooltwist-8.3.1/ttsec-standaloneDesigner
+    $ mkdir ~/Development/Tooltwist-8.5.0/ttsec-standaloneDesigner
+    $ cd ~/Development/Tooltwist-8.5.0/ttsec-standaloneDesigner
     $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttsec-standaloneDesigner/8.3/ttsec-standaloneDesigner-8.3.jar META-INF/tooltwist/
     $ mv META-INF/tooltwist/* .
     $ rm -r META-INF
@@ -120,7 +120,7 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
 
 #### Download the demo project
 
-    $ cd ~/Development/ToolTwist-8.3.1
+    $ cd ~/Development/ToolTwist-8.5.0
     $ mkdir webdesign
     $ (cd webdesign; git clone https://github.com/twistresources/ttdemo.git)
 
@@ -132,7 +132,7 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
   **Existing Project**:  
   In the clean Eclipse workspace, select *File->Import->Git->Projects from Git->Next->Clone URI->Next*, then enter the URL for you git repository (for example git@github.com:philcal/trackmotion.git).
 
-  When it asks for the location to clone the repository, make sure you use `~/Development/ToolTwist-8.3.1`, not `~/git`.
+  When it asks for the location to clone the repository, make sure you use `~/Development/ToolTwist-8.5.0`, not `~/git`.
 
   **New Extension Project**:  
   Use _Help->Cheat Sheets...->ToolTwist->Creating a ToolTwist project_.
@@ -170,7 +170,7 @@ Extract config files from the tooltwist jars. (This may not be needed in the nex
 If you wish to work with the ToolTwist source code follow these steps to allow development or debugging.
 
 
-1. Import the source into Eclipse. Make sure you load these repos into `~/Development/ToolTwist-8.3.1`, not `~/.git`.  
+1. Import the source into Eclipse. Make sure you load these repos into `~/Development/ToolTwist-8.5.0`, not `~/.git`.  
 
         - ssh://git@github.com/twistresources/tooltwist.git  
         - git@github.com:twistresources/ttWbd.git  
@@ -178,7 +178,7 @@ If you wish to work with the ToolTwist source code follow these steps to allow d
         - https://github.com/twistresources/ttsec-standaloneDesigner.git  
 
 
-1. Create `~/Development/ToolTwist-8.3.1/settings.gradle`. These settings tell gradle that these projects are all related.  
+1. Create `~/Development/ToolTwist-8.5.0/settings.gradle`. These settings tell gradle that these projects are all related.  
 
         //set parent as our root project  
         rootProject.name = 'ttsvr'  
