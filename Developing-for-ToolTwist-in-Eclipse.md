@@ -9,41 +9,49 @@ Before starting, you'll need these technologies installed on your machine:
 
 1. Create a location for you application specific repository. When you publish extension projects they will be added here.
 
-    $ mkdir -p ~/Development/gradle-repo
+    $ sudo su
+    $ mkdir -p /Development/gradle-repo
+    $ chown -R kelvin.santos:kelvin.santos /Development/
+
+2. Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
+
+    localRepo=/Users/kelvin.santos/Development/gradle-repo
+
+    PROPERTY_LOCAL_REPOSITORY=file://Users/kelvin.santos/Development/gradle-repo
+    PROPERTY_TOOLTWIST_REPOSITORY=file://Users/kelvin.santos/Development/tooltwist-repo
+
+#### Unzip ToolTwist
 
 1. Unzip the tooltwist repository files into a directory on your own machine, or on a shared drive for use by all developers.
 
-    $ cd ~/Development
+    $ cd /Development
     $ unzip tooltwist-8.5.0.zip
 
-1. Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
-
-    localRepo=/Users/philipcallender/Development/gradle-repo
-
-    PROPERTY_LOCAL_REPOSITORY=file://Users/philipcallender/Development/gradle-repo
-    PROPERTY_TOOLTWIST_REPOSITORY=file://Users/philipcallender/Development/tooltwist-repo
-
 #### Install Eclipse
-1. Install a standard J2EE version of Eclipse. While preparing this wiki page we used `eclipse-jee-kepler-SR1-macosx-cocoa-x86_64.tar` on OSX and installed it at `~/Tools/eclipse-kepler`.
 
-2. Start Eclipse, and create a new workspace, for example at `~/Development/Tooltwist-8.5.0`.
+1. Create a location for you application specific repository.
+
+    $ mkdir /Tools
+    $ chown -R kelvin.santos:kelvin.santos /Tools/
+
+1. Install a standard J2EE version of Eclipse. While preparing this wiki page we used `eclipse-jee-mars-1-macosx-cocoa-x86_64.tar.gz` on OSX and installed it at `/Tools/`.
+
+2. Start Eclipse, and create a new workspace, for example at `/Development/tooltwist-8.5.0`.
 
 3. If you wish to use Github, instructions can be found [here](http://eclipse.github.com). You might need to use `Help->Eclipse Marketplace->Installed` update EGIT first.
 
-
 #### Install the ToolTwist wizard
-(At the time of writing the wizard has not been updated to v8.3)
+(At the time of writing the wizard has not been updated to v8.5.0)
 
 1. _Help->Install New software_
 
-1. Use this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
+2. Use this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
 
-1. You may need to restart Eclipse to make the wizard take effect.
-
+3. You may need to restart Eclipse to make the wizard take effect.
 
 #### Some Housekeeping
 
-    $ cd $HOME/Development/Tooltwist-8.5.0
+    $ cd /Development/Tooltwist-8.5.0
     $ mkdir site-conf/bin
     $ mkdir webdesign/config
     $ mkdir config_plugin
@@ -51,14 +59,12 @@ Before starting, you'll need these technologies installed on your machine:
     $ mkdir ttsvr/generated
     $ mkdir deployed-server
 
-
-
 #### ttsvr project
 1. _Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
 
-1. Add a file ttsvr/src/main/webapp/WEB-INF/web.xml containing [something like this](https://github.com/tooltwist/documentation/wiki/Example-web.xml-for-v8.3). Note that the TOOLTWIST_HOME defined at the bottom of the file must be updated.
+2. Add a file ttsvr/src/main/webapp/WEB-INF/web.xml containing [something like this](https://github.com/tooltwist/documentation/wiki/Example-web.xml-for-v8.3). Note that the TOOLTWIST_HOME defined at the bottom of the file must be updated.
 
-1. In the properties for the project _Deployment Assembly_ should include
+3. In the properties for the project _Deployment Assembly_ should include
 
  ![Deployment Assembly for ttsvr](images/ttsvr-deployment-assembly-80.png)
 
@@ -66,12 +72,11 @@ Before starting, you'll need these technologies installed on your machine:
 
 1. Use _Help->Cheat Sheets->ToolTwist->Tomcat Server Setup_ to define and configure the Tomcat Server.
 
-1. On the Tomcat configuration tab, use `Use Custom location (does not modify Tomcat installation)`.
+2. On the Tomcat configuration tab, use `Use Custom location (does not modify Tomcat installation)`.
 
-1. For _Server Path_, click _Browse..._ and select the _deployed-server_ directory.
+3. For _Server Path_, click _Browse..._ and select the _deployed-server_ directory.
 
-1. You might need to install a keystore file for Tomcat to provide https (get one from a previous install?). It needs to be placed in _Servers/Tomcat\ v7.0\ Server\ at\ localhost-config/keystore_.
-
+4. You might need to install a keystore file for Tomcat to provide https (get one from a previous install?). It needs to be placed in _Servers/Tomcat\ v7.0\ Server\ at\ localhost-config/keystore_.
 
 #### Create configuration files
 
@@ -88,35 +93,6 @@ You then need to create these config files:
  [example tooltwist.xml](https://github.com/tooltwist/documentation/wiki/Example-tooltwist.xml-for-v8.3) - don't forget to change 'myproject' to the name of your project.  
 - $HOME/Development/Tooltwist-8.5.0/webdesign/config/wbd/wbd.conf  
  [example wbd.conf](https://github.com/tooltwist/documentation/wiki/Example-wbd.conf-for-v8.3)  
-
-
-Extract config files from the tooltwist jars. (This may not be needed in the next release).
-
-    $ mkdir ~/Development/Tooltwist-8.5.0/tooltwist
-    $ cd ~/Development/Tooltwist-8.5.0/tooltwist
-    $ jar xvf ~/Development/gradle-repo/com/tooltwist/tooltwist/8.3/tooltwist-8.3.jar META-INF/tooltwist/
-    $ mv META-INF/tooltwist/* .
-    $ rm -r META-INF
-
-    $ mkdir ~/Development/Tooltwist-8.5.0/ttStd
-    $ cd ~/Development/Tooltwist-8.5.0/ttStd
-    $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttStd/8.3/ttStd-8.3.jar META-INF/tooltwist/
-    $ mv META-INF/tooltwist/* .
-    $ rm -r META-INF
-
-    $ mkdir ~/Development/Tooltwist-8.5.0/ttWbd
-    $ cd ~/Development/Tooltwist-8.5.0/ttWbd
-    $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttWbd/8.3/ttWbd-8.3.jar META-INF/tooltwist/
-    $ mv META-INF/tooltwist/* .
-    $ rm -r META-INF
-
-    $ mkdir ~/Development/Tooltwist-8.5.0/ttsec-standaloneDesigner
-    $ cd ~/Development/Tooltwist-8.5.0/ttsec-standaloneDesigner
-    $ jar xvf ~/Development/gradle-repo/com/tooltwist/ttsec-standaloneDesigner/8.3/ttsec-standaloneDesigner-8.3.jar META-INF/tooltwist/
-    $ mv META-INF/tooltwist/* .
-    $ rm -r META-INF
-
-
 
 #### Download the demo project
 
