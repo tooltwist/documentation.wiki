@@ -10,14 +10,18 @@ Before starting, you'll need these technologies installed on your machine:
 1. Create a location for you application specific repository. When you publish extension projects they will be added here.
 
     $ sudo su
+
     $ mkdir -p /Development/gradle-repo
+
     $ chown -R kelvin.santos:kelvin.santos /Development/
+
 
 2. Create a file named *~/.gradle/gradle.properties*, replacing the paths to your home directory:
 
     localRepo=/Users/kelvin.santos/Development/gradle-repo
 
     PROPERTY_LOCAL_REPOSITORY=file://Users/kelvin.santos/Development/gradle-repo
+
     PROPERTY_TOOLTWIST_REPOSITORY=file://Users/kelvin.santos/Development/tooltwist-repo
 
 #### Unzip ToolTwist
@@ -25,6 +29,7 @@ Before starting, you'll need these technologies installed on your machine:
 1. Unzip the tooltwist repository files into a directory on your own machine, or on a shared drive for use by all developers.
 
     $ cd /Development
+
     $ unzip tooltwist-8.5.0.zip
 
 #### Install Eclipse
@@ -32,6 +37,7 @@ Before starting, you'll need these technologies installed on your machine:
 1. Create a location for you application specific repository.
 
     $ mkdir /Tools
+
     $ chown -R kelvin.santos:kelvin.santos /Tools/
 
 1. Install a standard J2EE version of Eclipse. While preparing this wiki page we used `eclipse-jee-mars-1-macosx-cocoa-x86_64.tar.gz` on OSX and installed it at `/Tools/`.
@@ -45,28 +51,9 @@ Before starting, you'll need these technologies installed on your machine:
 
 1. _Help->Install New software_
 
-2. Use this [http://www.tooltwist.com/eclipsePluginUpdateSite](http://www.tooltwist.com/eclipsePluginUpdateSite) to install ToolTwist Wizard.
+2. Use this [http://kelvinsantos.github.io/eclipsePluginUpdateSite/](http://kelvinsantos.github.io/eclipsePluginUpdateSite/) to install ToolTwist Wizard.
 
 3. You may need to restart Eclipse to make the wizard take effect.
-
-#### Some Housekeeping
-
-    $ cd /Development/Tooltwist-8.5.0
-    $ mkdir site-conf/bin
-    $ mkdir webdesign/config
-    $ mkdir config_plugin
-    $ mkdir -p ttsvr/src/main/webapp/ttsvr
-    $ mkdir ttsvr/generated
-    $ mkdir deployed-server
-
-#### ttsvr project
-1. _Help->Cheat Sheets...->ToolTwist->Creating / Recreating the ttsvr project_.
-
-2. Add a file ttsvr/src/main/webapp/WEB-INF/web.xml containing [something like this](https://github.com/tooltwist/documentation/wiki/Example-web.xml-for-v8.3). Note that the TOOLTWIST_HOME defined at the bottom of the file must be updated.
-
-3. In the properties for the project _Deployment Assembly_ should include
-
- ![Deployment Assembly for ttsvr](images/ttsvr-deployment-assembly-80.png)
 
 #### Tomcat Web Server
 
@@ -80,7 +67,7 @@ Before starting, you'll need these technologies installed on your machine:
 
 #### Create configuration files
 
-    $ export TOOLTWIST_HOME=$HOME/Development/Tooltwist-8.5.0/site-conf
+    $ export TOOLTWIST_HOME=/Development/Tooltwist-8.5.0/site-conf
     $ mkdir -p $TOOLTWIST_HOME/conf
 
 You then need to create these config files:
@@ -96,7 +83,7 @@ You then need to create these config files:
 
 #### Download the demo project
 
-    $ cd ~/Development/ToolTwist-8.5.0
+    $ cd /Development/ToolTwist-8.5.0
     $ mkdir webdesign
     $ (cd webdesign; git clone https://github.com/twistresources/ttdemo.git)
 
