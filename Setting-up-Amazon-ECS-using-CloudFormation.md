@@ -67,7 +67,7 @@ There are three main phases in these instructions:
 
         Stack name: <clustername>-instance-1.
         EcsSecurityGroup: <clustername>-ecsSecurityGroup
-        InstanceType: usually t2.medium or larger
+        InstanceType: usually t2.small (unless you have plans to run multiple projects on the cluster
         KeyName: choose an SSH key pair you have on your local machine (e.g. phil-singapore).
 
 2. Save the outputs for this stack to `stack-outputs-instance-1.tab`.
