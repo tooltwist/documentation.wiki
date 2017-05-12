@@ -32,12 +32,12 @@ This video shows the entire process in two and a half minutes: https://www.youtu
 1. Create a few nice commands.
    Cut and paste the entire block below into your command line:
 
-        cat > start.sh << END1
-        docker run -d -p 4567:4567 --name ${PROJECT} -v \$(pwd):/app slate
-        END1
-        cat > sync.sh << END2
-        docker exec ${PROJECT} touch /app/source/index.md
-        END2
+       cat > start.sh << END1
+       docker run -d -p 4567:4567 --name ${PROJECT} -v \$(pwd):/app slate
+       END1
+       cat > sync.sh << END2
+       docker exec ${PROJECT} touch /app/source/index.md
+       END2
         cat > stop.sh << END3
         docker rm -f ${PROJECT}
         END3
