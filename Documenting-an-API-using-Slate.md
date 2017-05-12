@@ -20,13 +20,13 @@ This video shows the entire process in two and a half minutes: https://www.youtu
   
 1. Create the Slate project by cutting and pasting these commands into your command line.
 
-        cd ~/Development  
-        git clone https://github.com/tripit/slate.git ${PROJECT}  
-        cd ${PROJECT}
-        git remote rm origin  
-        git remote add upstream https://github.com/tripit/slate.git  
-        git remote add origin https://github.com/${GITHUB_ACCOUNT}/${PROJECT}.git 
-        echo done
+       cd ~/Development  
+       git clone https://github.com/tripit/slate.git ${PROJECT}  
+       cd ${PROJECT}
+       git remote rm origin  
+       git remote add upstream https://github.com/tripit/slate.git  
+       git remote add origin https://github.com/${GITHUB_ACCOUNT}/${PROJECT}.git 
+       echo done
          
 
 1. Create a few nice commands.
@@ -38,39 +38,39 @@ This video shows the entire process in two and a half minutes: https://www.youtu
        cat > sync.sh << END2
        docker exec ${PROJECT} touch /app/source/index.md
        END2
-        cat > stop.sh << END3
-        docker rm -f ${PROJECT}
-        END3
-        cat > README.md << END4
-        This project documents the RESTful API provided by it's associated Github project.
-        See http://${GITHUB_ACCOUNT}.github.io/${PROJECT} for the API documentation.
-        END4
-        cat > publish.sh << END5
-        docker exec -it ${PROJECT} /bin/bash -c "git config --global user.email ${EMAIL}"
-        docker exec -it ${PROJECT} /bin/bash -c "git config --global user.name \"${NAME}\""
-        docker exec -it ${PROJECT} /bin/bash -c "rake publish"
-        END5
-        chmod +x start.sh stop.sh sync.sh publish.sh
-        echo done
+       cat > stop.sh << END3
+       docker rm -f ${PROJECT}
+       END3
+       cat > README.md << END4
+       This project documents the RESTful API provided by it's associated Github project.
+       See http://${GITHUB_ACCOUNT}.github.io/${PROJECT} for the API documentation.
+       END4
+       cat > publish.sh << END5
+       docker exec -it ${PROJECT} /bin/bash -c "git config --global user.email ${EMAIL}"
+       docker exec -it ${PROJECT} /bin/bash -c "git config --global user.name \"${NAME}\""
+       docker exec -it ${PROJECT} /bin/bash -c "rake publish"
+       END5
+       chmod +x start.sh stop.sh sync.sh publish.sh
+       echo done
          
 
 1. Publish to your Github project.
 
-        git add .
-        git commit -m "Initial setup"
-        git push -u origin master  
-        echo done
+       git add .
+       git commit -m "Initial setup"
+       git push -u origin master  
+       echo done
          
 
 1. Prepare the Docker container, if this hasn't been done previously for another documentation project.
 
-        $ docker build -t slate .
+       $ docker build -t slate .
 
 ## Editing the Documentation
 
 1. Start the Docker container
 
-        $ ./start.sh  
+       $ ./start.sh  
 
 1. Viewing the documentation.
 
