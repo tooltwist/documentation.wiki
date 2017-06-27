@@ -13,7 +13,8 @@ echo '$' go get tooltwist.com/authservice tooltwist.com/authserviced
 exec     go get tooltwist.com/authservice tooltwist.com/authserviced
 ```
 
-0.go-build
+#### 0.go-build
+
 ``` build
 #!/bin/bash
 #
@@ -28,7 +29,8 @@ exec     go build tooltwist.com/authservice tooltwist.com/authserviced
 ```
 
 #### build.sh
-```` bash
+
+``` bash
 echo "GETTING GO PACKAGES..."
 ./0.go-get
 
@@ -38,6 +40,7 @@ echo "BUILDING GO APPLICATION..."
 
 
 #### Buildfile
+
 ``` yaml
 make: ./build.sh
 ```
