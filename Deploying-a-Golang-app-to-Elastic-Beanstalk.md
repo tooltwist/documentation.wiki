@@ -132,19 +132,25 @@ In addition to the standard steps to set up EB for a Go application, you will pr
 
 For example: /Development/ElasticBeanstalk/prod-drinkcircle/authservice:
 ```
-1.setenv
-2.prepare
-3.sync
-SETENV
-Scripts/db-cli
-Scripts/db-init
-Scripts/db-load
-Scripts/Dump20170623.sql
-Scripts/healthcheck
-Volumes/authservice/authservice-home/conf/master.json
-Volumes/authservice/authservice-home/conf/master.json-ORIGINAL
-Volumes/authservice/authservice-home/conf/tenant-drinkcircle.json
-Volumes/authservice/authservice-home/conf/tenant-drinkcircle.json-ORIGINAL
+├── 1.setenv
+├── 2.prepare
+├── 3.sync
+├── SETENV
+├── Scripts
+│   ├── Dump20170623.sql
+│   ├── SETENV
+│   ├── db-cli
+│   ├── db-init
+│   ├── db-load
+│   └── healthcheck
+└── Volumes
+    └── authservice
+        └── authservice-home
+            └── conf
+                ├── master.json
+                ├── master.json-ORIGINAL
+                ├── tenant-drinkcircle.json
+                └── tenant-drinkcircle.json-ORIGINAL
 ```
 
 
