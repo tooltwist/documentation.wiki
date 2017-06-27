@@ -25,7 +25,7 @@ exec     go get tooltwist.com/authservice tooltwist.com/authserviced
 
 #### 0.go-build
 
-``` build
+``` bash
 #!/bin/bash
 #
 #	Get dependencies
