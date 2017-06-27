@@ -1,3 +1,13 @@
+There are two parts to running a Golang app in Elastic Beanstalk:
+1. Prepare the app bundle.
+2. Preparing the Elastic Beanstalk environment.
+
+At runtime config files are usually required on the EB server. We install these via the S3 bucket that comes with every EB installation.
+
+
+# Preparing the App Bundle
+
+You need to create several files that will tell Elastic Beanstalk how to build and run the application. The application can then be bundled into a Zip file to be uploaded via the EB Dashboard, or it can be installed using the CLI, or it can be automatically deployed using Git hooks (for CI/CD).
 
 #### 0.go-get
 ``` bash
@@ -52,6 +62,22 @@ make: ./build.sh
 web: bin/authserviced
 ```
 
+#### .ebextensions/01_volumesFromS3.config
+Update the name of your S3 bucket as required.  
+``` yaml
+files:
+  "/opt/elasticbeanstalk/hooks/appdeploy/pre/01a_bootstrap.sh":
+    mode: "000755"
+    owner: root
+    group: root
+    content: |
+      #!/usr/bin/env bash
+      mkdir -p /Volumes /Scripts
+      cd /Volumes
+      s3cmd get s3://elasticbeanstalk-ap-southeast-2-206419458923/resources/environments/${ENVIRONMENT}/Volumes/
+      cd /Scripts
+      s3cmd get s3://elasticbeanstalk-ap-southeast-2-206419458923/resources/environments/${ENVIRONMENT}/Volumes/
+```
 
 #### zip-for-elastic-beanstalk.sh
 ``` bash
@@ -93,7 +119,37 @@ exit $status
 ```
 
 
-## References
+# Preparing Elastic Beanstalk
+
+In addition to the standard steps to set up EB for a Go application, you will probably need to arrange that config files end up on the server.
+
+#### Set environment variables
+- ENVIRONMENT = <name of the Elastic Beanstalk environment>
+
+- Application environment variables (e.g. TTAUTH_HOME=/Volumes/authservice/authservice-home)
+
+#### A place to maintain your config files, NOT stored in Github.
+
+For example: /Development/ElasticBeanstalk/prod-drinkcircle/authservice:
+```
+1.setenv
+2.prepare
+3.sync
+SETENV
+Scripts/db-cli
+Scripts/db-init
+Scripts/db-load
+Scripts/Dump20170623.sql
+Scripts/healthcheck
+Volumes/authservice/authservice-home/conf/master.json
+Volumes/authservice/authservice-home/conf/master.json-ORIGINAL
+Volumes/authservice/authservice-home/conf/tenant-drinkcircle.json
+Volumes/authservice/authservice-home/conf/tenant-drinkcircle.json-ORIGINAL
+```
+
+
+
+# References
 [[Deploying a NodeJS app to Elastic Beanstalk]]  
 [Installing files from the EB S3 Bucket](https://forums.aws.amazon.com/thread.jspa?threadID=137136)
 
