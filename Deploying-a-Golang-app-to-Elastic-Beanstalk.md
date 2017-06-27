@@ -152,6 +152,6 @@ Volumes/authservice/authservice-home/conf/tenant-drinkcircle.json-ORIGINAL
 # References
 [[Deploying a NodeJS app to Elastic Beanstalk]]    
 [Installing files from the EB S3 Bucket](https://forums.aws.amazon.com/thread.jspa?threadID=137136)  
-https://serverfault.com/questions/458919/how-should-secret-files-be-pushed-to-an-ec2-on-aws-ruby-on-rails-application  
+[How should secret files be pushed...](https://serverfault.com/questions/458919/how-should-secret-files-be-pushed-to-an-ec2-on-aws-ruby-on-rails-application)  
 
 
