@@ -65,18 +65,32 @@ web: bin/authserviced
 #### .ebextensions/01_volumesFromS3.config
 Update the name of your S3 bucket as required.  
 ``` yaml
+Resources:
+  AWSEBAutoScalingGroup:
+    Metadata:
+      AWS::CloudFormation::Authentication:
+        S3Auth:
+          type: "s3"
+          buckets: ["elasticbeanstalk-ap-southeast-2-206419458923"]
+          roleName: 
+            "Fn::GetOptionSetting": 
+              Namespace: "aws:autoscaling:launchconfiguration"
+              OptionName: "IamInstanceProfile"
+              DefaultValue: "aws-elasticbeanstalk-ec2-role"
 files:
-  "/opt/elasticbeanstalk/hooks/appdeploy/pre/01a_bootstrap.sh":
-    mode: "000755"
+  # Private key
+  /tmp/appconfig.tgz:
+    mode: "000400"
     owner: root
     group: root
-    content: |
-      #!/usr/bin/env bash
-      mkdir -p /Volumes /Scripts
-      cd /Volumes
-      s3cmd get s3://elasticbeanstalk-ap-southeast-2-206419458923/resources/environments/${ENVIRONMENT}/Volumes/
-      cd /Scripts
-      s3cmd get s3://elasticbeanstalk-ap-southeast-2-206419458923/resources/environments/${ENVIRONMENT}/Volumes/
+    authentication: "S3Auth"
+    source: https://s3-ap-southeast-2.amazonaws.com/elasticbeanstalk-ap-southeast-2-206419458923/prod-drinkcircle-authservice.appconfig.tgz
+commands:
+  01_install_appconfig:
+    cwd: /
+    command: tar xvzf /tmp/appconfig.tgz
+  02_tidy:
+    command: rm /opt/elasticbeanstalk/hooks/appdeploy/pre/01a_bootstrap.sh
 ```
 
 #### zip-for-elastic-beanstalk.sh
