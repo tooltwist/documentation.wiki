@@ -1,12 +1,12 @@
 For this tutorial assuming that you already have a jenkins server, Git and GitHub plugin installed on jenkins and has an admin access on your project on GitHub.
 
-Step 1:
+### Step 1:
 
 - Go to your jenkins server then click on new item.
 
 ![](https://github.com/kelvinsantos/kelvinsantos.github.io/blob/master/wiki-img/How%20to%20create%20a%20freestyle%20project%20on%20jenkins%20with%20github%20webhook%20plugin/1.png?raw=true)
 
-Step 2:
+### Step 2:
 
 - Enter your project name
 - Select on freestyle project
@@ -14,7 +14,7 @@ Step 2:
 
 ![](https://github.com/kelvinsantos/kelvinsantos.github.io/blob/master/wiki-img/How%20to%20create%20a%20freestyle%20project%20on%20jenkins%20with%20github%20webhook%20plugin/2.png?raw=true)
 
-Step 3:
+### Step 3:
 
 - After creating new project navigate to Source Code Management section
 - Click on Git
@@ -25,7 +25,7 @@ Step 3:
 
 Note: In order for this to work you must need to generate a personal access token in order for jenkins to communicate with your repo.
 
-3.1
+### 3.1
 - Navigate to https://github.com (assumed that you already logged in)
 - Click on settings
 
@@ -50,7 +50,7 @@ e.g. https://{generated-token}@github.com/twistresources/arbys.git
 
 ![](https://github.com/kelvinsantos/kelvinsantos.github.io/blob/master/wiki-img/How%20to%20create%20a%20freestyle%20project%20on%20jenkins%20with%20github%20webhook%20plugin/3.4.png?raw=true)
 
-Step 4:
+### Step 4:
 
 - Navigate to Build Triggers section
 - Check GITScm polling
@@ -58,7 +58,7 @@ Step 4:
 
 ![](https://github.com/kelvinsantos/kelvinsantos.github.io/blob/master/wiki-img/How%20to%20create%20a%20freestyle%20project%20on%20jenkins%20with%20github%20webhook%20plugin/4.png?raw=true)
 
-Step 5:
+### Step 5:
 
 - Go to your project github repository
 - Click on settings
@@ -68,7 +68,7 @@ Step 5:
 
 ![](https://github.com/kelvinsantos/kelvinsantos.github.io/blob/master/wiki-img/How%20to%20create%20a%20freestyle%20project%20on%20jenkins%20with%20github%20webhook%20plugin/5.png?raw=true)
 
-Step 6:
+### Step 6:
 
 - Enter jenkins url
 - Save service
