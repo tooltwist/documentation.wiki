@@ -20,7 +20,7 @@ Also https://vuejsfeed.com/blog/vue-cli-template-to-build-components-with-liveco
     $ yarn install
     $ npm run serve
 
-#### Flow
+## Flow
 Flow is a static Javascript type checking package that will detect many errors at build time, rather than at runtime. For example, passing the wrong types of parameters to a function will produce an error.
 
 It's simpler than TypeScript, but provides many of the same benefits. Documentation [here](https://flow.org/en/docs/getting-started/).
@@ -43,17 +43,19 @@ To specify that it's used in a Javascript file:
     /* @flow */
 
 
-#### Using Pug in *.vue
+## Using Pug in *.vue
 
 See https://vue-loader.vuejs.org/en/configurations/pre-processors.html
 
     $ npm install pug --save-dev
 
-#### Using Sass in *.vue
+## Using Sass in *.vue
 
 See https://vue-loader.vuejs.org/en/configurations/pre-processors.html
 
     $ npm install sass-loader node-sass --save-dev
 
+## POI
 
+This is a utility that simplifies Vue/Webpack/Babel. See https://github.com/egoist/poi
 
