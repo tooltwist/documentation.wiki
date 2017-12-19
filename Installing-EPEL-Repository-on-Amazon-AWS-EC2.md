@@ -31,12 +31,12 @@ sudo su
 ##Download the repository installer
 The EPEL repository installer can be downloaded by running the command below:
 ```sh
-wget -r --no-parent -A 'epel-release-*.rpm' http://dl.fedoraproject.org/pub/epel/7/x86_64/e/
+wget -r --no-parent -A 'epel-release-*.rpm' http://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/
 ```
 
 ##Install the repository
 ```sh
-rpm -Uvh dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-*.rpm
+rpm -Uvh dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-*.rpm
 ```
 
 Check that the following repository configuration files are installed:
