@@ -1,3 +1,6 @@
+*** Please Note: ***
+*** These instructions are now obsolete, replaced by `aws-explorer` provisioning. ***
+
 
 In the following instructions we set up an ECS environment using [Amazon Cloud Formation](https://aws.amazon.com/cloudformation/). This tool uses scripts to create servers, security groups, databases, load balancers, etc in a fast and repeatable way.
 
