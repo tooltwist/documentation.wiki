@@ -1,9 +1,15 @@
 
 ***
+***
+***
+***
+***
 
 **Please Note:**  
 **These instructions are now obsolete, replaced by `aws-explorer` provisioning.**  
 
+***
+***
 ***
 ***
 ***
