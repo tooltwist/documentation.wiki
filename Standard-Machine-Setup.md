@@ -17,7 +17,7 @@
 
 ## Install Golang
 
-See http://www.slideshare.net/giancosta86/goclipse-setup-tutorial-42134918
+See https://speakerdeck.com/giancosta86/goclipse-setup-tutorial-version-2
 
 Create a directory named `/Development/gopath`, and set the following in your `.bashrc` or `.bash_profile`:
 
